@@ -10,10 +10,12 @@ typedef struct {
     ListNode *head;
 } List;
 
-u32 func_080C7B08(List *list)
+/* s32: its caller src/080213DC.c tests the count signed (cmp r0, #0; bgt at
+ * 0x080213F4). */
+s32 func_080C7B08(List *list)
 {
     ListNode *node = list->head;
-    u32 count = 0;
+    s32 count = 0;
 
     while (node) {
         node = node->next;

@@ -8,6 +8,7 @@ typedef struct {
     void *unknown_04;
 } Request0811EF58;
 
+/* The InterpolationState of src/080E0608.c. */
 typedef struct {
     s16 current;
     s16 remaining;
@@ -28,21 +29,21 @@ typedef struct {
     void *first_tasks[8];
     void *second_tasks[8];
     void *object;
-    void *task_50;
-    void *task_54;
-    void *task_58;
+    void *sequence;
+    void *effect;
+    void *final_effect;
     Motion0811EF58 x_motion;
     Motion0811EF58 y_motion;
-    void *resource;
+    void *animation;
 } State0811EF58;
 
+/* The descriptor that the children src/0811ED40.c and src/0811EE48.c read. */
 typedef struct {
     u16 phase;
     u8 unknown_02[0x12];
     s16 x;
     s16 y;
     u16 selector;
-    u8 unknown_1a[2];
 } Descriptor0811EF58;
 
 typedef u32 (*TaskCallback0811EF58)(void *, void *, void *);
@@ -56,8 +57,9 @@ extern const u16 data_083A7504[];
 
 extern void *func_080D7A70(const void *, u8, void *);
 extern void *func_080D7ABC(void *);
-extern void func_080D49FC(u8, u8, u8, u8, u8);
+extern void func_080D49FC(u8, u8, u16, s16, s16);
 extern void func_0800BD24(u8, u8);
+extern void func_0800BC08(u8, s16, s16);
 extern void *func_080D4B64(u8, const void *, u16, u8);
 extern u16 func_080035A8(u8);
 extern u16 func_080035D0(u8);
@@ -66,6 +68,9 @@ extern void *func_080D4704(const void *, void *);
 extern void *func_080D3E9C(const void *, void *);
 extern void func_080E0608(Motion0811EF58 *, s16, s16, s16);
 extern void func_080E064C(Motion0811EF58 *);
+/* u8: this function narrows the result before each test (lsls #24 at
+ * 0x0811F250 and 0x0811F260); a u32 view, as src/080E0570.c returns, is 66
+ * bytes off. */
 extern u8 func_080E0570(void **, u16);
 extern void *func_08005B6C(TaskCallback0811EF58, u16, void *, void *);
 extern u32 func_0811ED40(void *, void *, void *);
@@ -85,13 +90,13 @@ u32 func_0811EF58(void *owner, Request0811EF58 *request, State0811EF58 *state)
 
     switch (request->phase) {
     case 0:
-        state->resource = func_080D7A70(data_083A7394, 3, owner);
+        state->animation = func_080D7A70(data_083A7394, 3, owner);
         break;
     case 1:
         break;
     case 0x100:
-        state->resource = func_080D7ABC(state->resource);
-        if (state->resource == 0) {
+        state->animation = func_080D7ABC(state->animation);
+        if (state->animation == 0) {
             state->flags |= 1;
             state->flags |= 0x8000;
             request->phase++;
@@ -103,8 +108,8 @@ u32 func_0811EF58(void *owner, Request0811EF58 *request, State0811EF58 *state)
         state->object = func_080D4B64(1, data_088F3A38, 0x2f5, 6);
         g_control_flags_03000940.display |= func_080035A8(3);
         func_0800BDA4(state->object, 1);
-        state->task_54 = func_080D4704(data_0894CF90, owner);
-        state->task_50 = func_080D3E9C(data_0894DED0, owner);
+        state->effect = func_080D4704(data_0894CF90, owner);
+        state->sequence = func_080D3E9C(data_0894DED0, owner);
         func_080E0608(&state->x_motion, 0xab, 0x30, 0x177);
         func_080E0608(&state->y_motion, 0xf, 0x6e, 0x177);
         g_control_flags_03000940.win0h_hi = 0xab;
@@ -119,6 +124,9 @@ u32 func_0811EF58(void *owner, Request0811EF58 *request, State0811EF58 *state)
         break;
     case 0x102: {
         u8 i;
+        /* Two slot locals: i & 7 is formed before the call and kept in r4
+         * (0x0811F0C4); one shared local is 7 bytes off, indexing
+         * directly 724. */
         u8 slot;
         u8 next_slot;
 
@@ -154,10 +162,10 @@ u32 func_0811EF58(void *owner, Request0811EF58 *request, State0811EF58 *state)
             state->second_index++;
         }
         state->timer++;
-        state->task_54 = func_080D4774(state->task_54);
-        if (state->task_54 == 0) {
+        state->effect = func_080D4774(state->effect);
+        if (state->effect == 0) {
             if (state->timer == 0x159)
-                state->task_58 = func_080D4704(data_0894CFBC, owner);
+                state->final_effect = func_080D4704(data_0894CFBC, owner);
             if (func_080E0690(&state->x_motion) &&
                 func_080E0690(&state->y_motion))
                 request->phase++;
@@ -165,11 +173,11 @@ u32 func_0811EF58(void *owner, Request0811EF58 *request, State0811EF58 *state)
         break;
     }
     case 0x103:
-        state->task_50 = func_080D3F08(state->task_50);
-        if (state->task_50 == 0) {
-            if (state->task_58) {
-                state->task_58 = func_080D4774(state->task_58);
-                if (state->task_58 != 0)
+        state->sequence = func_080D3F08(state->sequence);
+        if (state->sequence == 0) {
+            if (state->final_effect) {
+                state->final_effect = func_080D4774(state->final_effect);
+                if (state->final_effect != 0)
                     break;
                 func_080D4D14(state->object, 1);
                 state->object = 0;

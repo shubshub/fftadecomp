@@ -4,8 +4,8 @@
 
 | Metric | Matched / indexed | Progress |
 | :--- | ---: | :---: |
-| Functions matched | 5,268 / 5,600 | **94.07%**<br><img src="/docs/badges/functions.svg" width="82" alt=""> |
-| Bytes matched | 1,044,400 / 1,341,981 | **77.83%**<br><img src="/docs/badges/bytes.svg" width="82" alt=""> |
+| Functions matched | 5,272 / 5,600 | **94.14%**<br><img src="/docs/badges/functions.svg" width="82" alt=""> |
+| Bytes matched | 1,046,690 / 1,341,981 | **78.00%**<br><img src="/docs/badges/bytes.svg" width="82" alt=""> |
 
 Each match reproduces the original ROM bytes. Byte coverage counts overlapping function spans once.
 
@@ -22,8 +22,8 @@ Matched bytes by 64 KiB ROM region
 
 ```
 0x08000000  █████████████████░░░   84.5%    470/494 fns
-0x08010000  █████████████████░░░   85.4%    406/424 fns
-0x08020000  ██████████████████░░   91.8%    383/398 fns
+0x08010000  █████████████████░░░   86.5%    407/424 fns
+0x08020000  ██████████████████░░   92.0%    384/398 fns
 0x08030000  ███████████████░░░░░   72.7%    164/173 fns
 0x08040000  █████████████░░░░░░░   66.0%    189/203 fns
 0x08050000  █████████████████░░░   87.1%    185/194 fns
@@ -35,10 +35,10 @@ Matched bytes by 64 KiB ROM region
 0x080B0000  ███████████░░░░░░░░░   56.2%    142/155 fns
 0x080C0000  ████████████████░░░░   80.3%    475/486 fns
 0x080D0000  █████████████████░░░   85.0%    415/432 fns
-0x080E0000  ████████████████░░░░   79.8%    137/152 fns
+0x080E0000  ████████████████░░░░   80.7%    138/152 fns
 0x080F0000  ███████████████░░░░░   75.9%    107/127 fns
 0x08100000  ████████████████░░░░   80.9%    105/114 fns
-0x08110000  █████████████████░░░   84.5%    125/137 fns
+0x08110000  █████████████████░░░   85.8%    126/137 fns
 0x08120000  ██████████████████░░   89.4%    402/414 fns
 0x08130000  ████████████████░░░░   79.0%    421/435 fns
 0x08140000  ████████████████░░░░   79.7%    250/303 fns
@@ -56,7 +56,7 @@ Library functions below `0x08150000` are included in the totals above; those at 
 | libgcc fp-bit, _cmpdi2, _lshrdi3 | `0x081439C8`-`0x081443AE` | `old-agbcc-O2-v1` | 22 / 22 | 2,514 / 2,514 |
 | m4a.c (MusicPlayer2000) | `0x08145098`-`0x081465E6` | `old-agbcc-O2-v1` | 57 / 58 | 5,424 / 5,428 |
 | debug monitor -fprologue-bugfix | `0x08FE1638`-`0x08FE1FF8` | `agbcc-O2-prologue-bugfix-v1` | 4 / 8 | 1,080 / 2,492 |
-| Everything outside library units | | default | 5,133 / 5,464 | |
+| Everything outside library units | | default | 5,137 / 5,464 | |
 
 </details>
 
