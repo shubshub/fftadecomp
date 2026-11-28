@@ -52,11 +52,9 @@ typedef struct {
     u16 commands[2];
 } SequenceEvent;
 
-extern const u16 data_08149D0C[2];
 extern const u8 data_08399ABC[72];
 extern const SequenceEvent data_08399B34[1];
 extern const Record080EF970 data_08399B04[2];
-extern void *func_081443FC(void *, const void *, u32);
 extern u32 func_080DD4C4(const Record080DD4C4 *);
 extern u8 func_080DD580(const State080DD580 *);
 extern u8 func_080DD670(const PackedBits080DD670 *, u8);
@@ -67,37 +65,25 @@ extern void *func_080DF8E8(void *, u8, u32, void *);
 extern void *func_080D6134(void *);
 extern void *func_080DBA5C(void *);
 
-static inline int initialize_effect_state(State080EF970 *state, const Event080EF970 *event)
+u32 func_080EF970(void *context, Event080EF970 *event, State080EF970 *state)
 {
-    int mode;
-
-    state->object = event->object;
-    state->entity = (void *)func_080DD4C4(state->object);
-    state->entity = (void *)func_080DD4C4(state->object);
-    mode = 2;
-    if (func_080DD580(state->object)) {
-        if (func_080DD670(state->object, 0))
-            mode = 0;
-        else
-            mode = 1;
-    }
-    return mode;
-}
-
-u32 func_080EF970(void *context, void *request, void *payload)
-{
-    Event080EF970 *event = request;
-
     switch (event->state) {
     case 0: {
-        State080EF970 *state;
-        u16 values[2];
+        u16 values[2] = { 236, 180 };
         int mode;
         u32 index;
 
-        func_081443FC(values, data_08149D0C, 4);
-        mode = initialize_effect_state(payload, event);
-        state = payload;
+        state->object = event->object;
+        /* The ROM looks the entity up twice (0x080EF9A8, 0x080EF9B0). */
+        state->entity = (void *)func_080DD4C4(state->object);
+        state->entity = (void *)func_080DD4C4(state->object);
+        mode = 2;
+        if (func_080DD580(state->object)) {
+            if (func_080DD670(state->object, 0))
+                mode = 0;
+            else
+                mode = 1;
+        }
         if (mode == 1) {
             s16 x, y;
 
@@ -119,8 +105,14 @@ u32 func_080EF970(void *context, void *request, void *payload)
     case 1:
         break;
     case 0x100: {
-        State080EF970 *state = payload;
-
+        /* task18 exists only in mode 1 (0x080EFA0C) but is polled in every
+         * mode, as this module polls its optional children: 28 functions
+         * create a child conditionally and poll it unconditionally through
+         * func_080D6134, and a finished child is polled as 0 on every later
+         * frame (here in mode 1 too).  func_080D6134 has no null test, so a 0
+         * handle reads the halfword at 0x00000014 (ldrh at 0x08005BB4); from
+         * ROM code that BIOS-protected read returns the low half of the last
+         * BIOS opcode fetched, never 2, so the handle stays 0. */
         state->task18 = func_080D6134(state->task18);
         if (state->task18 != 0)
             break;
