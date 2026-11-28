@@ -41,7 +41,7 @@ void func_080B55CC(BattleActor *source, BattleActor *target, u16 action,
 {
     SavedPosition saved_source;
     SavedPosition saved_target;
-    u16 entry;
+    u16 entries[2]; /* func_0812F0D8 fills two (func_0812E55C writes [0] and [1]) */
     u16 count;
     u16 attribute;
     s32 effect;
@@ -96,15 +96,15 @@ void func_080B55CC(BattleActor *source, BattleActor *target, u16 action,
         }
         break;
     case 7:
-        count = func_0812F0D8(target->unit, &entry);
+        count = func_0812F0D8(target->unit, entries);
         if (count == 0)
-            entry = 0;
+            entries[0] = 0;
         if (action == 0
             && (!func_0812E1A8(target->unit, target->unit->x, target->unit->y,
-                               source->unit->x, source->unit->y, entry, 1)
+                               source->unit->x, source->unit->y, entries[0], 1)
                 || !func_0812F0E4(target->unit, target->unit->x,
                                   target->unit->y))) {
-            result = func_0812EF94(source->unit, target->unit, entry, 1,
+            result = func_0812EF94(source->unit, target->unit, entries[0], 1,
                                    action);
             break;
         }

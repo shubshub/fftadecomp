@@ -16,7 +16,7 @@ extern u8 func_0801E630(void);
 extern u8 func_0801E648(void);
 extern void func_0801C918(int, int, int, s16 *, s16 *, s16 *);
 
-u8 func_0801E710(u16 x, u16 z, u16 height, u8 minimum, u8 width, u8 depth)
+u8 func_0801E710(s16 x, s16 z, s16 height, u8 minimum, u8 width, u8 depth)
 {
     u8 result;
     s16 out_x, out_z, out_height;
@@ -32,9 +32,9 @@ u8 func_0801E710(u16 x, u16 z, u16 height, u8 minimum, u8 width, u8 depth)
     int signed_x;
 
     tiles = (u16 (*)[32])func_0801AD38(0);
-    signed_x = (s16)x;
+    signed_x = x;
     tile_x = signed_x >> 4;
-    tile_z = (s16)z >> 3;
+    tile_z = z >> 3;
     columns = 1 << (width >> 1);
     if (width == 0) {
         if ((signed_x & 8) && (signed_x & 7))
@@ -62,10 +62,10 @@ u8 func_0801E710(u16 x, u16 z, u16 height, u8 minimum, u8 width, u8 depth)
             pz = (tile & 0x7c00) >> 10;
             func_0801C918(px * 32 + 16, py * 16, pz * 32 + 16,
                          &out_x, &out_z, &out_height);
-            if (out_height < (s16)height || minimum >= py)
+            if (out_height < height || minimum >= py)
                 continue;
             if (data_0200F1D0 == 0) {
-                if (out_height == (s16)height) {
+                if (out_height == height) {
                     if (data_0200F1A0[2].x != px || data_0200F1A0[2].z != pz) {
                         for (i = 0; i <= 1; i++) {
                             dx = data_0200F1A0[i].x - px;
