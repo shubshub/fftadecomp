@@ -26,7 +26,7 @@
 
 /* Every member, the data pointer included, is read a byte at a time
  * (ldrb at +0..+7), as for the packed TransferDescriptor in src/08005E7C.c.
- * The only caller, func_0800620C (Parked), fills both on its stack, decoding
+ * The only caller, func_0800620C, fills both on its stack, decoding
  * the source from a 16-byte record a byte at a time. */
 typedef struct __attribute__((packed)) {
     void *data;
