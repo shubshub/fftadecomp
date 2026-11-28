@@ -8,7 +8,7 @@ typedef struct {
 
 extern Object08013428 *data_0200918C;
 
-void func_08013428(u16 value)
+void func_08013428(s16 value)
 {
     data_0200918C->value_24 = value;
 }
