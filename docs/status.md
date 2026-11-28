@@ -4,8 +4,8 @@
 
 | Metric | Matched / indexed | Progress |
 | :--- | ---: | :---: |
-| Functions matched | 5,275 / 5,600 | **94.20%**<br><img src="/docs/badges/functions.svg" width="82" alt=""> |
-| Bytes matched | 1,048,536 / 1,341,981 | **78.13%**<br><img src="/docs/badges/bytes.svg" width="82" alt=""> |
+| Functions matched | 5,278 / 5,600 | **94.25%**<br><img src="/docs/badges/functions.svg" width="82" alt=""> |
+| Bytes matched | 1,052,986 / 1,341,981 | **78.47%**<br><img src="/docs/badges/bytes.svg" width="82" alt=""> |
 
 Each match reproduces the original ROM bytes. Byte coverage counts overlapping function spans once.
 
@@ -21,7 +21,7 @@ The main index covers functions starting below `0x08150000`. Its totals can chan
 Matched bytes by 64 KiB ROM region
 
 ```
-0x08000000  █████████████████░░░   84.5%    470/494 fns
+0x08000000  █████████████████░░░   85.0%    471/494 fns
 0x08010000  █████████████████░░░   86.5%    407/424 fns
 0x08020000  ██████████████████░░   92.0%    384/398 fns
 0x08030000  ███████████████░░░░░   72.7%    164/173 fns
@@ -30,7 +30,7 @@ Matched bytes by 64 KiB ROM region
 0x08060000  ████████████████░░░░   81.4%    271/280 fns
 0x08070000  ███████████████░░░░░   77.0%      69/79 fns
 0x08080000  █████████████░░░░░░░   63.9%    157/172 fns
-0x08090000  █████████████████░░░   83.0%    270/284 fns
+0x08090000  ██████████████████░░   89.4%    272/284 fns
 0x080A0000  ███████████░░░░░░░░░   52.5%    126/144 fns
 0x080B0000  ███████████░░░░░░░░░   57.2%    143/155 fns
 0x080C0000  ████████████████░░░░   80.3%    475/486 fns
@@ -56,7 +56,7 @@ Library functions below `0x08150000` are included in the totals above; those at 
 | libgcc fp-bit, _cmpdi2, _lshrdi3 | `0x081439C8`-`0x081443AE` | `old-agbcc-O2-v1` | 22 / 22 | 2,514 / 2,514 |
 | m4a.c (MusicPlayer2000) | `0x08145098`-`0x081465E6` | `old-agbcc-O2-v1` | 57 / 58 | 5,424 / 5,428 |
 | debug monitor -fprologue-bugfix | `0x08FE1638`-`0x08FE1FF8` | `agbcc-O2-prologue-bugfix-v1` | 4 / 8 | 1,080 / 2,492 |
-| Everything outside library units | | default | 5,140 / 5,464 | |
+| Everything outside library units | | default | 5,143 / 5,464 | |
 
 </details>
 
