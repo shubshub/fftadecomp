@@ -56,7 +56,7 @@ extern void func_08013060(void);
 extern void func_08141540(u32 sound);
 extern void func_080C95C0(u16 index, u32 value);
 
-u32 func_08011860(void)
+u16 func_08011860(void)
 {
     u16 keys;
     u16 pressed;
