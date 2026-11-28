@@ -1,6 +1,6 @@
 #include "control_flags.h"
 
-// Target complete [0x080D3208, 0x080D3506), 766 bytes, 383 instructions.
+// Target complete [0x080D3208, 0x080D3506), 766 bytes, 331 instructions.
 
 struct Task;
 
@@ -19,6 +19,9 @@ typedef void (*BufferCopier080D3208)(void *destination, const void *source,
                                      u32 size);
 
 extern BufferCopier080D3208 const data_0836D4BC[];
+/* _call_via_r3, called by name as in src/0813BB04.c: calling
+ * data_0836D4BC[0] directly loads the pointer before the destination and is
+ * 33 bytes off. */
 extern void func_08142250(void *destination, const void *source, u32 size,
                           BufferCopier080D3208 callback);
 extern u8 data_083947B4[];
@@ -39,6 +42,11 @@ extern void func_08000B20(void *entry, u16 first, void *second, u16 count);
 extern u16 func_0801AE00(void);
 extern void func_08141868(const void *source, void *destination, u32 control);
 
+/* An inlined predicate: the ROM computes the result as a value, 1 or 0
+ * (0x080D330A-0x080D3314), and only then tests it (0x080D3316), the trace of
+ * a function returning it.  Written directly at the use (a switch, or
+ * mode == 4 || mode == 0x3F), the test branches straight to the assignment
+ * and the function is 494 bytes off; with a flag set in the switch, 99. */
 static inline u8 is_wide_mode(void)
 {
     switch (func_0801AE00()) {
@@ -59,8 +67,8 @@ int func_080D3208(struct Task *parent, u16 *phase, State080D3208 *state)
     case 0:
         g_control_flags_03000940.display &= ~func_080035A8(2);
         g_control_flags_03000940.display &= ~func_080035A8(3);
-        func_08142250(state->saved_control, &g_control_flags_03000940.display,
-                      0x50, data_0836D4BC[0]);
+        func_08142250(state->saved_control, &g_control_flags_03000940,
+                      sizeof(g_control_flags_03000940), data_0836D4BC[0]);
         for (i = 0; i < 16; i++)
             state->objects[i] = func_0808F79C();
         state->task = func_080D7A70(data_083947B4, 3, parent);
@@ -82,6 +90,12 @@ int func_080D3208(struct Task *parent, u16 *phase, State080D3208 *state)
                 bank = 8;
                 count = 2;
             }
+            /* CpuFastFill(0, data_03003860 + bank * 32, count << 5) and
+             * CpuFastFill(0, data_03003860 + 0x2C0, 0xE0): func_08141868 is
+             * CpuFastSet, 0x01000000 CPU_FAST_SET_SRC_FIXED.  The SDK macro of
+             * src/0801A15C.c compiles the same, but its volatile temporary is
+             * not admitted in a g_control_flags_03000940 user; one shared
+             * zero is 31 bytes off. */
             zero = 0;
             func_08141868(&zero, data_03003860 + bank * 32,
                           (((count << 5) / 4) & 0x1FFFFF) | 0x01000000);
@@ -120,8 +134,8 @@ int func_080D3208(struct Task *parent, u16 *phase, State080D3208 *state)
                 bldalpha_hi = g_control_flags_03000940.bldalpha_hi;
                 bldy_lo = g_control_flags_03000940.bldy_lo;
             }
-            func_08142250(&g_control_flags_03000940.display, state->saved_control,
-                          0x50, data_0836D4BC[0]);
+            func_08142250(&g_control_flags_03000940, state->saved_control,
+                          sizeof(g_control_flags_03000940), data_0836D4BC[0]);
             if (state->flags & 0x10) {
                 g_control_flags_03000940.bldcnt_lo = bldcnt_lo;
                 g_control_flags_03000940.bldcnt_hi = bldcnt_hi;
@@ -138,11 +152,11 @@ int func_080D3208(struct Task *parent, u16 *phase, State080D3208 *state)
             func_0808F7CC(state->objects[i]);
         if (!(state->flags & 8)) {
             func_08000B20(func_080D3AF8(), 0, data_06005800, 0x400);
-            (*phase)++;
+            next = *phase + 1;
         } else {
             next = 0x106;
-            *phase = next;
         }
+        *phase = next;
         break;
     case 0x103:
         func_08000B20(func_080D3AF8(), 0, data_06005000, 0x400);
