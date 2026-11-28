@@ -10,8 +10,8 @@ A matching C decompilation of **Final Fantasy Tactics Advance** for the Game Boy
 
 | Metric | Matched / indexed | Progress |
 | :--- | ---: | :---: |
-| Functions matched | 5,261 / 5,600 | **93.95%**<br><img src="/docs/badges/functions.svg" width="82" alt=""> |
-| Bytes matched | 1,039,060 / 1,341,981 | **77.43%**<br><img src="/docs/badges/bytes.svg" width="82" alt=""> |
+| Functions matched | 5,264 / 5,600 | **94.00%**<br><img src="/docs/badges/functions.svg" width="82" alt=""> |
+| Bytes matched | 1,042,118 / 1,341,981 | **77.66%**<br><img src="/docs/badges/bytes.svg" width="82" alt=""> |
 
 Each match reproduces the original ROM bytes. Byte coverage counts overlapping function spans once.
 
@@ -27,7 +27,7 @@ The main index covers functions starting below `0x08150000`. Its totals can chan
 Matched bytes by 64 KiB ROM region
 
 ```
-0x08000000  █████████████████░░░   82.9%    469/494 fns
+0x08000000  █████████████████░░░   84.5%    470/494 fns
 0x08010000  █████████████████░░░   85.4%    406/424 fns
 0x08020000  ██████████████████░░   90.6%    381/398 fns
 0x08030000  ███████████████░░░░░   72.7%    164/173 fns
@@ -43,7 +43,7 @@ Matched bytes by 64 KiB ROM region
 0x080D0000  █████████████████░░░   83.9%    414/432 fns
 0x080E0000  ████████████████░░░░   79.8%    137/152 fns
 0x080F0000  ███████████████░░░░░   75.9%    107/127 fns
-0x08100000  ███████████████░░░░░   76.7%    102/114 fns
+0x08100000  ████████████████░░░░   79.8%    104/114 fns
 0x08110000  █████████████████░░░   84.5%    125/137 fns
 0x08120000  ██████████████████░░   89.4%    402/414 fns
 0x08130000  ████████████████░░░░   79.0%    421/435 fns
@@ -62,7 +62,7 @@ Library functions below `0x08150000` are included in the totals above; those at 
 | libgcc fp-bit, _cmpdi2, _lshrdi3 | `0x081439C8`-`0x081443AE` | `old-agbcc-O2-v1` | 22 / 22 | 2,514 / 2,514 |
 | m4a.c (MusicPlayer2000) | `0x08145098`-`0x081465E6` | `old-agbcc-O2-v1` | 57 / 58 | 5,424 / 5,428 |
 | debug monitor -fprologue-bugfix | `0x08FE1638`-`0x08FE1FF8` | `agbcc-O2-prologue-bugfix-v1` | 4 / 8 | 1,080 / 2,492 |
-| Everything outside library units | | default | 5,126 / 5,464 | |
+| Everything outside library units | | default | 5,129 / 5,464 | |
 
 </details>
 
