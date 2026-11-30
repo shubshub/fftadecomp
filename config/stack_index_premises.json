@@ -648,5 +648,20 @@
         "bound": 5
       }
     ]
+  },
+  "0x08120BF4": {
+    "review": "payload->position (+0, u16) starts at zero: func_08005954 clears the payload at allocation (the zero-fill named by the ROM word 0x0836D4B8, as the 0x08111D50 entry describes) and runs phase 0 once before setting the task phase to 0x100. Phase 0 stores only +0x1C (0x08120C28) and +2 (0x08120C2A). The only store to +0 is the strh at 0x08120DA0 in phase 0x102, which writes (u16[+0] + 1) & 7 (load 0x08120D98, ands 0x08120D9E) after the indexed loads at 0x08120D6E and 0x08120D78, so every load at 0x08120D64 sees 0..7, within the 8-entry stack copy of the initialiser at 0x08149FD8 (32 bytes, ldm/stm at 0x08120C9C..0x08120CA6). The function's other payload stores are +2, +4, +8, +0x14, +0x18 and +0x1C; the only payload pointers it passes out are +0xC and +0xE to func_080DD748 with a null third argument, which reaches func_080DBDC8 and stores one halfword at each. The callback has no reference in the ROM: no word 0x08120BF5 or 0x08120BF4 at any alignment and no BL or BLX to it, so it is not in either effect table. This rules out static writers only: a store through a computed pointer into the task payload is not excluded beyond the literal, BL and store scans.",
+    "rows": [
+      {
+        "site": "0x08120D6E",
+        "expression": "(u32)u16[entry_R2]@0x08120D64",
+        "bound": 8
+      },
+      {
+        "site": "0x08120D78",
+        "expression": "(u32)u16[entry_R2]@0x08120D64",
+        "bound": 8
+      }
+    ]
   }
 }
