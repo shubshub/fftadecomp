@@ -19118,7 +19118,7 @@
   },
   {
     "end": "0x080A52D2",
-    "instrs": 1995,
+    "instrs": 1755,
     "kind": "thumb-prologue",
     "mode": "thumb",
     "rom": "0x080A433C"
