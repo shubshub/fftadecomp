@@ -71,13 +71,6 @@ extern u8 data_06005000[];
 extern u8 data_06005800[];
 extern u8 data_0600F940[];
 
-/* memcpy is the libc routine at 0x081443FC.  This source never calls it by
- * name: the compiler calls it at 0x08119476 to copy the initialiser of
- * `widths` (phase 0x107).  The parameter list is the one the compiler has
- * built in, and the compiled bytes are the same without the declaration;
- * the kit's volatile check takes a callee's argument count from its
- * prototype (fftadecomp-kit#410). */
-extern void *memcpy(void *, const void *, unsigned long);
 extern void *func_080E03F8(void *, const void *, u8, u8, u32, void *);
 extern void func_080D38B4(void);
 extern void *func_080E05DC(void *);

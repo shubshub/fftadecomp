@@ -70,10 +70,12 @@ extern const u8 data_0894D69C[];
 /* The control block of include/control_flags.h, viewed as its display
  * halfword.  Through the header, `g_control_flags_03000940.display |=
  * func_080035A8(2);` (the spelling of src/0811C2E8.c) is byte-identical
- * without the temporaries below, but at kit 5a221e410 the volatile check the
- * header brings refuses this function: it cannot compare the arguments of
- * the memcpy that copies the delays initialiser.  Until it can, the block is
- * declared here, which needs the temporaries. */
+ * without the temporaries below, but the volatile check the header brings
+ * refuses this function: it finds more than 32 unknown branch conditions on
+ * one path, and its relational loop induction
+ * (shubshub/fftadecomp-kit#137) a partially overlapping stack access at the
+ * `ldrb` at 0x08108834.  So the block is declared here, which needs the
+ * temporaries. */
 extern u16 g_control_flags_03000940;
 
 extern u32 func_08108630(void *, void *, void *);

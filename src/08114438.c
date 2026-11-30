@@ -115,8 +115,6 @@ extern void func_0800BDA4(void *, u8);
 extern void func_080D7220(const void *, u8, u8, s16, s16, u16);
 extern void func_080D3F84(void *, u8, u8);
 extern void *func_080D4704(const void *, void *);
-/* Called for the two initialisers of phase 0x104 (0x08114762, 0x08114770). */
-extern void *memcpy(void *, const void *, unsigned long);
 extern void func_080107D4(void *, s16, s16, s16);
 /* Observed signed view of the last argument: the ROM passes current >> 3
  * without a zero extension (0x081147E8, 0x08114818).  These are the only two
