@@ -1,4 +1,4 @@
-# 0x080EC7DC - column drop window effect: bytes identical, refused (a compiler `memcpy` in the volatile semantic check, then a stack index a callee wrote) (1280 bytes)
+# 0x080EC7DC - column drop window effect: bytes identical, refused (a stack index a callee wrote) (1280 bytes)
 
 Attempt 2026-11-20, kit b141ba59, decomp main 82b7baab5e. First attempt at this address.
 `u32 func_080EC7DC(void *task, Descriptor080EC7DC *descriptor, Payload080EC7DC *payload)` is a scene effect that drops
@@ -25,8 +25,8 @@ and linked by hand at 0x080EC7DC, with every callee and data symbol bound to its
 0x08149CE0. The 1280-byte symbol equals the ROM span `[0x080EC7DC, 0x080ECCDC)`: SHA-256
 `bad409eb3e1a86b151ff3d26610883f18097b698a0f03901986a390cc4bfe170` for both. `.text` is exactly 1280 bytes. The
 8-byte `.rodata` initialiser equals the ROM at 0x08149CE0 (`00 00 01 00 02 00 03 00`). `match.py` refuses before its
-own byte comparison (below). `plausible.py --strict` exits 0; the refusal comes from `match.py`'s own volatile
-semantic check, which `plausible.py` does not run.
+own byte comparison (below). `plausible.py --strict` exits 0; the refusal comes from `match.py`'s own stack-index
+proof, which `plausible.py` does not run.
 
 ## Data symbols
 
@@ -45,11 +45,10 @@ directly before the initialiser of the next function (080ED4E8, `data_08149CE8`)
 
 ## Refusals
 
-Kit b141ba59, `match.py --root . --no-write` with this source copied to `src/080EC7DC.c` and the four data symbols
-added.
+`match.py --root . --no-write`, with this source copied to `src/080EC7DC.c` and the four data symbols added.
 
-**Refusal 1, the volatile semantic check (what stops it now).** With an owner selector, for example
-`--owner-runtime-profile named-data-buffer-stack-index-v1`:
+**Refusal 1, the volatile semantic check (fixed, shubshub/fftadecomp-kit#410).** At kit b141ba59, with an owner
+selector, for example `--owner-runtime-profile named-data-buffer-stack-index-v1`:
 
 ```
 source    IMPLAUSIBLE
@@ -59,8 +58,8 @@ plausibility findings:
   allowlisted volatile semantic check: real compile of func_080EC7DC: the callee has no prototype with a fixed argument list, so its arguments cannot be compared at `bl	memcpy`
 ```
 
-`named-data-buffer-stack-index-v2`, `named-data-buffer-rom-table-copy-v1` and `local-rom-halfword-table-v1` give the
-same: the check runs before the selector. The default run (no selector) refuses differently, with
+`named-data-buffer-stack-index-v2`, `named-data-buffer-rom-table-copy-v1` and `local-rom-halfword-table-v1` gave the
+same: the check ran before the selector. The default run (no selector) refused differently, with
 `compile failed: unexpected nonempty allocated section` (the `.rodata` initialiser).
 
 The trigger is case 0x102. The local initialiser `u16 priorities[4] = {0, 1, 2, 3};` is lowered by agbcc to
@@ -68,19 +67,22 @@ The trigger is case 0x102. The local initialiser `u16 priorities[4] = {0, 1, 2, 
 helper `func_081443FC`). The same function writes allowlisted volatile members of `g_control_flags_03000940`
 (`winin_lo`, `winout_lo`, `win0h_hi`, `win0h_lo`, `win0v_hi`, `win0v_lo`; 0x080EC954-0x080EC98E,
 0x080ECA80-0x080ECA8A, 0x080ECC18-0x080ECC22), and those writes make the semantic check run. `memcpy` is undefined in
-the source, so the check finds no prototype; its runtime table, `volatile_semantics.RUNTIME_ARITY`, lists only
-`__divsi3`, `__udivsi3`, `__modsi3` and `__umodsi3`.
+the source, so the check found no prototype; its runtime table, `volatile_semantics.RUNTIME_ARITY`, lists only
+`__divsi3`, `__udivsi3`, `__modsi3` and `__umodsi3`. Since the kit fix for shubshub/fftadecomp-kit#410, the check
+models that call as C's three-argument `memcpy` when the unit never spells `memcpy`, and this source passes it.
 
-**Refusal 2, the stack index (what stops it next).** As a diagnostic only, a copy of the source with a file-scope
-`extern void *memcpy(void *, const void *, u32);` passes the volatile check. The parked source does not carry that
-prototype: the source never calls `memcpy`, so the declaration would exist only to satisfy the checker. On that copy:
+**Refusal 2, the stack index (what stops it now).** Since the kit fix for shubshub/fftadecomp-kit#410, this source
+passes the volatile check and reaches its selector. With that fix, set up as above:
 
 | Selector | Refusal |
 |---|---|
-| `--owner-runtime-profile named-data-buffer-stack-index-v1` and `-v2` | `error (Refusal): stack index: index range leaves the allocated local frame ([-44, 468) outside [-48, 0)); index has no defined source (no premise can be stated)` |
-| `--owner-runtime-profile named-data-buffer-rom-table-copy-v1` | `unsupported stack-address materialization` |
-| `--owner-runtime-profile local-rom-halfword-table-v1` | `unexpected nonempty allocated section` |
-| default | `unexpected nonempty allocated section` |
+| `--owner-runtime-profile named-data-buffer-stack-index-v1` and `-v2` | `error (Refusal): stack index: index range leaves the allocated local frame ([-44, 468) outside [-48, 0)); index has no defined source (no premise can be stated) (set FFTA_TRACEBACK=1 for a traceback)` |
+| `--owner-runtime-profile named-data-buffer-rom-table-copy-v1` | `error (ValueError): unsupported stack-address materialization (set FFTA_TRACEBACK=1 for a traceback)` |
+| `--owner-runtime-profile local-rom-halfword-table-v1` | `error (ValueError): unexpected nonempty allocated section (set FFTA_TRACEBACK=1 for a traceback)` |
+| default | `unsupported stack-address materialization; default stack-index retry: stack index: index range leaves the allocated local frame ([-44, 468) outside [-48, 0)); index has no defined source (no premise can be stated)` |
+
+Before that fix, the three selectors gave the same refusals on a diagnostic copy of the source with an unused
+file-scope `extern void *memcpy(void *, const void *, u32);` (kit b141ba59).
 
 The stack-index trigger is in case 0x102:
 
@@ -91,7 +93,7 @@ The stack-index trigger is in case 0x102:
    0x080EC9C4-0x080EC9CA and 0x080ECA00-0x080ECA04.
 
 The array is the initialised `u16[4]` at entry SP-44 .. -36 (sp+4 .. sp+0xC). Under the profile's rules an index
-that arrives through a stack slot has no defined source. Once both gaps are closed and the data symbols are added,
+that arrives through a stack slot has no defined source. Once this gap is closed and the data symbols are added,
 the selector is `--owner-runtime-profile named-data-buffer-stack-index-v1`.
 
 ### The premise the rule would need
@@ -186,14 +188,13 @@ identical and is the parked form; the block declarations in reverse order are id
 
 ## Kit issues
 
-- shubshub/fftadecomp-kit#410: the volatile semantic check refuses a compiler-emitted `memcpy` unless the source
-  declares `memcpy`, a declaration it never uses. A trusted `memcpy: 3` arity (destination, source, byte count), or
-  modelling the call through the existing pinned-helper summary, would let this function reach its selector.
+- shubshub/fftadecomp-kit#410 (fixed): the volatile semantic check refused a compiler-emitted `memcpy` unless the
+  source declared `memcpy`, a declaration it never uses. Since the fix, this function reaches its selector
+  (Refusal 2).
 - shubshub/fftadecomp-kit#411: a stack-table index read back from a local that a callee wrote through an out-pointer
   has no defined source. Unlike #361 (a loop-carried index joined around a back edge) there is no loop and no join,
   and unlike #387 nothing spills: each index has one definition, a callee's store into an owner byte that nothing
   else writes between the call and the load. A rule that carries the callee's stored expression to the owner's
   load (here `u8[data g_state_02007F40 + 2] via func_0801E620`) would then take the premise above.
 
-kit issue: shubshub/fftadecomp-kit#410
 kit issue: shubshub/fftadecomp-kit#411

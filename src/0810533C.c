@@ -55,7 +55,6 @@ extern const u8 data_088E9C70[];
 extern const u8 data_088EDC04[];
 extern const u8 data_0894D7E4[];
 
-extern void *memcpy(void *, const void *, unsigned long);
 extern void *func_080E03F8(void *, const void *, u8, u8, const s16 *, void *);
 extern void func_080D45D0(const void *, u8, u8, u8, u8);
 extern void func_080D38B4(void);

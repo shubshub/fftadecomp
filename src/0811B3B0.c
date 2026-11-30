@@ -88,9 +88,6 @@ extern void *func_080D3904(void);
 extern void func_0814186C(const void *, void *, u32);
 extern void func_0801A42C(s16 index, void *destination);
 extern void *func_080DFD8C(const void *, u8, u16, u16, void *);
-/* agbcc copies the initialised arrays of phase 0x102 from .rodata
- * (0x08149F88, 0x08149F8D) with memcpy, the ROM's func_081443FC. */
-extern void *memcpy(void *, const void *, unsigned long);
 
 u32 func_0811B3B0(void *task, Event *event, State *s)
 {
