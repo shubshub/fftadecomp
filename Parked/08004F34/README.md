@@ -41,4 +41,30 @@ excludes arithmetic runtimes and indirect thunks`), which is the #200 comment's 
 - The IWRAM routine is called through a raw cast, `((ReadyProbe08004F34)0x03002B70)()`, since there is no symbol for
   RAM code; and its word result is stored with `*(u32 *)ready = ...` into a `u8[4]`. Both are review questions.
 
+## Recheck 2026-12-01 (kit 6c34fba76, decomp d5260541607): one word left, and a spelling question
+
+The variable index is now admitted (`default-stack-index-retry-v1`, site 0x08004F7C, proved). The default path
+refuses only the typed coverage: `untyped word 0x08004FE4 = 0x03002B70, untyped word 0x08004FF0 = 0x05000004`.
+
+- 0x05000004 is the CpuSet fill control of the payload clear (0x08004FBC `ldr r2` straight into the call at
+  0x08004FBE). The kit's new default-path CpuSet control class types it as a number.
+- 0x03002B70 is the call target. It is the IWRAM copy of the ARM routine `func_08005088` (64 bytes, index mode arm),
+  installed by the matched `src/08004AC0.c` (`func_0814186C(data_08005088, data_03002B70, 0x04000010)`). It is not in
+  the boot IWRAM image (0x08002768 copies 0xB0 bytes to 0x03005E78), and the target is even (ARM state), so the kit's
+  boot-image rule does not cover it.
+
+agbcc (fixed recipe) compiles `((ReadyProbe08004F34)data_03002B70)()` to a direct `bl data_03002B70`, which a Thumb BL
+cannot reach from ROM, so the original called it indirectly; `__attribute__((long_call))` is ignored. Two spellings
+give the ROM's `ldr r0, =0x03002B70; bl _call_via_r0`:
+
+- (b1) a function-pointer local naming the buffer 08004AC0 fills:
+  `ReadyProbe08004F34 probe;` ... `probe = (ReadyProbe08004F34)data_03002B70; *(u32 *)ready = probe();`.
+  With the control class above this is MATCH + `source  plausible` with no other kit change (diagnostic run). Not
+  shipped: the local exists to make the call indirect, which reads as a spare temporary under AGENTS.md.
+- (b2) the parked numeric cast `((ReadyProbe08004F34)0x03002B70)()`, which needs a kit rule typing an IWRAM word used
+  only as a `_call_via_rN` target as a code address (one row; with that rule and the control class it is MATCH +
+  `source  plausible`). Not built: one 192-byte row does not justify a kit rule now.
+
+Open question for review: which spelling the original most likely had, and whether either is acceptable.
+
 kit issue: shubshub/fftadecomp-kit#200 (comment)

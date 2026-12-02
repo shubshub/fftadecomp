@@ -688,5 +688,20 @@
         "bound": 2
       }
     ]
+  },
+  "0x0810EF0C": {
+    "review": "Case 0x109 indexes the stack copy of the u16 offsets[5] = {4, 2, 1, 0, 1} (initialiser at 0x08149F34, base in r7) by s->x_phase, the payload byte at entry_R2 + 6 (r8 = entry R2, preserved across the calls below), at 0x0810F7C4 and 0x0810F7D4. Both reloads of the byte (0x0810F7BE, 0x0810F7CC) lie in the block 0x0810F7A4-0x0810F7F0, whose only entry is the fall-through of the guard at 0x0810F79E-0x0810F7A2 (ldrb r0, [r2, #6] with r2 = r8; cmp r0, #4; bhi 0x0810F7F2): no other branch in the function targets the block, so every execution of either site follows a guard read of the same byte that was at most 4. Between that read and the reloads the only stores are func_08011040's three strh through its out-pointer arguments (0x08011044, 0x08011048, 0x0801104C: strh r4, [r1]; strh r1, [r2]; strh r1, [r3]), which 0x0810F7AC-0x0810F7B6 sets to this frame's sp+0x44, sp+0x46 and sp+0x48 (08011040 makes no call and saves only r4 and lr), and strh r0, [r4] at 0x0810F7CA (sp+0x44). The payload is the scheduler's heap payload, not a frame address, so neither store reaches the byte, and the value read at both sites equals the guarded one: below 5. Unproved: the kit's usual premise that no interrupt handler or DMA writes the payload byte between the guard and the reloads.",
+    "rows": [
+      {
+        "site": "0x0810F7C4",
+        "expression": "(u32)u8[(entry_R2 + 6)]@0x0810F7BE",
+        "bound": 5
+      },
+      {
+        "site": "0x0810F7D4",
+        "expression": "(u32)u8[(entry_R2 + 6)]@0x0810F7CC",
+        "bound": 5
+      }
+    ]
   }
 }

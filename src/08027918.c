@@ -127,11 +127,12 @@ void func_08027918(MenuContext *context)
                 const ResourceEntry *resource = &data_0855187C[entry->id];
 
                 context->indices[count] = i;
-                // A once-through block, as in func_08026D44.  Here the ROM keeps
-                // the func_080CCD50(id, 0x14) half of its first check after
-                // the cost check (0x08027A98, branching back to 0x08027A5C),
-                // where agbcc puts a leading exit test when it closes a loop
-                // statement.
+                /* The once-through block of src/08026F9C.c (and
+                 * src/08026D44.c).  Here the ROM keeps the
+                 * func_080CCD50(id, 0x14) half of its first check after the
+                 * cost check (0x08027A98-0x08027AA4), whose bne at 0x08027AA4
+                 * branches back to 0x08027A5C: where agbcc puts a leading exit
+                 * test when it closes a loop statement. */
                 while (1) {
                     if (func_080CDB3C(data_0200F438->unit) &&
                         !func_080CCD50(entry->id, 0x14)) {
