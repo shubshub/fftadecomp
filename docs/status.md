@@ -4,8 +4,8 @@
 
 | Metric | Matched / indexed | Progress |
 | :--- | ---: | :---: |
-| Functions matched | 5,286 / 5,600 | **94.39%**<br><img src="/docs/badges/functions.svg" width="82" alt=""> |
-| Bytes matched | 1,068,534 / 1,341,981 | **79.62%**<br><img src="/docs/badges/bytes.svg" width="82" alt=""> |
+| Functions matched | 5,291 / 5,600 | **94.48%**<br><img src="/docs/badges/functions.svg" width="82" alt=""> |
+| Bytes matched | 1,075,170 / 1,341,981 | **80.12%**<br><img src="/docs/badges/bytes.svg" width="82" alt=""> |
 
 Each match reproduces the original ROM bytes. Byte coverage counts overlapping function spans once.
 
@@ -23,8 +23,8 @@ Matched bytes by 64 KiB ROM region
 ```
 0x08000000  █████████████████░░░   85.0%    471/494 fns
 0x08010000  █████████████████░░░   86.5%    407/424 fns
-0x08020000  ██████████████████░░   92.0%    384/398 fns
-0x08030000  ███████████████░░░░░   72.7%    164/173 fns
+0x08020000  ███████████████████░   92.7%    385/398 fns
+0x08030000  ███████████████░░░░░   73.3%    165/173 fns
 0x08040000  █████████████░░░░░░░   66.0%    189/203 fns
 0x08050000  █████████████████░░░   87.1%    185/194 fns
 0x08060000  ████████████████░░░░   81.4%    271/280 fns
@@ -32,12 +32,12 @@ Matched bytes by 64 KiB ROM region
 0x08080000  █████████████░░░░░░░   66.0%    158/172 fns
 0x08090000  ██████████████████░░   90.2%    273/284 fns
 0x080A0000  █████████████░░░░░░░   63.0%    129/144 fns
-0x080B0000  ███████████░░░░░░░░░   57.2%    143/155 fns
-0x080C0000  ██████████████████░░   88.5%    476/486 fns
+0x080B0000  ████████████░░░░░░░░   57.7%    144/155 fns
+0x080C0000  ██████████████████░░   92.2%    477/486 fns
 0x080D0000  █████████████████░░░   85.0%    415/432 fns
 0x080E0000  ████████████████░░░░   80.7%    138/152 fns
 0x080F0000  ███████████████░░░░░   75.9%    107/127 fns
-0x08100000  ████████████████░░░░   80.9%    105/114 fns
+0x08100000  █████████████████░░░   85.6%    106/114 fns
 0x08110000  █████████████████░░░   87.2%    127/137 fns
 0x08120000  ██████████████████░░   90.2%    403/414 fns
 0x08130000  ████████████████░░░░   79.0%    421/435 fns
@@ -56,7 +56,7 @@ Library functions below `0x08150000` are included in the totals above; those at 
 | libgcc fp-bit, _cmpdi2, _lshrdi3 | `0x081439C8`-`0x081443AE` | `old-agbcc-O2-v1` | 22 / 22 | 2,514 / 2,514 |
 | m4a.c (MusicPlayer2000) | `0x08145098`-`0x081465E6` | `old-agbcc-O2-v1` | 57 / 58 | 5,424 / 5,428 |
 | debug monitor -fprologue-bugfix | `0x08FE1638`-`0x08FE1FF8` | `agbcc-O2-prologue-bugfix-v1` | 4 / 8 | 1,080 / 2,492 |
-| Everything outside library units | | default | 5,151 / 5,464 | |
+| Everything outside library units | | default | 5,156 / 5,464 | |
 
 </details>
 
