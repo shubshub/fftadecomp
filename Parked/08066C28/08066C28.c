@@ -44,8 +44,7 @@ void func_08066C28(Menu08066C28 *menu)
         if (task->flags & 1)
             func_080670B4(task);
     } else {
-        Table08066C28 *table = menu->table;
-        u32 value = table->entries[func_08017B68(menu->list, menu->row)];
+        u32 value = menu->table->entries[func_08017B68(menu->list, menu->row)];
         Command08066C28 command;
         ((Target08066C28 *)func_08005BFC(menu->handle))->value = value;
         command.state = 0x102;

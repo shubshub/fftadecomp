@@ -1,23 +1,48 @@
-# 0x08130454 combat value
+# 0x08130454 - equipped-weapon damage estimate: bytes identical, parked (a zero made for the purpose) (140 bytes)
 
-The matched caller at 0x080B4294 passes two unit pointers and an accumulated signed word. The routine returns zero when 0x08130868 rejects the pair. Otherwise it obtains the first sorted weapon entry, calls 0x0812FE38 with action zero, the selected equipment, attribute zero, mode two and extra zero, then scales the result. The multiplier is 10 when the total is zero, or 10 plus four times unit field 38 otherwise. The two products and addition use the low 32 bits. Signed division by 1000 precedes clamping to [-999, 999] and returning a signed halfword.
+`s16 func_08130454(void *source, void *target, s32 percent)`:
+1. It returns 0 when `func_08130868(source, target)` is nonzero.
+2. Otherwise `func_0812F0D8` fills `u16 entries[2]` with the source's equipped weapons.
+3. `func_0812FE38(source, target, 0, entries[0], 0, 2, 0)` gives a value for the first weapon.
+4. That value is scaled by `base * (percent + 100) / 1000`, where `base` is `func_080C7EA4(source, 0x26) * 4 + 10` when `percent` is nonzero, and 10 otherwise.
+5. The result is clamped to -999..999.
 
-## Recompilation
+`08130454.c` (SHA-256 `c0903c4ed1ef6c5523bdbbb1f27d06611a76f4a0fb732c77bf8b3499a4111c54`) compiles byte-identical to `[0x08130454, 0x081304E0)`: 60 of 60 instructions, 140 of 140 bytes. `plausible.py --strict` exits 0.
 
-With the pinned agbcc, `-mthumb-interwork -O2` and the five Thumb calls linked to their original entries, the 140-byte candidate agrees at 130 byte positions. The complete symbols differ only in [0x08130464, 0x0813046E). The candidate shifts the predicate result back into R4, tests R4, and retains that zero for the outgoing arguments. The ROM tests the left-shifted value in R0 and loads a separate zero into R4 after the early return. The signed division, clamp, return sequence and both literals agree exactly.
+The kit verifies it since shubshub/fftadecomp-kit#669: a plain `/` whose owner hands a local to a callee now reaches the division leaf retry. It needs one store-bound row in `config/store_bound_premises.json`: callee `0x0812E4F4` stores at `0x0812E540` at most twice per call, reached through `0x0812F0D8` and `0x0812E55C`. With that row, `match.py` gives `MATCH - byte identical` and `source  plausible`.
 
-| SHA-256 | Digest |
-| --- | --- |
-| Source | `a735ac6e5cae7671b00cbfa70b4b421f8155a954369eebbfd878e0afb9a2940f` |
-| Linked complete symbol | `a920d728f784c244c8bbb48cc63f32dff7b786a4b347b3eb45fbe4e4f4fa00fe` |
-| Original complete symbol | `90e9d2a3c7a60b0662059126a31fa909e65667e44636caca8e9cec380a9e14d4` |
+It is parked because of its source, not the kit.
 
-Kit `d2bf9d06a08255688381792a7a9f7ca04cc4a9b0` accepts the source with `plausible.py --strict`. The fixed positive-constant signed-quotient selector refuses the complete-byte comparison. There is no native match report.
+## The device
 
-## Equipment output bound
+After the early return, the ROM sets `r4` to zero at 0x0813046C (`movs r4, #0`), before the call to `func_0812F0D8` at 0x08130472. It stores that register as the fifth and seventh arguments of `func_0812FE38` at 0x0813047C and 0x08130480, and then `func_0812FE38`'s result replaces it at 0x0813048C. The fifth and seventh parameters of `func_0812FE38` are `option` (u16) and `kind` (u8). The other caller, `src/0813054C.c`, passes literal zeros for both.
 
-At 0x08130470 the caller passes SP + 12 from a 16-byte local allocation, leaving room for two halfwords. The actual wrapper 0x0812F0D8 forwards the pointer to 0x0812E55C, which initializes both entries and can call 0x0812E4F4. That collector examines five unit equipment slots. Every qualifying item advances its output by one halfword. The first sorted item is read at 0x08130478.
+Literal zeros alone do not give these bytes: the compiler materialises them after the call. The identical spellings each hold the zero in a variable set after the early return, and every one of them makes a zero for the purpose:
+* `value = 0;` (`value` is dead, because the call's result replaces it before any read), with literal zeros in the call. This is the parked text.
+* `value = 0;` passed as the fifth and seventh arguments (`func_0812FE38(source, target, 0, equip, value, mode, value)`). The variable is passed only to carry the zero.
 
-The immediate caller at 0x080B4294 passes its source unit through without testing its loadout. The original constructor's call at 0x080C9AA6 restores all five slots through 0x080CA268. The equipment count at 0x080269D8 controls a menu option. These paths have not established an upper bound of two qualifying items for every unit reaching this calculation. The item table and constructor evidence is also documented in [the equipment-path investigation](../080BE7AC/README.md).
+AGENTS.md ("Does not ship") rules out a spare temporary and a dead initialiser, so neither ships.
 
-Seven comparative Thumb-emulator cases exercised the original owner bytes and the linked candidate with the original equipment collector, item accessors and signed quotient. The status and battle-condition predicates and the base-damage calculation were isolated with controlled returns. The cases covered early return, zero, one and two qualifying weapons, both clamps and a zero percentage. Both owners selected the same equipment, passed identical base-damage arguments and produced 0, 15, 62, -21, 999, -999 and 0 respectively. Each restored SP and R4–R7. These examples exercise valid loadouts and leave the general equipment bound unresolved.
+## What was tried
+
+Each spelling was compiled with the fixed recipe and compared with the ROM. "NEAR" means the same size or close, with a few instructions moved.
+
+| spelling | result |
+|---|---|
+| literal zeros, no `value = 0;` | NEAR, 7 instructions differ: the zero is made after the call |
+| `value = 0;` as a declaration initialiser | NEAR, 8 differ: `movs r4, #0` before the call to `func_08130868`, ahead of the early return |
+| `value = 0;` read as the early return's result (`if (...) return value;`) | NEAR, 8 differ, as above |
+| one exit, with `value = 0` as the result when the check refuses (the declaration initialiser or an assignment before the test, with and without the `equip`, `mode` and `scale` locals) | NEAR, 4-16 differ, 132-136 bytes: the zero is set before the check, and the early return shares the epilogue |
+| `value = 0;` after the early return, literal zeros, with a `product` local for `base * value` | NEAR, 2 differ (store order) |
+| `value = 0;` after the early return, literal zeros, no `product` local | IDENTICAL, with a dead store |
+| `value` passed as the fifth and seventh arguments | IDENTICAL, with a spare temporary |
+| `equip` or `mode` written inline in the call | NEAR, 2-3 differ |
+| a `FirstWeapon(source)` helper in place of `entries[0]` | IDENTICAL only with the same dead `value = 0;` |
+
+No spelling in which the zero has a meaning of its own (a default result, or a named option or kind) compiles identical. The ROM's order shows that the zero is set after the check and is read only as the two arguments.
+
+## Status
+
+Parked. Its store-bound row stays out of `config/store_bound_premises.json` until a source with an honest zero is found.
+
+Retry this with any reading of `func_0812FE38`'s `option` and `kind` that gives a variable with a meaning, set to zero after the check.
