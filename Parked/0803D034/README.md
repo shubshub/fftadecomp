@@ -1,4 +1,4 @@
-# 0x0803D034 - unit group list build: bytes identical, refused (a local count passed to a callee that keeps it in its frame); not shippable as written (96 bytes)
+# 0x0803D034 - unit group list build: bytes identical and admitted by the reserved forwarded words rule; not shippable as written (96 bytes)
 
 Attempt 2026-11-17, kit 18dcc516, decomp main edc8e8f321. `func_0803D034(list, result)` initialises the list from
 `data_083918C4` with CpuSet (`func_0814186C(src, list, 14)`, 14 halfwords, 0x0803D044), points `list->entries` at its
@@ -42,6 +42,40 @@ uses`).
 spare temporary. Both move bytes: without the initialiser 11 halfwords differ (from 0x0803D03E), without `src` 2
 (0x0803D03C-0x0803D03E). The earlier notes record that both exist only for instruction order. The entry is parked for
 the verifier evidence; the source needs a natural spelling before it could ship.
+
+## Update 2026-12-01: the verifier admits the bytes; only the spelling is open
+
+The kit change that checks a forwarder's own frame addresses against its forwarded words (reserved forwarded words,
+`forwarded_slot_profile.RESERVED_RECHECK`, pending) admits `func_0803CEF8`'s slot: its own frame addresses
+(`mov r2, sp; ldrh r2, [r2, #8]` at 0x0803CF5E) reach no forwarded word.  With that kit, `match.py --root .
+--no-write` on this source (decomp main d5260541607 plus `data_083918C4`) prints `bytes identical`, `source
+plausible` and `verdict MATCH - byte identical` on the default path.  The source still does not ship: the dead
+initialiser and the spare temporary above remain.
+
+The ROM needs a zero in a callee-saved register before the CpuSet call (`movs r4, #0` at 0x0803D03E, after the
+`data_083918C4` load at 0x0803D03C), which both zero stores after the call use (`str r4, [sp]` at 0x0803D050 and
+`strb r4, [r7]` at 0x0803D052) before `r4` takes the group (0x0803D05A).  No spelling tried without the initialiser keeps a
+zero in a register across the call.  Edit distance from the ROM, in halfwords (a BL counts two), compiled with
+the fixed recipe and linked at 0x0803D034:
+
+| Spelling | Differs |
+|---|---|
+| no initialiser, no `src` (`func_0814186C(data_083918C4, list, 14)`) | 11 |
+| `src` kept, no initialiser | 11 |
+| initialiser kept, no `src` | 2 (`movs r4, #0` before the literal load) |
+| `u8 group`, neither | 24 |
+| group assigned in the `if` condition | 11 |
+| `*result = 0` before `count = 0` | 39 |
+| `*result = count = 0` | 11 |
+| `s32 count = 0` at its declaration | 11 |
+| both zero stores before the CpuSet call | 12 |
+| `*result = 0` alone before the call | 40 |
+| `entries = list->storage` at its declaration | 12 |
+| this file (initialiser and `src`) | 0 |
+
+No merged function passes CpuSet a local that only holds a data symbol's address, so `src` has no shared text to
+cite either.  A
+spelling whose zero has a meaning is still wanted.
 
 ## Source notes
 

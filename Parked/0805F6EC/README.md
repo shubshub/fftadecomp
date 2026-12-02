@@ -76,3 +76,14 @@ Nothing beyond the source above was needed: it was byte-identical as first writt
 this revision does not change the bytes.
 
 kit issue: shubshub/fftadecomp-kit#226
+
+## Status: matches at issue; its report fails the frame-buffer replay
+
+With the reviewed call-via premise row for this function in `config/call_via_premises.json` and the kit's call-via
+premise rule, the source above issues `verdict MATCH - byte identical` and `source  plausible`, and
+`match.py --check-report` finds its report identical. The report is in the frame-buffer schema
+(`elf-symbol-thumb-frame-buffer-calls-v2`), and its replay refuses it: the replay walks the reviewed callback 0x08060E30
+and stops in that callback's callee 0x0802995C with `unresolved program-counter write`, a callee that issuance
+resolves. `status.py --write --verify` therefore reports the function as `DOES NOT MATCH`. This fails closed. The
+function stays parked until the replay resolves that callee; its row stays reviewed in the premise file, where an
+unused row changes no report. 0x0805F69C, whose report is in the data-buffer schema, ships with the same rule.
