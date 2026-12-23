@@ -32,7 +32,7 @@ typedef struct {
 } Menu08066C28;
 
 extern void *func_08005BFC(void *handle);
-extern void func_08005C04(void *handle, Command08066C28 *command);
+extern u32 func_08005C04(void *handle, void *command);
 extern u16 func_08017B68(void *list, s8 row);
 extern void func_080670B4(Task08066C28 *task);
 
