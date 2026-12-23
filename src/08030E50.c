@@ -38,15 +38,15 @@ extern void func_0814186C(const void *source, void *destination, u32 control);
 
 void func_08030E50(void)
 {
-    u16 clear;
-    u16 *source;
-    u16 clear_upper[1];
-
-    source = &clear;
-    *source = 0;
-    func_0814186C(source, data_03003860, 0x01000100);
-    clear_upper[0] = 0;
-    func_0814186C(clear_upper, data_03003860 + 0x100, 0x01000100);
+    {
+        /* CpuFill16: clear the 0x400-byte palette buffer, half by half. */
+        volatile u16 fill = 0;
+        func_0814186C((const void *)&fill, data_03003860, 0x01000100);
+    }
+    {
+        volatile u16 fill = 0;
+        func_0814186C((const void *)&fill, data_03003860 + 0x100, 0x01000100);
+    }
 
     g_control_flags_03000940.bg0hofs = 0;
     g_control_flags_03000940.bg0vofs = g_control_flags_03000940.bg0hofs;

@@ -35,15 +35,15 @@ extern void func_0814186C(const void *source, void *destination, u32 control);
 // Complete target: [0x08137CC4, 0x08137EC4), 512 bytes.
 void func_08137CC4(void)
 {
-    u16 first;
-    u16 second;
-    u16 *p = &first;
-
-    *p = 0;
-    func_0814186C(p, data_03003860, 0x01000100);
-    p = &second;
-    *p = 0;
-    func_0814186C(p, data_03003860 + 0x100, 0x01000100);
+    {
+        /* CpuFill16: clear the 0x400-byte palette buffer, half by half. */
+        volatile u16 fill = 0;
+        func_0814186C((const void *)&fill, data_03003860, 0x01000100);
+    }
+    {
+        volatile u16 fill = 0;
+        func_0814186C((const void *)&fill, data_03003860 + 0x100, 0x01000100);
+    }
 
     g_control_flags_03000940.bg0vofs = g_control_flags_03000940.bg0hofs = 0;
     g_control_flags_03000940.bg1vofs = g_control_flags_03000940.bg1hofs = 0;
