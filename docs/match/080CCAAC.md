@@ -6,7 +6,7 @@
 * source SHA-256: `43f21d4fc06e0bd29d3b8369703d901c06adc0ebe8e1a890a379216eff0a56c1`
 * mapping SHA-256: `1349ab85b9d5fde431d53e5aee3431dd5f54b197ec24f530843f785326b6e382`
 * control flow: closed leaf CFG
-* data symbols SHA-256: `749d136a34ff7d3fde098bc3ae36cb0da534107f51cb7facec08afbbd924b2cd`
+* data symbols SHA-256: `c3d1a3273c8855f0d14e9091f2696db931ecaf7e992c6d8681d7671b66fa9496`
 * compiler: `$HOME/agbcc/gcc/agbcc -mthumb-interwork -O2`
 * verified extent: complete ELF function symbol, including literal pools
 * relocations: none
