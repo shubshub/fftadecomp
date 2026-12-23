@@ -110,11 +110,13 @@ Evidence:
 
 * `func_08007AD0`, the stepper this set-up feeds, passes the *signed*
   differences to ArcTan2 (`src/08007AD0.c`).
-* Another motion set-up does the same job correctly. `func_0809CAF4` takes
-  `|dx|` and `|dy|` for its distance test (0x0809CB54-0x0809CB68) but gives
-  ArcTan2 the signed differences, `asrs #24` of the raw `dx << 16` and
-  `dy << 16` at 0x0809CBB0-0x0809CBB4 (bl at 0x0809CBB6). The convention was
-  signed input, kept separate from the absolute distances.
+* Another motion set-up keeps the signs. `func_0809CAF4` takes `|dx|` and
+  `|dy|` for its distance test (0x0809CB54-0x0809CB68) but gives ArcTan2 the
+  signed differences, `asrs #24` of the raw `dx << 16` and `dy << 16` at
+  0x0809CBB0-0x0809CBB4 (bl at 0x0809CBB6). The convention was signed input,
+  kept separate from the absolute distances. That function's own first heading
+  is not right either: its differences are whole pixels, so below 256 pixels
+  the shift by 8 leaves ArcTan2 only their signs.
 * `src/081287C4.c` repeats this function's set-up line for line, also passing
   the absolute values to ArcTan2. There `turn_percent` is the constant 100,
   so it is latent in the same way. It is a copy of the same template, not an

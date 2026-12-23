@@ -12,7 +12,7 @@ typedef struct {
 extern BufferInitializer const g_callbacks_0836D4B8[];
 
 /* 08022770..08022794: 36 bytes. */
-u32 func_08022770(BufferContext *context)
+u8 func_08022770(BufferContext *context)
 {
     g_callbacks_0836D4B8[0](context->cursor, context->size);
     context->cursor += context->size;
