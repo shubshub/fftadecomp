@@ -1,4 +1,5 @@
 #include "ffta.h"
+#include "control_flags.h"
 
 typedef struct {
     u8 primaryLayer;
@@ -26,12 +27,11 @@ typedef struct {
 } LayerState;
 
 extern LayerState g_state_02007F40;
-extern u16 g_control_flags_03000940;
 extern u8 func_0801E648(void);
 extern u8 func_0801E658(void);
 extern void func_0801E458(u8 layer, u8 format, u8 mode, s16 x, s16 y,
                           void *source, void *destination);
-extern u32 func_080035A8(u8 layer);
+extern u16 func_080035A8(u8 layer);
 extern void func_08148498(void *resource);
 
 /* Complete target: [0x0801D494, 0x0801D58C), 248 bytes. */
@@ -48,36 +48,16 @@ void func_0801D494(void)
     {
         func_0801E458(state->primaryLayer, state->format, state->primaryMode,
                       (s16)x, (s16)y, state->source, state->primaryDestination);
-        {
-            u32 mask = func_080035A8(state->primaryLayer);
-            u16 flags = g_control_flags_03000940;
-            flags |= mask;
-            g_control_flags_03000940 = flags;
-        }
-        {
-            u32 mask = func_080035A8(3);
-            u16 flags = g_control_flags_03000940;
-            flags &= ~mask;
-            g_control_flags_03000940 = flags;
-        }
+        g_control_flags_03000940.display |= func_080035A8(state->primaryLayer);
+        g_control_flags_03000940.display &= ~func_080035A8(3);
     }
 
     if (func_0801E658())
     {
         func_0801E458(state->secondaryLayer, state->format, state->secondaryMode,
                       (s16)x, (s16)y, state->source, state->secondaryDestination);
-        {
-            u32 mask = func_080035A8(state->secondaryLayer);
-            u16 flags = g_control_flags_03000940;
-            flags |= mask;
-            g_control_flags_03000940 = flags;
-        }
-        {
-            u32 mask = func_080035A8(2);
-            u16 flags = g_control_flags_03000940;
-            flags &= ~mask;
-            g_control_flags_03000940 = flags;
-        }
+        g_control_flags_03000940.display |= func_080035A8(state->secondaryLayer);
+        g_control_flags_03000940.display &= ~func_080035A8(2);
     }
 
     state->refresh = 0;
