@@ -1,6 +1,8 @@
 #include "ffta.h"
 #include "control_flags.h"
 
+// Target 0x080E1EE0, 732 bytes (complete span including literal pools).
+
 typedef struct {
     u16 phase;
     u8 unknown_02[2];
@@ -50,15 +52,6 @@ struct BgAffineDst {
     s32 dy;
 };
 
-struct AffineParameters080032F8 {
-    s16 pa;
-    s16 pb;
-    s16 pc;
-    s16 pd;
-    s32 x;
-    s32 y;
-};
-
 typedef struct {
     u16 tick;
     u8 channels[2];
@@ -69,7 +62,7 @@ typedef struct {
     u16 timer;
     u8 style;
     u8 finished;
-    u8 variant;
+    u8 unknown_04;
     u8 unknown_05;
     s16 x;
     s16 y;
@@ -81,7 +74,7 @@ typedef struct {
     void *coordinate_child;
     void *event_child;
     void *record_child;
-    void *secondary_object;
+    void *unknown_30;
     InterpolationState rotation;
     RequestNode transfer;
 } Work080E1EE0;
@@ -95,7 +88,6 @@ extern const SequenceEvent data_08395B8C[];
 extern const SequenceEvent data_08395BA4[];
 extern const s16 data_08395BE4[];
 extern u16 data_03003920[];
-extern u32 data_0600FFC0[];
 
 extern void func_080DE10C(void *object, u16 command);
 extern void *func_080DE4B0(void *object, u8 *result, u8 mode, s8 event,
@@ -126,36 +118,48 @@ extern void func_080E0608(InterpolationState *state, s16 start, s16 end, s16 dur
 extern void func_080E064C(InterpolationState *state);
 extern u8 func_080E0690(InterpolationState *state);
 extern void func_08141864(const struct BgAffineSrc *src, struct BgAffineDst *dst, s32 count);
-extern void func_080032F8(const struct AffineParameters080032F8 *parameters, u32 layer);
+extern void func_080032F8(const struct BgAffineDst *parameters, u32 layer);
 
-static inline void fill_halfwords(const u16 *source, u16 *destination, u32 control)
+/*
+ * Clear two runs of the palette buffer and the last two tiles at 0x0600FFC0:
+ * CpuFill16(0, ..., 0x80), CpuFill16(0, ..., 0xE0) and CpuFastFill(0, ...,
+ * 0x40) of the SDK (pret include/gba/macro.h), written out.  An inline
+ * function: its three zeros share one 8-byte frame at sp+0x34, after
+ * the affine buffers.  The ROM keeps that frame's address in r5
+ * (0x080E2160) and stores the third zero through it (0x080E2184,
+ * str r7, [r5, #4]), but forms sp+0x36 by itself for the second
+ * (0x080E2170).  The word is the SDK's vu32 temporary: a plain u32 lies
+ * outside the inlined frame and is stored at [sp, #0x38].  The ROM has no
+ * trace of the SDK's vu16 for the two halfwords, so they are plain here.
+ */
+static inline void clear_layers(void)
 {
-    func_0814186C(source, destination, control);
+    {
+        u16 tmp = 0;
+        func_0814186C(&tmp, data_03003920, 0x01000040);
+    }
+    {
+        u16 tmp = 0;
+        func_0814186C(&tmp, data_03003920 + 0x100, 0x01000070);
+    }
+    {
+        volatile u32 tmp = 0;
+        func_08141868((void *)&tmp, (void *)0x0600FFC0, 0x01000010);
+    }
 }
 
 u32 func_080E1EE0(void *task, Descriptor080E1EE0 *descriptor, Work080E1EE0 *work)
 {
     struct BgAffineSrc src;
-    union {
-        struct BgAffineDst bios;
-        struct AffineParameters080032F8 display;
-    } dst;
-    struct {
-        u16 first;
-        u16 second;
-        u32 word;
-    } fill;
-    u16 *buffer;
-    u16 *first;
-    u16 *second;
+    struct BgAffineDst dst;
 
     switch (descriptor->phase) {
     case 0:
         work->style = descriptor->field_14;
-        work->variant = descriptor->field_16;
+        work->unknown_04 = descriptor->field_16;
         work->object = descriptor->object;
-        work->secondary_object = descriptor->unknown_08;
-        func_08000B68(&work->transfer, 0, (u32)data_0600FFC0, 16);
+        work->unknown_30 = descriptor->unknown_08;
+        func_08000B68(&work->transfer, 0, 0x0600FFC0, 16);
         break;
     case 1:
         break;
@@ -210,9 +214,9 @@ u32 func_080E1EE0(void *task, Descriptor080E1EE0 *descriptor, Work080E1EE0 *work
         src.scrY = work->y;
         src.sx = data_08395BE4[work->timer];
         src.sy = data_08395BE4[work->timer];
-        src.alpha = (u16)work->rotation.current << 8;
-        func_08141864(&src, &dst.bios, 1);
-        func_080032F8(&dst.display, 2);
+        src.alpha = work->rotation.current << 8;
+        func_08141864(&src, &dst, 1);
+        func_080032F8(&dst, 2);
         work->timer++;
         if (func_080E0690(&work->rotation))
             descriptor->phase++;
@@ -235,16 +239,7 @@ u32 func_080E1EE0(void *task, Descriptor080E1EE0 *descriptor, Work080E1EE0 *work
             break;
         g_control_flags_03000940.display &= ~func_080035A8(2);
         func_08003620(0);
-        first = &fill.first;
-        *first = 0;
-        buffer = data_03003920;
-        fill_halfwords(first, buffer, 0x01000040);
-        second = &fill.second;
-        *second = 0;
-        buffer += 0x100;
-        fill_halfwords(second, buffer, 0x01000070);
-        fill.word = 0;
-        func_08141868(&fill.word, data_0600FFC0, 0x01000010);
+        clear_layers();
         descriptor->phase = 2;
         break;
     }
