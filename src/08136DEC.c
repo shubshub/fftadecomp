@@ -14,8 +14,8 @@ extern u16 data_03000000[];
 extern const u8 data_083A8C84[];
 extern void *func_08147AD0(u16 first, u16 count, u16 duration);
 extern void func_08141540(u16 song_id);
-extern void func_08001F34(const void *source, s32 x, s32 y, u8 variant,
-                          u8 flip_x, u8 flip_y, u8 flag_28, u8 flag_29,
+extern void func_08001F34(const void *source, s32 x, s32 y, u8 obj_mode,
+                          u8 mosaic, u8 color_256, u8 flip_x, u8 flip_y,
                           u32 value, u8 mode, const void *transform);
 
 u32 func_08136DEC(void)

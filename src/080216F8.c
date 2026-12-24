@@ -18,8 +18,8 @@ typedef struct {
 
 typedef struct {
     s16 x, y;
-    u8 variant, flip_x, flip_y;
-    u8 flag_7, flag_8, offset, mode;
+    u8 obj_mode, mosaic, color_256;
+    u8 flip_x, flip_y, offset, mode;
 } DrawArguments;
 
 extern void func_080018A0(const void *, s32, s32, u8, u8, u8,
@@ -71,10 +71,10 @@ void func_080216F8(SpriteNode *node, void *argument)
                           (s16)scale_x, (s16)scale_y, 0, 0);
         } else {
             func_08001F34(node->image, args->x + x, args->y + y,
-                          args->variant, args->flip_x, args->flip_y,
+                          args->obj_mode, args->mosaic, args->color_256,
                           ((node->flags & 8) != 0) ^ ((node->flags & 0x20) != 0) ^
-                              args->flag_7,
-                          args->flag_8 ^ ((node->flags & 0x10) != 0),
+                              args->flip_x,
+                          args->flip_y ^ ((node->flags & 0x10) != 0),
                           node->tile, args->mode,
                           (const void *)(node->offset + args->offset + node->parameter));
         }

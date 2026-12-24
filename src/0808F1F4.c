@@ -9,9 +9,9 @@ typedef struct {
     u8 flag_14;
     u8 flag_15;
     u8 unknown_16;
-    u8 variant;
-    u8 flip_x;
-    u8 flip_y;
+    u8 obj_mode;
+    u8 mosaic;
+    u8 color_256;
     u8 unknown_1a[4];
     u8 parameter_1e;
     u8 unknown_1f[0x135];
@@ -56,14 +56,14 @@ void func_0808F1F4(const void *object, RenderView *view)
                 RenderRecord *record = view->record;
                 func_08001F34(graphics,
                     record->x + offset_x, record->y + offset_y,
-                    record->variant, record->flip_x, record->flip_y,
+                    record->obj_mode, record->mosaic, record->color_256,
                     flip_x, flip_y, value, mode, parameter);
             } else {
                 u16 value = func_08021C8C(object);
                 u32 parameter = func_08021E60(object);
                 data_0839402C(view->record->graphics,
                     view->record->x + offset_x, view->record->y + offset_y,
-                    view->record->variant, view->record->flip_x, view->record->flip_y,
+                    view->record->obj_mode, view->record->mosaic, view->record->color_256,
                     view->record->flag_14, view->record->flag_15, value,
                     &view->record->parameter_1e, parameter, affine);
             }
@@ -78,7 +78,7 @@ void func_0808F1F4(const void *object, RenderView *view)
                 RenderRecord *record = view->record;
                 func_08001F34(graphics,
                     record->x + offset_x, record->y + offset_y,
-                    record->variant, record->flip_x, record->flip_y,
+                    record->obj_mode, record->mosaic, record->color_256,
                     flip_x, flip_y, value, mode, parameter);
             } else {
                 u32 mode = (u8)func_08021C2C(object) ? 2 : view->mode;

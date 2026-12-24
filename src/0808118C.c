@@ -38,8 +38,8 @@ extern Context0808118C *data_03002818;
 extern Render0808118C data_030009E0[];
 extern const u8 data_0851BA62[];
 extern u16 func_08017FC4(const Control0808118C *control);
-extern void func_08001F34(const void *source, s32 x, s32 y, u8 variant,
-                         u8 flip_x, u8 flip_y, u8 flag_28, u8 flag_29,
+extern void func_08001F34(const void *source, s32 x, s32 y, u8 obj_mode,
+                         u8 mosaic, u8 color_256, u8 flip_x, u8 flip_y,
                          u32 value, u8 mode, const void *transform);
 
 /* Complete target [0x0808118C, 0x080812E8): 348 bytes, 160 instructions.

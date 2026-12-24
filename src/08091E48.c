@@ -54,8 +54,8 @@ extern const BlendStep data_0839430C[];
 /* The definition (src/080A946C.c) forwards r0 to func_080A8DB8 unnamed;
  * the state is loaded for it at 0x08091E68. */
 extern void func_080A946C(AnimationState *state);
-extern void func_08001F34(const void *source, s32 x, s32 y, u8 variant,
-                          u8 flip_x, u8 flip_y, u8 flag_28, u8 flag_29,
+extern void func_08001F34(const void *source, s32 x, s32 y, u8 obj_mode,
+                          u8 mosaic, u8 color_256, u8 flip_x, u8 flip_y,
                           u32 value, u8 mode, const void *transform);
 extern void func_08022854(u8 *object);
 extern void func_08141748(u16 interval);

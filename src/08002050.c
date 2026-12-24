@@ -9,26 +9,26 @@ extern u32 func_080014C8(const void *source, s32 x, s32 y, u32 flags,
                          u32 attributes, u8 priority, u32 layer, void *buffer,
                          u32 count, u32 cursor);
 
-void func_08002050(const void *source, s32 x, s32 y, u8 palette,
-                   u8 flip_x, u8 flip_y, u8 option_a, u8 option_b,
+void func_08002050(const void *source, s32 x, s32 y, u8 obj_mode,
+                   u8 mosaic, u8 color_256, u8 flip_x, u8 flip_y,
                    u32 attributes, u8 priority, u32 layer)
 {
     u8 *buffer_index = &data_03002F58;
     u8 *buffer = data_03003170[*buffer_index];
     u32 *cursors = data_03003168;
     u32 cursor = cursors[*buffer_index];
-    u32 flags = (u32)palette << 10;
+    u32 flags = (u32)obj_mode << 10;
 
-    if (flip_x) {
+    if (mosaic) {
         flags |= 0x1000;
     }
-    if (flip_y) {
+    if (color_256) {
         flags |= 0x2000;
     }
-    if (option_a) {
+    if (flip_x) {
         flags |= 0x10000000;
     }
-    if (option_b) {
+    if (flip_y) {
         flags |= 0x20000000;
     }
     cursors[*buffer_index] = func_080014C8(source, x, y, flags, attributes,

@@ -13,8 +13,8 @@ typedef struct {
 
 extern const u8 data_08391544[];
 extern const u8 data_08391530[];
-extern void func_08001F34(const void *source, s32 x, s32 y, u8 variant,
-                          u8 flip_x, u8 flip_y, u8 flag_28, u8 flag_29,
+extern void func_08001F34(const void *source, s32 x, s32 y, u8 obj_mode,
+                          u8 mosaic, u8 color_256, u8 flip_x, u8 flip_y,
                           u32 value, u8 mode, const void *transform);
 
 /* 080292E0..08029350: 112 bytes, 50 instructions. */
