@@ -168,5 +168,30 @@
         "what": "the three frames, durations 30, 16 and 128"
       }
     ]
+  },
+  "0x080A8BC4": {
+    "review": "The divisor at 0x080A8C3E is r6. It is 100 on the first pass of the loop (0x080A8C20). Each pass ends by dividing it by 10 (0x080A8C6A, 0x080A8C6E), so it is 10 on the second pass and 1 on the third. r8 counts the passes from 2 down, and the loop ends after the third (0x080A8C34 to 0x080A8C36, 0x080A8C60 to 0x080A8C74), so the 0 that the last division leaves in r6 is never a divisor. Nothing else in the loop writes r6 or r8, nothing outside it branches into it, and __divsi3 writes neither. Nothing is assumed.",
+    "rows": [
+      {
+        "site": "0x080A8C3E",
+        "expression": "R1@0x080A8C3E",
+        "claim": [
+          "not 0",
+          "not INT_MIN / -1"
+        ]
+      }
+    ],
+    "rests_on": [
+      {
+        "function": "0x080A8BC4",
+        "sha256": "84fcea60f9ead16b0a52ee32d0da325e71e47517cadeef953c3fe890940e1f39",
+        "what": "the function itself, with the loop"
+      },
+      {
+        "function": "0x081426B8",
+        "sha256": "80b13b14c17b297e6c92a50aeddcacdffbe951729bcb1290e205055950655884",
+        "what": "__divsi3, which restores r4 and writes none of r5 to r11"
+      }
+    ]
   }
 }
