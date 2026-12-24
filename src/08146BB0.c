@@ -36,7 +36,14 @@ void func_08146BB0(PaletteEffect *effect)
         u16 insertion;
 
         if (effect->flags & 2) {
+            /* BUG: with first 0 this never ends: index is unsigned, so it is
+             * always >= 0.  No effect in the ROM rotates a range that starts
+             * at 0; see docs/bugs/08146864. */
+#ifdef BUGFIX
+            for (index = effect->last; index > effect->first; index--)
+#else
             for (index = effect->last; index >= effect->first; index--)
+#endif
                 data_03003860[index] = data_03003860[index - 1];
             insertion = effect->first;
         } else {
