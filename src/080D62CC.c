@@ -13,8 +13,8 @@ struct Movement080D62CC {
     s16 start_y;
     s16 end_x;
     s16 end_y;
-    u16 start_offset;
-    u16 end_offset;
+    s16 start_offset;
+    s16 end_offset;
     u16 count;
     u16 unknown_12;
     const s16 *x;
@@ -41,7 +41,7 @@ extern struct Task *func_08005B6C(
 struct Task *func_080D62CC(void **object,
                          const struct Coordinates080D62CC *from,
                          const struct Coordinates080D62CC *to,
-                         u16 start_offset, u16 end_offset, u16 count,
+                         s16 start_offset, s16 end_offset, u16 count,
                          const s16 *x, const s16 *y, u16 behavior,
                          struct Task *parent)
 {
