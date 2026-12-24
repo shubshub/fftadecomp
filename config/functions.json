@@ -1,31 +1,24 @@
 [
   {
-    "end": "0x080000F4",
+    "end": "0x080000FC",
     "instrs": 13,
     "kind": "entry",
     "mode": "arm",
     "rom": "0x080000C0"
   },
   {
-    "end": "0x0800025C",
-    "instrs": 52,
-    "kind": "call",
+    "end": "0x08000254",
+    "instrs": 80,
+    "kind": "pointer",
     "mode": "arm",
-    "rom": "0x0800018C"
+    "rom": "0x080000FC"
   },
   {
-    "end": "0x0800025C",
-    "instrs": 30,
-    "kind": "call",
-    "mode": "arm",
-    "rom": "0x080001E4"
-  },
-  {
-    "end": "0x08000295",
-    "instrs": 32,
-    "kind": "call",
+    "end": "0x08000438",
+    "instrs": 176,
+    "kind": "pointer",
     "mode": "thumb",
-    "rom": "0x08000255"
+    "rom": "0x08000254"
   },
   {
     "end": "0x08000460",
@@ -38388,6 +38381,13 @@
     "rom": "0x0814187C"
   },
   {
+    "end": "0x0814188A",
+    "instrs": 3,
+    "kind": "call",
+    "mode": "thumb",
+    "rom": "0x08141884"
+  },
+  {
     "end": "0x08141890",
     "instrs": 2,
     "kind": "call",
@@ -38659,6 +38659,41 @@
     "kind": "call",
     "mode": "thumb",
     "rom": "0x08142268"
+  },
+  {
+    "end": "0x0814226E",
+    "instrs": 1,
+    "kind": "call",
+    "mode": "thumb",
+    "rom": "0x0814226C"
+  },
+  {
+    "end": "0x08142272",
+    "instrs": 1,
+    "kind": "call",
+    "mode": "thumb",
+    "rom": "0x08142270"
+  },
+  {
+    "end": "0x08142276",
+    "instrs": 1,
+    "kind": "call",
+    "mode": "thumb",
+    "rom": "0x08142274"
+  },
+  {
+    "end": "0x0814227A",
+    "instrs": 1,
+    "kind": "call",
+    "mode": "thumb",
+    "rom": "0x08142278"
+  },
+  {
+    "end": "0x0814227E",
+    "instrs": 1,
+    "kind": "call",
+    "mode": "thumb",
+    "rom": "0x0814227C"
   },
   {
     "end": "0x081426B8",
@@ -39102,6 +39137,13 @@
     "rom": "0x081448BE"
   },
   {
+    "end": "0x081448DA",
+    "instrs": 11,
+    "kind": "pointer",
+    "mode": "thumb",
+    "rom": "0x081448C4"
+  },
+  {
     "end": "0x081448FC",
     "instrs": 16,
     "kind": "call",
@@ -39130,6 +39172,13 @@
     "rom": "0x08144944"
   },
   {
+    "end": "0x0814496A",
+    "instrs": 5,
+    "kind": "pointer",
+    "mode": "thumb",
+    "rom": "0x08144960"
+  },
+  {
     "end": "0x0814498C",
     "instrs": 15,
     "kind": "thumb-prologue",
@@ -39137,11 +39186,109 @@
     "rom": "0x0814496C"
   },
   {
+    "end": "0x081449A6",
+    "instrs": 13,
+    "kind": "pointer",
+    "mode": "thumb",
+    "rom": "0x0814498C"
+  },
+  {
+    "end": "0x081449BC",
+    "instrs": 10,
+    "kind": "pointer",
+    "mode": "thumb",
+    "rom": "0x081449A8"
+  },
+  {
     "end": "0x081449EA",
     "instrs": 22,
     "kind": "thumb-prologue",
     "mode": "thumb",
     "rom": "0x081449BC"
+  },
+  {
+    "end": "0x081449F6",
+    "instrs": 4,
+    "kind": "pointer",
+    "mode": "thumb",
+    "rom": "0x081449EC"
+  },
+  {
+    "end": "0x08144A0C",
+    "instrs": 9,
+    "kind": "pointer",
+    "mode": "thumb",
+    "rom": "0x081449F8"
+  },
+  {
+    "end": "0x08144A1E",
+    "instrs": 8,
+    "kind": "pointer",
+    "mode": "thumb",
+    "rom": "0x08144A0C"
+  },
+  {
+    "end": "0x08144A4E",
+    "instrs": 20,
+    "kind": "pointer",
+    "mode": "thumb",
+    "rom": "0x08144A20"
+  },
+  {
+    "end": "0x08144A62",
+    "instrs": 8,
+    "kind": "pointer",
+    "mode": "thumb",
+    "rom": "0x08144A50"
+  },
+  {
+    "end": "0x08144A78",
+    "instrs": 9,
+    "kind": "pointer",
+    "mode": "thumb",
+    "rom": "0x08144A64"
+  },
+  {
+    "end": "0x08144A8C",
+    "instrs": 9,
+    "kind": "pointer",
+    "mode": "thumb",
+    "rom": "0x08144A78"
+  },
+  {
+    "end": "0x08144A9E",
+    "instrs": 8,
+    "kind": "pointer",
+    "mode": "thumb",
+    "rom": "0x08144A8C"
+  },
+  {
+    "end": "0x08144AAA",
+    "instrs": 4,
+    "kind": "pointer",
+    "mode": "thumb",
+    "rom": "0x08144AA0"
+  },
+  {
+    "end": "0x08144AC4",
+    "instrs": 11,
+    "kind": "pointer",
+    "mode": "thumb",
+    "rom": "0x08144AAC"
+  },
+  {
+    "end": "0x08144AD8",
+    "instrs": 9,
+    "kind": "pointer",
+    "mode": "thumb",
+    "rom": "0x08144AC4"
+  },
+  {
+    "end": "0x08144AF0",
+    "instrs": 9,
+    "kind": "pointer",
+    "mode": "thumb",
+    "rom": "0x08144AD8"
   },
   {
     "end": "0x08144B2C",
@@ -39198,6 +39345,13 @@
     "kind": "call",
     "mode": "thumb",
     "rom": "0x08145048"
+  },
+  {
+    "end": "0x0814506E",
+    "instrs": 5,
+    "kind": "pointer",
+    "mode": "thumb",
+    "rom": "0x08145064"
   },
   {
     "end": "0x08145082",
@@ -40173,6 +40327,13 @@
     "rom": "0x08148B60"
   },
   {
+    "end": "0x0814913C",
+    "instrs": 3,
+    "kind": "return",
+    "mode": "thumb",
+    "rom": "0x08149130"
+  },
+  {
     "end": "0x0814914C",
     "instrs": 5,
     "kind": "call",
@@ -40262,13 +40423,6 @@
     "kind": "call",
     "mode": "thumb",
     "rom": "0x0814941C"
-  },
-  {
-    "end": "0x0814D520",
-    "instrs": 496,
-    "kind": "thumb-prologue",
-    "mode": "thumb",
-    "rom": "0x0814D140"
   },
   {
     "end": "0x081501FC",
