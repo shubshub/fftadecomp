@@ -67,12 +67,7 @@ typedef struct {
 
 typedef struct TransferRecord TransferRecord;
 
-typedef struct {
-    u16 bg[16][16];
-    u16 obj[16][16];
-} PaletteBuffer;
-
-extern PaletteBuffer data_03003860;
+extern u16 data_03003860[][16];
 
 extern void func_080DE33C(void *object, s8 value, u8 selector);
 extern u8 func_080DE488(void *object);
@@ -97,6 +92,17 @@ extern u8 func_08099C10(const void *object);
     func_0814186C(fill_source, (destination), \
                   0x01000000 | ((size) / 2 & 0x1FFFFF)); \
 } while (0)
+
+/* Stores one 4-bit pixel as a byte in the palette bank.  A transparent pixel
+ * takes the fill colour, as in the 4bpp loop, but that is not stored: the ROM
+ * has the arm as a block of its own for the high nibble
+ * (0x080DB1CE-0x080DB1D0) and only the branch at 0x080DB194 for the low one. */
+#define DRAW_PIXEL(target, pixel, parameters) { \
+    if ((pixel) == 0) \
+        (pixel) = (parameters).fill; \
+    else \
+        (target) = (pixel) | ((parameters).palette << 4); \
+}
 
 u32 func_080DB00C(void *task, BackgroundTask *control, BackgroundState *state)
 {
@@ -168,23 +174,14 @@ u32 func_080DB00C(void *task, BackgroundTask *control, BackgroundState *state)
             if (hflip)
                 x = 7;
             for (i = 0; i < sizeof(state->source); i++) {
-                /* The transparent arms' assignments are dead; the arm is in
-                 * the ROM as its own block at 0x080DB1CE..0x080DB1D0 (high
-                 * nibble), which a plain `if (pixel)` does not give. */
                 pixel = *source & 0x0F;
-                if (pixel == 0)
-                    pixel = state->parameters.fill;
-                else
-                    destination[x] = pixel | (state->parameters.palette << 4);
+                DRAW_PIXEL(destination[x], pixel, state->parameters);
                 if (hflip)
                     x--;
                 else
                     x++;
                 pixel = *source >> 4;
-                if (pixel == 0)
-                    pixel = state->parameters.fill;
-                else
-                    destination[x] = pixel | (state->parameters.palette << 4);
+                DRAW_PIXEL(destination[x], pixel, state->parameters);
                 if (hflip) {
                     if (--x < 0) {
                         destination += 8;
@@ -294,8 +291,10 @@ u32 func_080DB00C(void *task, BackgroundTask *control, BackgroundState *state)
         control->state++;
         break;
     case 0x105:
-        func_0814186C(data_03003860.obj[func_08099C10(state->parameters.object)],
-                      data_03003860.bg[state->parameters.palette], 16);
+        /* The sixteen sprite palettes follow the sixteen background ones. */
+        func_0814186C(
+            data_03003860[16 + func_08099C10(state->parameters.object)],
+            data_03003860[state->parameters.palette], 16);
         control->state = 2;
         break;
     }
