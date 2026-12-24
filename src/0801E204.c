@@ -38,21 +38,21 @@ extern void func_080034B8(u16 control, u8 layer);
  * out-of-line copy.
  */
 
-/* An inlined copy of func_0801E54C ([0801E54C, 0801E558), not yet indexed). */
+/* An inlined copy of func_0801E54C (src/0801E54C.c). */
 static inline void inlined_0801E54C(u8 first, u8 second)
 {
     g_state_02007F40.first_layer = first;
     g_state_02007F40.second_layer = second;
 }
 
-/* An inlined copy of func_0801E558 ([0801E558, 0801E564), not yet indexed). */
+/* An inlined copy of func_0801E558 (src/0801E558.c). */
 static inline void inlined_0801E558(u8 first, u8 second)
 {
     g_state_02007F40.first_mode = first;
     g_state_02007F40.second_mode = second;
 }
 
-/* An inlined copy of func_0801E564 ([0801E564, 0801E574), not yet indexed). */
+/* An inlined copy of func_0801E564 (src/0801E564.c). */
 static inline void inlined_0801E564(u32 a, u32 b, u32 c)
 {
     g_state_02007F40.source_a = a;
@@ -60,14 +60,14 @@ static inline void inlined_0801E564(u32 a, u32 b, u32 c)
     g_state_02007F40.source_c = c;
 }
 
-/* An inlined copy of func_0801E574 ([0801E574, 0801E580), not yet indexed). */
+/* An inlined copy of func_0801E574 (src/0801E574.c). */
 static inline void inlined_0801E574(u8 first, u8 second)
 {
     g_state_02007F40.unknown_1C = first;
     g_state_02007F40.unknown_1D = second;
 }
 
-/* An inlined copy of func_0801E580 ([0801E580, 0801E58C), not yet indexed). */
+/* An inlined copy of func_0801E580 (src/0801E580.c). */
 static inline void inlined_0801E580(u16 value)
 {
     g_state_02007F40.fill_tile = value;
