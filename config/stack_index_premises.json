@@ -825,5 +825,42 @@
         "what": "its only caller"
       }
     ]
+  },
+  "0x080EC7DC": {
+    "review": "LOAD premise. Both indices are bytes func_0801E620 (bl at 0x080EC9AA) has just written into this frame at sp+0xC and sp+0xD: it copies g_state_02007F40 bytes 2 and 3 there (ldrb/strb at 0x0801E622..0x0801E628) and does nothing else. No call between it and the two loads (0x080EC9C2, 0x080EC9FC) is given a frame address, and this function stores to neither byte. Each index selects a halfword of the 8-byte stack copy of 0x08149CE0 (0, 1, 2, 3; the BGxCNT priority bits), so the loads at 0x080EC9CA and 0x080ECA04 stay inside it for 0..3. The static writers of bytes 2 and 3 are the ones the 0x0801E2A4 entry lists: func_0801E204 stores 2 and 3, right after the zero fill of 0x450 bytes from 0x02007F40 in func_0801A060 (0x0801A084); the setter at 0x0801E558 has no BL or pointer reference; func_0801D2B8 and func_0801D494 change bytes 0 and 1 only. So the values are 2 and 3, or 0 before the initialiser has run. This rules out static writers only, with the residue of the 0x0801E2A4 entry: a store through a computed pointer or a bulk copy over 0x02007F40 is not excluded beyond its literal and store scans.",
+    "rows": [
+      {
+        "site": "0x080EC9CA",
+        "expression": "(u32)u8[entry_SP-0x24]@0x080EC9C2",
+        "bound": 4
+      },
+      {
+        "site": "0x080ECA04",
+        "expression": "(u32)u8[entry_SP-0x23]@0x080EC9FC",
+        "bound": 4
+      }
+    ],
+    "rests_on": [
+      {
+        "function": "0x0801D2B8",
+        "sha256": "0459ce0941f4a4701870a5cad1c203a49e83b797dd2e95cdaef633733533f9b1",
+        "what": "saves and replaces bytes 0 and 1"
+      },
+      {
+        "function": "0x0801D494",
+        "sha256": "fd349de9906cbe401240e509c27f225f7ec8afbb595f0da7129482af900b2392",
+        "what": "restores bytes 0 and 1"
+      },
+      {
+        "function": "0x0801E204",
+        "sha256": "f9f705e96043f4714c481a477f0b528c7c001676d126eaba1c713367f5669bd6",
+        "what": "stores bytes 0 to 3"
+      },
+      {
+        "function": "0x0801E620",
+        "sha256": "349113f30eac7b0804d4a9e2ee43b9f67863030453dd252513a37e8a125eab7c",
+        "what": "copies bytes 2 and 3 into this frame"
+      }
+    ]
   }
 }
