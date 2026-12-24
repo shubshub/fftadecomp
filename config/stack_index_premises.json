@@ -862,5 +862,81 @@
         "what": "copies bytes 2 and 3 into this frame"
       }
     ]
+  },
+  "0x080DB00C": {
+    "review": "LOAD premise. The index is shape * 16 + size * 4 into the 48-byte stack copy of 0x08149B34 (12 sprite sizes, 3 shapes by 4 sizes), from two attribute bytes of one 6-byte cell of a sprite's cell list. R6 at both loads is list + 2 + 6 * i, with i below the list's count; the list is the result of func_080DBD30 (0x080DB24C), kept at sp+0x40 and stored nowhere else. Size is two bits, so the bounds hold exactly when shape is not 3. Checked in the ROM: no cell has shape 3. The list is the word at +0x28 of the body sprite (+0x44) of the unit object the task was given. func_080210E4 and func_08021484 copy it from +0x2C, where func_080210E4 stores 0x08852E7C plus the offset in an animation frame with command 1 (func_08021618 only clears it). All 27,818 frames of the 4,934 animations in the 248 tables of g_table_08390E44 were read: the 19,491 frames with command 1 name 164 lists, which fill 0x08852E7C..0x088540F8 with no gap or overlap, and their 734 cells have shapes 0, 1 and 2 only. The other setter, func_08021DA0, is called on a unit's marker (+0x48) and on a projectile's sprite, never on a body sprite. Premise: when phase 0x102 runs, the object is a unit object whose body sprite has a cell list. With a null list the function would read its cells from address 0. The list is null before the sprite's first frame is loaded and after a frame with command 6; func_08021DA8 also returns 0 if flag 0x40 is clear, and no caller clears that flag on a body sprite. Command 6 occurs in five body animations: four of sprite 116, which only characters 0x4D..0x50 use, and those are in none of the 2,850 unit definitions of the 442 battle scenes; and the last frame of animation 0x54 of sprite 90 (jobs 0x31 and 0x32). The task has two creators. func_080DC1E8 starts it directly and has seven callers. func_080DB540 starts it (0x080DB5A6) as part of its own task, for the object it was given; that task is started by func_080DC268, which has three callers, and by func_080DC2AC, which has no call and no pointer to it. So ten effects can start it. None of those effects asks for animation 0x54, and the scripted ones name characters 0x1C, 0x1D, 0x20 and 0x51, whose sprites never blank. Not excluded: a task started on a unit of those two jobs after its animation 0x54 has ended and before its next frame is loaded; a script that places characters 0x4D..0x50; and writers of the sprite beyond the call and literal scans.",
+    "rows": [
+      {
+        "site": "0x080DB2E8",
+        "expression": "(u32)((((u8[(R6@0x080DB2D2 + 3)]@0x080DB2D2 << 24) >> 30) << 2) + (((u8[(R6@0x080DB2DA + 1)]@0x080DB2DA << 24) >> 30) << 4))",
+        "bound": 48
+      },
+      {
+        "site": "0x080DB2F8",
+        "expression": "(u32)((((u8[(R6@0x080DB2D2 + 3)]@0x080DB2D2 << 24) >> 30) << 2) + (((u8[(R6@0x080DB2DA + 1)]@0x080DB2DA << 24) >> 30) << 4))",
+        "bound": 47
+      }
+    ],
+    "rests_on": [
+      {
+        "function": "0x080210E4",
+        "sha256": "c542b4b0f768ef01b5bb86649f640a97a45fadfa6d3cffd41bae9bc1e7e18615",
+        "what": "the only loader of a cell list"
+      },
+      {
+        "function": "0x08021484",
+        "sha256": "ba9ff8e0e1e71681277227464b9c2e3a577f5acd89a17238ea95d70f17ef01eb",
+        "what": "repeats a deferred load"
+      },
+      {
+        "function": "0x08021DA8",
+        "sha256": "8c4ffb08262e55a2aba6599e97e73350088e683975f34cb544d7e7ad43fe4693",
+        "what": "reads the list"
+      },
+      {
+        "function": "0x080DB540",
+        "sha256": "531d2e08fd82a1aa85c2177ee6ca4bdbfe6c473cbeb8e0bf860d13e382b10754",
+        "what": "starts this task for its own object"
+      },
+      {
+        "function": "0x080DBD30",
+        "sha256": "6dae2ee79dd6029e3ecec6be5e352246e201416ce135ff388b09f85a64639ea8",
+        "what": "returns the list to this function"
+      },
+      {
+        "function": "0x080DC1E8",
+        "sha256": "fa9876c30691236cc4a1439ae30866d5de073545308931e56bd05958c680778a",
+        "what": "starts this task"
+      },
+      {
+        "function": "0x080DC268",
+        "sha256": "92c993ae4bd0dec2efaaa7913a424d61e3cd9f65ab0b4b60b832aafecd0d9a26",
+        "what": "starts func_080DB540's task"
+      },
+      {
+        "data": [
+          "0x0836DAA4",
+          "0x08391224"
+        ],
+        "sha256": "4eefe0c0f0b6886bb9918eff077b63f859d43bf0cbff686af852dd67c3d62275",
+        "what": "the animation tables and g_table_08390E44"
+      },
+      {
+        "data": [
+          "0x08852E7C",
+          "0x088540F8"
+        ],
+        "sha256": "f9b1c1837c4c6e82004eb6223b57efde4e4fc32c28520f5f66fe081a9b4d79a5",
+        "what": "the 164 cell lists"
+      },
+      {
+        "data": [
+          "0x088540FC",
+          "0x088E9C08"
+        ],
+        "sha256": "73947a7427603e8e411b72f2f3805ca5c16b472605f441bd3feb5dffa712947e",
+        "what": "the animations"
+      }
+    ]
   }
 }
