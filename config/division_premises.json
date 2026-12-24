@@ -38,5 +38,112 @@
         "what": "caller of func_0809D7E4, passes 16"
       }
     ]
+  },
+  "0x0809FDC0": {
+    "review": "The divisor at 0x0809FE66 and 0x0809FE9E is the halfword at 0x0200F8A0. Only five functions name its object (scan of all functions). Three of them store the divisor, always 8: func_080A1600 and func_080A1A14 directly, and func_080A83A4 from its second argument, which is 8 at all eight calls. Every step without a store, in func_080A5B98 and in the callers of func_080A83DC, follows such a store. Assumed, not proved: no store through an untracked pointer or past the end of an array changes that halfword or the phases and flags that set this order. One such case is known: func_080A433C has no check for a 15th sequence, which would lie on those flags. The divisor at 0x0809FE88 and 0x0809FEC0 is the absolute value of the dividend, so it is never -1.",
+    "rows": [
+      {
+        "site": "0x0809FE66",
+        "expression": "R1@0x0809FE66",
+        "claim": [
+          "not 0",
+          "not INT_MIN / -1"
+        ]
+      },
+      {
+        "site": "0x0809FE88",
+        "expression": "R1@0x0809FE88",
+        "claim": [
+          "not INT_MIN / -1"
+        ]
+      },
+      {
+        "site": "0x0809FE9E",
+        "expression": "R1@0x0809FE9E",
+        "claim": [
+          "not 0",
+          "not INT_MIN / -1"
+        ]
+      },
+      {
+        "site": "0x0809FEC0",
+        "expression": "R1@0x0809FEC0",
+        "claim": [
+          "not INT_MIN / -1"
+        ]
+      }
+    ],
+    "rests_on": [
+      {
+        "function": "0x080A10D4",
+        "sha256": "9ae76f6b2b1be4c3fae367a501bc7ac9af1301a8075e1c8e1581842aaa019a0f",
+        "what": "clears the path request, so func_080A1600 starts at its phase 0"
+      },
+      {
+        "function": "0x080A1600",
+        "sha256": "ab6bd94ac642cb4c81a1f0f73c57d08c5af6528a7b76abc85977879448eda862",
+        "what": "returns 0 with offscreen set only after its phase 5 has stored 8 in 0x0200F8A0"
+      },
+      {
+        "function": "0x080A1A14",
+        "sha256": "57f8a94f12f6a9f6ded81569cbc31667964584a0166536ed65fecfe9b28d6e8e",
+        "what": "stores 8 in 0x0200F8A0 in the call that returns 0 with offscreen set"
+      },
+      {
+        "function": "0x080A5A7C",
+        "sha256": "543ffd380a668758ebe40b6ce18f504c02c02020999e9f6f90a782a8ce714e46",
+        "what": "sets only bit 3 of the battle's flags"
+      },
+      {
+        "function": "0x080A5B98",
+        "sha256": "24e724941dcd7e4149f47b4b22ed9327e06cf7762b35325bf1e78921b558d674",
+        "what": "takes the step without a store when bit 0 of the battle's flags is set; sets that bit only after func_080A1600 or func_080A1A14 returned 0 with offscreen set"
+      },
+      {
+        "function": "0x080A8194",
+        "sha256": "b97a114f88c399d2fbb878ebc5497518c1cea0358df625fc7f5d1e788129d607",
+        "what": "allocates and clears the battle state with the flags"
+      },
+      {
+        "function": "0x080A83A4",
+        "sha256": "8adc3de9b70595ad94dfa52933416abbc09b79f9406d04c819ca9e0e7f022993",
+        "what": "stores its second argument in 0x0200F8A0 unless it is 0"
+      },
+      {
+        "function": "0x080A83DC",
+        "sha256": "6494bfe95a6c72b91d53def5ca22a9675f4ae69f8bfa3e75daabd9008a6f782a",
+        "what": "takes the step without a store"
+      },
+      {
+        "function": "0x080ABBD8",
+        "sha256": "dae6859498339febe3f11f6f0aae5cba1fc3baf2ebb91f007ee7ceb05804d9a6",
+        "what": "passes 8 to func_080A83A4, then calls func_080A83DC in the next phase"
+      },
+      {
+        "function": "0x080AC05C",
+        "sha256": "ae7ec323c80a56cabde6d0010e3f47a2493400f150e915bc91050fdb26517ca7",
+        "what": "passes 8 to func_080A83A4, then calls func_080A83DC in the next phase"
+      },
+      {
+        "function": "0x080AD168",
+        "sha256": "3905ba084d5f31642c7e698a685765a484b4f22f1787312332d53bbd5ff7b3e5",
+        "what": "passes 8 to func_080A83A4, then calls func_080A83DC in the next two phases"
+      },
+      {
+        "function": "0x080AE7D8",
+        "sha256": "b75d1178378a93f2c3c19e9ed9fe5b2c1d570bd5e1d26cb88c85830ad79fc3d2",
+        "what": "passes 8 to func_080A83A4, then calls func_080A83DC in the next two phases"
+      },
+      {
+        "function": "0x080B0E78",
+        "sha256": "d8799e7a6702437ece206745f2e6d42eeb067b7754304ef72a1cf66dc8d2610e",
+        "what": "passes 8 to func_080A83A4, then calls func_080A83DC in the next two phases"
+      },
+      {
+        "function": "0x080B351C",
+        "sha256": "6404d820c5cfd0e1cce98b10cbf8047f005e2c1eb14062e33b2d953254a6b65c",
+        "what": "passes 8 to func_080A83A4 three times; clears the entry before it starts one of the five functions above"
+      }
+    ]
   }
 }
