@@ -127,8 +127,14 @@ s32 func_080BE5F4(struct Context080BE5F4 *context, u8 x, u8 y, s8 target_x,
             if (entry && entry->unit != context->unit) {
                 struct Action080BE5F4 *record = find_action(entry, context->action);
 
-                /* The ROM reads record->value without a NULL check. */
+                /* BUG: record is 0 when the unit's list has no entry for this
+                 * action, and the ROM reads record->value through it
+                 * (0x080BE6F4); docs/bugs/080BE5F4. */
+#ifdef BUGFIX
+                if (record != 0 && record->value != 0) {
+#else
                 if (record->value != 0) {
+#endif
                     s32 value;
 
                     if (context->mode & 1)

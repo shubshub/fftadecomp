@@ -205,9 +205,16 @@ u32 func_080BEF28(PositionSearch *search, void *work)
                     if (entry)
                         action = find_action(entry, search->action);
                 }
-                /* The group lookup must supply an action on this path. The
-                 * original reads its flags before the pointer check below. */
+                /* BUG: action can be NULL here: some actions cover the tile of
+                 * the unit that uses them and do nothing to it, so it has no
+                 * record of its own.  The ROM reads the flags first, at address
+                 * 0x11 in the BIOS (0x080BF33A).  Bit 0 of what comes back is 0,
+                 * so the result is the same: docs/bugs/080BEF28. */
+#ifdef BUGFIX
+                if (action && (action->flags & 1))
+#else
                 if (action->flags & 1)
+#endif
                     continue;
                 if (action && action->value > 0)
                     continue;
