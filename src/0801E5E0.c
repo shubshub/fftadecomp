@@ -50,12 +50,12 @@ extern Struct02007F40 g_state_02007F40;
 void func_08019E84(void);
 void func_0801DA10(void);
 
-void func_0801E5E0(u32 a, s16 b, u16 c, u16 d, u16 e) {
+void func_0801E5E0(s16 x, s16 y) {
     s32 changed = 0;
 
-    g_state_02007F40.field_24 = a;
-    if (g_state_02007F40.field_26 != b) {
-        g_state_02007F40.field_26 = (u16)b;
+    g_state_02007F40.field_24 = x;
+    if (g_state_02007F40.field_26 != y) {
+        g_state_02007F40.field_26 = y;
         changed = 1;
     }
     func_08019E84();

@@ -27,8 +27,8 @@ typedef struct {
     u8 unknown_140[4];
     const u8 *send;
     void *send_destination;
-    void *receive;
     void *receive_source;
+    void *receive;
 } SerialTransfer;
 
 extern SerialTransfer data_030028A0;
@@ -36,7 +36,7 @@ extern u16 func_080027B8(const u8 *data, u16 count);
 
 /* 0x08003D9C: complete 236-byte owner. */
 u32 func_08003D9C(const u8 *send, void *send_destination, u16 send_count,
-                  void *receive, void *receive_source, u16 receive_count)
+                  void *receive_source, void *receive, u16 receive_count)
 {
     SerialTransfer *state = &data_030028A0;
 
@@ -50,8 +50,8 @@ u32 func_08003D9C(const u8 *send, void *send_destination, u16 send_count,
     state->send_chunks = (send_count + 5) / 6;
     state->send_count = send_count;
     state->send_checksum = ~func_080027B8(send, send_count);
-    state->receive = receive;
     state->receive_source = receive_source;
+    state->receive = receive;
     state->receive_position = 0;
     state->receive_counter = 0;
     state->receive_chunks = (receive_count + 5) / 6;

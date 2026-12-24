@@ -32,7 +32,7 @@ typedef struct {
 extern Motion0801B898 data_02007F74;
 extern Position0801B898 g_state_02007F40;
 extern void func_0800777C(void *state, u16 count);
-extern void func_0801E5E0(u32 x, s16 y);
+extern void func_0801E5E0(s16 x, s16 y);
 
 void func_0801B898(void)
 {

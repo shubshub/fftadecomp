@@ -1,6 +1,6 @@
 #include "ffta.h"
 
-extern void func_0801E5E0(u32 x, s16 y);
+extern void func_0801E5E0(s16 x, s16 y);
 extern u16 func_0801B938(s16 x, s16 y);
 
 /* 0801BCF8..0801BD2C: 52 bytes. */
