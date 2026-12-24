@@ -140,7 +140,8 @@ s32 func_080823B0(u32 index)
             /* The row as a 16-bit value beside the 16-bit offset and count,
                as in func_080846B0's copy of this block.  The ROM reads the
                byte with ldrb at 0x08082558 and adds it to the offset at
-               0x0808255A for the compare with count - 1 at 0x0808255E. */
+               0x0808255A for the compare with count - 1 at 0x0808255E.  The
+               ROM doesn't show this type; no form without it was found. */
             s16 row = data_03002818->records[index].cursor.row;
 
             if (offset + row < count - 1) {
