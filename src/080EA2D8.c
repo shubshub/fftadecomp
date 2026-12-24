@@ -11,7 +11,7 @@ extern void *func_080E03F8(void *, const void *, int, int, int, void *);
 extern void func_080D38B4(void);
 extern void *func_080E05DC(void *);
 extern int func_080D8858(void *, int);
-extern int func_080E0570(void **, int);
+extern u8 func_080E0570(void **, u16);
 extern void *func_080DD4A4(void *, int);
 extern void *func_08005B6C(int (*)(void), int, Descriptor *, void *);
 int func_080EA2D8(void *owner, Request *request, State *state)
@@ -55,7 +55,7 @@ int func_080EA2D8(void *owner, Request *request, State *state)
         }
         break;
     case 0x102:
-        if ((u8)func_080E0570(state->children, 2)) request->state = 2;
+        if (func_080E0570(state->children, 2)) request->state = 2;
         break;
     }
     return 0;

@@ -69,7 +69,7 @@ extern void *func_080F1210(void *task);
 extern u8 func_080D8858(void *, int);
 extern void func_080DE390(void *link);
 extern void *func_080DD4A4(void *object, u8 index);
-extern u8 func_080E0570(void **, int);
+extern u8 func_080E0570(void **, u16);
 extern void func_080DBFFC(void *, u32);
 extern u8 func_080D8B4C(void);
 extern void *func_080DCFE4(void *object, const void *record, u8 mode, u16 duration,

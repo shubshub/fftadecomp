@@ -13,7 +13,7 @@ extern u8 func_080D8B4C(void);
 extern void *func_080DFD8C(void *,int,int,int,void *);
 extern void *func_080E051C(void *);
 extern int func_080D8858(void *,int);
-extern u8 func_080E0570(void **,int);
+extern u8 func_080E0570(void **, u16);
 extern void *func_080DD4A4(void *,u8);
 extern int func_080F9524(void *,Descriptor *,void *);
 extern int func_080F9838(void *,Descriptor *,void *);

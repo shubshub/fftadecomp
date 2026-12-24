@@ -13,7 +13,7 @@ extern void func_08000B68(void *,int,void *,int);
 extern void func_080D45D0(const void *,int,int,int,int);
 extern void func_08003620(int);
 extern int func_080035A8(int);
-extern u8 func_080E0570(void **,int);
+extern u8 func_080E0570(void **, u16);
 extern void *func_080DD4A4(void *,int);
 extern void *func_08005B6C(void *,int,void *,void *);
 extern void func_080E8F3C(void);

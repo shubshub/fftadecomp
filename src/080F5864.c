@@ -73,7 +73,7 @@ extern void *func_080DD4A4(void *, u8);
 extern u32 func_080F5710(void *, Descriptor080F5710 *, void *);
 extern void *func_08005B6C(void *callback, int size,
                            Descriptor080F5710 *descriptor, void *owner);
-extern u8 func_080E0570(void **, int);
+extern u8 func_080E0570(void **, u16);
 extern void *func_080D4774(void *);
 extern u8 func_080DBFFC(void *, u8);
 extern u8 func_080D8B4C(void);

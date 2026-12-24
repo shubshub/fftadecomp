@@ -19,7 +19,7 @@ extern void *func_080D3E9C(void *,void *);
 extern void *func_080DFD8C(void *,int,int,int,void *);
 extern void *func_080D4774(void *);
 extern int func_080D8858(void *,int);
-extern int func_080E0570(void **,int);
+extern u8 func_080E0570(void **, u16);
 extern void *func_080DD4A4(void *,u8);
 extern int func_080F9094(void *,Descriptor *,void *);
 extern void *func_08005B6C(void *callback,int size,Descriptor *descriptor,void *owner);
@@ -88,7 +88,7 @@ int func_080F9168(void *owner,Descriptor *desc,State *s)
  s->window=func_080D3F08(s->window);
  if(!s->window) {
  g_control_flags_03000940.display &= ~func_080035A8(2);
- if((u8)func_080D48DC(s->resources,2) && (u8)func_080E0570(s->items,4)) desc->phase=2;
+ if((u8)func_080D48DC(s->resources,2) && func_080E0570(s->items,4)) desc->phase=2;
  }
  } break;
  }

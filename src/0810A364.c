@@ -40,7 +40,7 @@ extern void func_080D38B4(void);
 extern void *func_080E05DC(void *);
 extern u8 func_080D8858(void *, u16);
 extern void *func_080E051C(void *);
-extern u8 func_080E0570(void **, u32);
+extern u8 func_080E0570(void **, u16);
 extern void *func_080DD4A4(void *, u8);
 extern u32 func_0810A134(void *, void *, void *);
 extern u32 func_0810A2A4(void *, void *, void *);

@@ -102,7 +102,7 @@ extern void *func_080D4724(const void *, void *, int);
 extern void *func_080D6134(void *);
 extern void *func_080DD4A4(void *, int);
 extern u8 func_080D48DC(void **, int);
-extern u8 func_080E0570(void **, int);
+extern u8 func_080E0570(void **, u16);
 
 int func_080E72B4(void *context, Descriptor *desc, State *state)
 {

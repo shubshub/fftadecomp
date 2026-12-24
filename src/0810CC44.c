@@ -41,7 +41,7 @@ extern void func_080D38B4(void);
 extern void *func_080E05DC(void *);
 extern u8 func_080D8858(void *, u16);
 extern void *func_080E051C(void *);
-extern u32 func_080E0570(void **, u16);
+extern u8 func_080E0570(void **, u16);
 extern void *func_080DD4A4(void *, u8);
 extern int func_080E2398(void *, void *, void *);
 extern int func_0810CB68(void *, void *, void *);
@@ -112,7 +112,7 @@ int func_0810CC44(void *owner, Descriptor0810CC44 *descriptor, State0810CC44 *st
             descriptor->phase++;
         break;
     case 0x104:
-        if ((u8)func_080E0570(state->handles, 2))
+        if (func_080E0570(state->handles, 2))
             descriptor->phase = 2;
         break;
     }

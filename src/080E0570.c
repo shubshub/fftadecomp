@@ -7,7 +7,7 @@
 u32 func_08005BB0(const void *object);
 void func_08005B58(void *object);
 
-u32 func_080E0570(void **slots, u16 count)
+u8 func_080E0570(void **slots, u16 count)
 {
     u32 complete = 1;
     u16 index;
