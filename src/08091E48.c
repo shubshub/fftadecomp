@@ -56,7 +56,7 @@ extern const BlendStep data_0839430C[];
 extern void func_080A946C(AnimationState *state);
 extern void func_08001F34(const void *source, s32 x, s32 y, u8 obj_mode,
                           u8 mosaic, u8 color_256, u8 flip_x, u8 flip_y,
-                          u32 value, u8 mode, const void *transform);
+                          u32 value, u8 mode, u32 palette);
 extern void func_08022854(u8 *object);
 extern void func_08141748(u16 interval);
 extern void func_08141520(u16 value);
@@ -88,7 +88,7 @@ static inline void draw_animation(AnimationState *state, s32 x, s32 y,
     if (state->current)
         func_08001F34(state->current, x + state->x, y + state->y, variant,
                       0, 0, 0, 0, state->number, 0,
-                      (const void *)(u32)state->unknown_1c);
+                      state->unknown_1c);
 }
 
 u8 func_08091E48(Object08091E48 *object)

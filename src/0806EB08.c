@@ -9,7 +9,7 @@ extern DisplayState *data_0200F428;
 extern const u8 data_08393B00[];
 extern void func_08001F34(const void *source, s32 x, s32 y, u8 obj_mode,
                         u8 mosaic, u8 color_256, u8 flip_x, u8 flip_y,
-                        u32 value, u8 mode, const void *transform);
+                        u32 value, u8 mode, u32 palette);
 
 /* Complete target: [0x0806EB08, 0x0806EB48), 64 bytes, 25 instructions. */
 void func_0806EB08(void)

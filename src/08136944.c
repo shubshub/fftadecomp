@@ -20,7 +20,7 @@ extern void func_080018A0(const void *image, s32 x, s32 y, u32 obj_mode,
                           u32 mode);
 extern void func_08001F34(const void *image, s32 x, s32 y, u8 obj_mode,
                           u8 mosaic, u8 color_256, u8 flip_x, u8 flip_y,
-                          u32 value, u8 mode, const void *transform);
+                          u32 value, u8 mode, u32 palette);
 
 /* Complete target: 0x08136944..0x081369B0, 108 bytes. */
 void func_08136944(const ImageState *state)

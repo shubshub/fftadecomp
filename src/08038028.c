@@ -27,7 +27,7 @@ extern const u8 data_083919CE[];
 extern const u8 data_083919C6[];
 
 void func_08001F34(const void *graphics, s32 x, s32 y, u8 obj_mode,
-    u8 mosaic, u8 color_256, u8 flip_x, u8 flip_y, u32 value, u8 mode, const void *transform);
+    u8 mosaic, u8 color_256, u8 flip_x, u8 flip_y, u32 value, u8 mode, u32 palette);
 
 /* Complete target: [0x08038028, 0x08038238), 528 bytes. */
 void func_08038028(u32 index, void *context)

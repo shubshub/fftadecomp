@@ -77,7 +77,7 @@ extern void func_08021F18(ListObject *resource, s32 x, s32 y, u8, u8, u8, u8,
                           u8, u8, u8);
 extern void func_08001F34(const void *source, s32 x, s32 y, u8 obj_mode,
                           u8 mosaic, u8 color_256, u8 flip_x, u8 flip_y,
-                          u32 value, u8 mode, const void *transform);
+                          u32 value, u8 mode, u32 palette);
 extern void func_08001CF0(const void *source, s32 x, s32 y, u8 mode,
                           u8 first_flag, u8 second_flag, u8 third_flag,
                           u8 fourth_flag, u32 value, u8 count, u32 extra);

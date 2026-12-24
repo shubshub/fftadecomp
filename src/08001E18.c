@@ -7,12 +7,12 @@ extern u32 *data_03002F60[];
 
 extern u32 *func_080014C8(const void *source, s32 x, s32 y,
                          u32 flags, u32 value, u8 mode,
-                         const void *transform, u8 *entries,
+                         u32 palette, u8 *entries,
                          u32 capacity, u32 *output);
 
 void func_08001E18(const void *source, s32 x, s32 y, u8 obj_mode,
                    u8 mosaic, u8 color_256, u8 flip_x, u8 flip_y,
-                   u32 value, u8 mode, const void *transform)
+                   u32 value, u8 mode, u32 palette)
 {
     u8 *entries = data_03002F68[data_03002F58];
     u32 *output = data_03002F60[data_03002F58];
@@ -28,5 +28,5 @@ void func_08001E18(const void *source, s32 x, s32 y, u8 obj_mode,
         flags |= 0x20000000;
 
     data_03002F60[data_03002F58] = func_080014C8(source, x, y, flags,
-        value, mode, transform, entries, 32, output);
+        value, mode, palette, entries, 32, output);
 }
