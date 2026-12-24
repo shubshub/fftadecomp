@@ -145,5 +145,28 @@
         "what": "passes 8 to func_080A83A4 three times; clears the entry before it starts one of the five functions above"
       }
     ]
+  },
+  "0x08140EB8": {
+    "review": "The divisor at 0x081411CC is a frame duration from the ROM table at 0x083A938C: 30, 16 or 128. Phase 2, which divides, is started only by phase 1, after the check that the frame number is below 3, and only phase 3 changes the number. The ROM holds no call or branch to this function and no word with its address (scan of the whole ROM). Assumed, not proved: no code computes or unpacks its address.",
+    "rows": [
+      {
+        "site": "0x081411CC",
+        "expression": "R1@0x081411CC",
+        "claim": [
+          "not 0",
+          "not INT_MIN / -1"
+        ]
+      }
+    ],
+    "rests_on": [
+      {
+        "data": [
+          "0x083A938C",
+          "0x083A93A4"
+        ],
+        "sha256": "6921c7928ff237243bc6dd2a8ac523fb708e133224676cb950df6af159619fe5",
+        "what": "the three frames, durations 30, 16 and 128"
+      }
+    ]
   }
 }
