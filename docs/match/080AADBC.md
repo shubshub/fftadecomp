@@ -14,10 +14,10 @@
 * buffer signed remainder: call 0x080AB1C8 (0x080AADBC+0x40C): divisor 7 (positive-signed32-constant-divisor); dead scratch discarded: none
 * mapping SHA-256: `b6b262ce762d0526df0d2b965de4b5b1972e53404e36413fd01d43f619029eec`
 * control flow: direct Thumb BL with ordinary ARM ABI call summaries
-* data symbols SHA-256: `7a0d80d259932f6cc6168ba81761331ea0440e168b939ce2c1e669a67c953e33`
+* data symbols SHA-256: `5bd98f55719af1f3cf2a8c2fcf84db68f8ac16f74915ea8803b31d97b9f2457c`
 * data buffer calls: typed ABS32 object literals beside the ROM-checked version-2 buffer proof; every reached RAM/ROM address word typed; premise, not checked: named objects do not overlap any live stack
 * data buffer manifest: `{"calls":[[66,"func_080A9B00"],[150,"func_080A92E4"],[158,"func_08141570"],[166,"func_080A7EC4"],[182,"func_0809836C"],[194,"func_0809A570"],[220,"func_080A8390"],[244,"func_0809A570"],[264,"func_0809A570"],[268,"func_08002804"],[278,"__modsi3"],[294,"func_08002804"],[304,"__modsi3"],[324,"func_08002804"],[334,"__modsi3"],[398,"func_080E2C00"],[642,"func_0809D66C"],[798,"func_0809836C"],[818,"_call_via_r3"],[932,"func_08099C34"],[942,"func_08141520"],[1022,"func_08002804"],[1036,"__modsi3"],[1194,"func_080A9E6C"],[1200,"func_08099C64"],[1222,"func_0809836C"]],"data":[[912,"data_0836D4BC",0],[916,"data_08394568",0]],"functions":[]}`
-* data buffer proof SHA-256: `860cb591b7c48066e17bdb559f3d2408ab922b20d414aa9bcb75ab9cbbc5ed25`
+* data buffer proof SHA-256: `4cd42b8507b65c3d1241a51f8b535fdf0a8b9d67b43960580e19e072c1755195`
 * compiler: `$HOME/agbcc/gcc/agbcc -mthumb-interwork -O2`
 * verified extent: complete ELF function symbol, including literal pools
 * relocations: none
