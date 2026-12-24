@@ -1204,6 +1204,20 @@
     "rom": "0x080053D4"
   },
   {
+    "end": "0x08005424",
+    "instrs": 9,
+    "kind": "thumb-leaf",
+    "mode": "thumb",
+    "rom": "0x08005408"
+  },
+  {
+    "end": "0x0800543C",
+    "instrs": 12,
+    "kind": "thumb-leaf",
+    "mode": "thumb",
+    "rom": "0x08005424"
+  },
+  {
     "end": "0x0800588C",
     "instrs": 552,
     "kind": "thumb-prologue",
@@ -1363,6 +1377,20 @@
     "kind": "thumb-prologue",
     "mode": "thumb",
     "rom": "0x08005C34"
+  },
+  {
+    "end": "0x08005C4E",
+    "instrs": 1,
+    "kind": "thumb-leaf",
+    "mode": "thumb",
+    "rom": "0x08005C4C"
+  },
+  {
+    "end": "0x08005C52",
+    "instrs": 1,
+    "kind": "thumb-leaf",
+    "mode": "thumb",
+    "rom": "0x08005C50"
   },
   {
     "end": "0x08005E7A",
@@ -1659,6 +1687,20 @@
     "rom": "0x0800718C"
   },
   {
+    "end": "0x080071A2",
+    "instrs": 1,
+    "kind": "thumb-leaf",
+    "mode": "thumb",
+    "rom": "0x080071A0"
+  },
+  {
+    "end": "0x080071A6",
+    "instrs": 1,
+    "kind": "thumb-leaf",
+    "mode": "thumb",
+    "rom": "0x080071A4"
+  },
+  {
     "end": "0x080071E4",
     "instrs": 29,
     "kind": "thumb-prologue",
@@ -1678,6 +1720,13 @@
     "kind": "thumb-prologue",
     "mode": "thumb",
     "rom": "0x080071E8"
+  },
+  {
+    "end": "0x08007242",
+    "instrs": 7,
+    "kind": "thumb-leaf",
+    "mode": "thumb",
+    "rom": "0x08007234"
   },
   {
     "end": "0x08007258",
@@ -2217,6 +2266,13 @@
     "kind": "thumb-prologue",
     "mode": "thumb",
     "rom": "0x0800A154"
+  },
+  {
+    "end": "0x0800A1AA",
+    "instrs": 1,
+    "kind": "thumb-leaf",
+    "mode": "thumb",
+    "rom": "0x0800A1A8"
   },
   {
     "end": "0x0800A1BC",
@@ -2842,6 +2898,20 @@
     "rom": "0x0800C2FC"
   },
   {
+    "end": "0x0800C346",
+    "instrs": 1,
+    "kind": "thumb-leaf",
+    "mode": "thumb",
+    "rom": "0x0800C344"
+  },
+  {
+    "end": "0x0800C34A",
+    "instrs": 1,
+    "kind": "thumb-leaf",
+    "mode": "thumb",
+    "rom": "0x0800C348"
+  },
+  {
     "end": "0x0800C3CC",
     "instrs": 55,
     "kind": "thumb-prologue",
@@ -2861,6 +2931,13 @@
     "kind": "thumb-prologue",
     "mode": "thumb",
     "rom": "0x0800C4B4"
+  },
+  {
+    "end": "0x0800C600",
+    "instrs": 6,
+    "kind": "thumb-leaf",
+    "mode": "thumb",
+    "rom": "0x0800C5F4"
   },
   {
     "end": "0x0800C614",
@@ -2924,6 +3001,20 @@
     "kind": "call",
     "mode": "thumb",
     "rom": "0x0800C70C"
+  },
+  {
+    "end": "0x0800C71A",
+    "instrs": 1,
+    "kind": "thumb-leaf",
+    "mode": "thumb",
+    "rom": "0x0800C718"
+  },
+  {
+    "end": "0x0800C71E",
+    "instrs": 1,
+    "kind": "thumb-leaf",
+    "mode": "thumb",
+    "rom": "0x0800C71C"
   },
   {
     "end": "0x0800C802",
@@ -3479,6 +3570,13 @@
     "rom": "0x080100AC"
   },
   {
+    "end": "0x0801010C",
+    "instrs": 18,
+    "kind": "thumb-prologue",
+    "mode": "thumb",
+    "rom": "0x080100E0"
+  },
+  {
     "end": "0x0801015E",
     "instrs": 37,
     "kind": "thumb-prologue",
@@ -3549,11 +3647,39 @@
     "rom": "0x08010464"
   },
   {
+    "end": "0x08010514",
+    "instrs": 36,
+    "kind": "thumb-prologue",
+    "mode": "thumb",
+    "rom": "0x080104C0"
+  },
+  {
     "end": "0x08010560",
     "instrs": 34,
     "kind": "thumb-prologue",
     "mode": "thumb",
     "rom": "0x08010514"
+  },
+  {
+    "end": "0x0801057C",
+    "instrs": 13,
+    "kind": "thumb-prologue",
+    "mode": "thumb",
+    "rom": "0x08010560"
+  },
+  {
+    "end": "0x0801059C",
+    "instrs": 13,
+    "kind": "thumb-prologue",
+    "mode": "thumb",
+    "rom": "0x0801057C"
+  },
+  {
+    "end": "0x080105B8",
+    "instrs": 13,
+    "kind": "thumb-prologue",
+    "mode": "thumb",
+    "rom": "0x0801059C"
   },
   {
     "end": "0x080105C4",
@@ -3654,6 +3780,13 @@
     "rom": "0x08010FF0"
   },
   {
+    "end": "0x08011010",
+    "instrs": 6,
+    "kind": "thumb-leaf",
+    "mode": "thumb",
+    "rom": "0x08011004"
+  },
+  {
     "end": "0x08011014",
     "instrs": 2,
     "kind": "call",
@@ -3680,6 +3813,13 @@
     "kind": "call",
     "mode": "thumb",
     "rom": "0x08011034"
+  },
+  {
+    "end": "0x08011040",
+    "instrs": 2,
+    "kind": "thumb-leaf",
+    "mode": "thumb",
+    "rom": "0x0801103C"
   },
   {
     "end": "0x08011056",
@@ -3724,6 +3864,20 @@
     "rom": "0x08011100"
   },
   {
+    "end": "0x0801110E",
+    "instrs": 3,
+    "kind": "thumb-leaf",
+    "mode": "thumb",
+    "rom": "0x08011108"
+  },
+  {
+    "end": "0x08011116",
+    "instrs": 3,
+    "kind": "thumb-leaf",
+    "mode": "thumb",
+    "rom": "0x08011110"
+  },
+  {
     "end": "0x0801111E",
     "instrs": 3,
     "kind": "call",
@@ -3766,6 +3920,13 @@
     "rom": "0x08011140"
   },
   {
+    "end": "0x0801114E",
+    "instrs": 3,
+    "kind": "thumb-leaf",
+    "mode": "thumb",
+    "rom": "0x08011148"
+  },
+  {
     "end": "0x08011154",
     "instrs": 2,
     "kind": "call",
@@ -3773,11 +3934,32 @@
     "rom": "0x08011150"
   },
   {
+    "end": "0x0801115A",
+    "instrs": 3,
+    "kind": "thumb-leaf",
+    "mode": "thumb",
+    "rom": "0x08011154"
+  },
+  {
     "end": "0x08011180",
     "instrs": 15,
     "kind": "thumb-prologue",
     "mode": "thumb",
     "rom": "0x0801115C"
+  },
+  {
+    "end": "0x08011188",
+    "instrs": 4,
+    "kind": "thumb-leaf",
+    "mode": "thumb",
+    "rom": "0x08011180"
+  },
+  {
+    "end": "0x08011196",
+    "instrs": 7,
+    "kind": "thumb-leaf",
+    "mode": "thumb",
+    "rom": "0x08011188"
   },
   {
     "end": "0x080111A6",
@@ -3967,6 +4149,20 @@
     "kind": "thumb-prologue",
     "mode": "thumb",
     "rom": "0x08011710"
+  },
+  {
+    "end": "0x08011746",
+    "instrs": 1,
+    "kind": "thumb-leaf",
+    "mode": "thumb",
+    "rom": "0x08011744"
+  },
+  {
+    "end": "0x0801174A",
+    "instrs": 1,
+    "kind": "thumb-leaf",
+    "mode": "thumb",
+    "rom": "0x08011748"
   },
   {
     "end": "0x08011860",
@@ -4942,11 +5138,25 @@
     "rom": "0x08017FBC"
   },
   {
+    "end": "0x08017FC2",
+    "instrs": 1,
+    "kind": "thumb-leaf",
+    "mode": "thumb",
+    "rom": "0x08017FC0"
+  },
+  {
     "end": "0x08017FE2",
     "instrs": 14,
     "kind": "call",
     "mode": "thumb",
     "rom": "0x08017FC4"
+  },
+  {
+    "end": "0x08017FE8",
+    "instrs": 2,
+    "kind": "thumb-leaf",
+    "mode": "thumb",
+    "rom": "0x08017FE4"
   },
   {
     "end": "0x08018026",
@@ -4964,7 +5174,7 @@
   },
   {
     "end": "0x0801843C",
-    "instrs": 184,
+    "instrs": 139,
     "kind": "thumb-prologue",
     "mode": "thumb",
     "rom": "0x080182CC"
@@ -5391,7 +5601,7 @@
   },
   {
     "end": "0x080199EC",
-    "instrs": 137,
+    "instrs": 103,
     "kind": "thumb-prologue",
     "mode": "thumb",
     "rom": "0x080198D4"
@@ -5523,6 +5733,13 @@
     "rom": "0x0801AD38"
   },
   {
+    "end": "0x0801AD60",
+    "instrs": 4,
+    "kind": "thumb-leaf",
+    "mode": "thumb",
+    "rom": "0x0801AD54"
+  },
+  {
     "end": "0x0801ADA4",
     "instrs": 30,
     "kind": "thumb-prologue",
@@ -5535,6 +5752,20 @@
     "kind": "thumb-prologue",
     "mode": "thumb",
     "rom": "0x0801ADA4"
+  },
+  {
+    "end": "0x0801ADF4",
+    "instrs": 6,
+    "kind": "thumb-prologue",
+    "mode": "thumb",
+    "rom": "0x0801ADE0"
+  },
+  {
+    "end": "0x0801AE00",
+    "instrs": 3,
+    "kind": "thumb-leaf",
+    "mode": "thumb",
+    "rom": "0x0801ADF4"
   },
   {
     "end": "0x0801AE10",
@@ -5577,6 +5808,13 @@
     "kind": "thumb-prologue",
     "mode": "thumb",
     "rom": "0x0801AE58"
+  },
+  {
+    "end": "0x0801AE9C",
+    "instrs": 6,
+    "kind": "thumb-leaf",
+    "mode": "thumb",
+    "rom": "0x0801AE8C"
   },
   {
     "end": "0x0801AECA",
@@ -5733,6 +5971,13 @@
     "rom": "0x0801BD68"
   },
   {
+    "end": "0x0801BDB0",
+    "instrs": 3,
+    "kind": "thumb-leaf",
+    "mode": "thumb",
+    "rom": "0x0801BDA4"
+  },
+  {
     "end": "0x0801BDBC",
     "instrs": 4,
     "kind": "call",
@@ -5741,7 +5986,7 @@
   },
   {
     "end": "0x0801C918",
-    "instrs": 1452,
+    "instrs": 1415,
     "kind": "thumb-prologue",
     "mode": "thumb",
     "rom": "0x0801BDBC"
@@ -5794,6 +6039,13 @@
     "kind": "thumb-prologue",
     "mode": "thumb",
     "rom": "0x0801CA78"
+  },
+  {
+    "end": "0x0801CAB8",
+    "instrs": 16,
+    "kind": "thumb-leaf",
+    "mode": "thumb",
+    "rom": "0x0801CA98"
   },
   {
     "end": "0x0801CAE0",
@@ -6055,6 +6307,13 @@
     "rom": "0x0801DC04"
   },
   {
+    "end": "0x0801DC24",
+    "instrs": 3,
+    "kind": "thumb-leaf",
+    "mode": "thumb",
+    "rom": "0x0801DC18"
+  },
+  {
     "end": "0x0801DC5C",
     "instrs": 22,
     "kind": "thumb-prologue",
@@ -6195,6 +6454,41 @@
     "rom": "0x0801E458"
   },
   {
+    "end": "0x0801E558",
+    "instrs": 4,
+    "kind": "thumb-leaf",
+    "mode": "thumb",
+    "rom": "0x0801E54C"
+  },
+  {
+    "end": "0x0801E564",
+    "instrs": 4,
+    "kind": "thumb-leaf",
+    "mode": "thumb",
+    "rom": "0x0801E558"
+  },
+  {
+    "end": "0x0801E574",
+    "instrs": 5,
+    "kind": "thumb-leaf",
+    "mode": "thumb",
+    "rom": "0x0801E564"
+  },
+  {
+    "end": "0x0801E580",
+    "instrs": 4,
+    "kind": "thumb-leaf",
+    "mode": "thumb",
+    "rom": "0x0801E574"
+  },
+  {
+    "end": "0x0801E58C",
+    "instrs": 3,
+    "kind": "thumb-leaf",
+    "mode": "thumb",
+    "rom": "0x0801E580"
+  },
+  {
     "end": "0x0801E5E0",
     "instrs": 34,
     "kind": "thumb-prologue",
@@ -6249,6 +6543,13 @@
     "kind": "call",
     "mode": "thumb",
     "rom": "0x0801E658"
+  },
+  {
+    "end": "0x0801E674",
+    "instrs": 3,
+    "kind": "thumb-leaf",
+    "mode": "thumb",
+    "rom": "0x0801E668"
   },
   {
     "end": "0x0801E680",
@@ -6413,7 +6714,7 @@
   },
   {
     "end": "0x0801FEB6",
-    "instrs": 853,
+    "instrs": 733,
     "kind": "thumb-prologue",
     "mode": "thumb",
     "rom": "0x0801F80C"
@@ -6678,6 +6979,20 @@
     "rom": "0x08020FF4"
   },
   {
+    "end": "0x08020FFE",
+    "instrs": 1,
+    "kind": "thumb-leaf",
+    "mode": "thumb",
+    "rom": "0x08020FFC"
+  },
+  {
+    "end": "0x08021002",
+    "instrs": 1,
+    "kind": "thumb-leaf",
+    "mode": "thumb",
+    "rom": "0x08021000"
+  },
+  {
     "end": "0x08021042",
     "instrs": 29,
     "kind": "thumb-prologue",
@@ -6788,6 +7103,13 @@
     "kind": "thumb-prologue",
     "mode": "thumb",
     "rom": "0x08021A3C"
+  },
+  {
+    "end": "0x08021ACE",
+    "instrs": 5,
+    "kind": "thumb-leaf",
+    "mode": "thumb",
+    "rom": "0x08021AC4"
   },
   {
     "end": "0x08021B1C",
@@ -6942,6 +7264,13 @@
     "kind": "thumb-prologue",
     "mode": "thumb",
     "rom": "0x08021DA8"
+  },
+  {
+    "end": "0x08021DE0",
+    "instrs": 2,
+    "kind": "thumb-leaf",
+    "mode": "thumb",
+    "rom": "0x08021DDC"
   },
   {
     "end": "0x08021DE4",
@@ -7152,6 +7481,13 @@
     "kind": "thumb-prologue",
     "mode": "thumb",
     "rom": "0x08022298"
+  },
+  {
+    "end": "0x080224E8",
+    "instrs": 142,
+    "kind": "thumb-prologue",
+    "mode": "thumb",
+    "rom": "0x080223B4"
   },
   {
     "end": "0x08022748",
@@ -7435,7 +7771,7 @@
   },
   {
     "end": "0x08023988",
-    "instrs": 532,
+    "instrs": 389,
     "kind": "thumb-prologue",
     "mode": "thumb",
     "rom": "0x08023560"
@@ -7631,7 +7967,7 @@
   },
   {
     "end": "0x08025560",
-    "instrs": 96,
+    "instrs": 55,
     "kind": "thumb-prologue",
     "mode": "thumb",
     "rom": "0x080254A0"
@@ -7673,7 +8009,7 @@
   },
   {
     "end": "0x080258C4",
-    "instrs": 182,
+    "instrs": 125,
     "kind": "thumb-prologue",
     "mode": "thumb",
     "rom": "0x08025758"
@@ -7729,7 +8065,7 @@
   },
   {
     "end": "0x08025F70",
-    "instrs": 212,
+    "instrs": 149,
     "kind": "thumb-prologue",
     "mode": "thumb",
     "rom": "0x08025DC8"
@@ -7918,7 +8254,7 @@
   },
   {
     "end": "0x08027DA0",
-    "instrs": 72,
+    "instrs": 37,
     "kind": "thumb-prologue",
     "mode": "thumb",
     "rom": "0x08027D10"
@@ -8023,7 +8359,7 @@
   },
   {
     "end": "0x0802896E",
-    "instrs": 165,
+    "instrs": 116,
     "kind": "thumb-prologue",
     "mode": "thumb",
     "rom": "0x08028824"
@@ -8190,6 +8526,13 @@
     "rom": "0x080294FC"
   },
   {
+    "end": "0x08029514",
+    "instrs": 4,
+    "kind": "thumb-leaf",
+    "mode": "thumb",
+    "rom": "0x08029508"
+  },
+  {
     "end": "0x08029528",
     "instrs": 7,
     "kind": "call",
@@ -8205,7 +8548,7 @@
   },
   {
     "end": "0x0802966C",
-    "instrs": 148,
+    "instrs": 97,
     "kind": "thumb-prologue",
     "mode": "thumb",
     "rom": "0x08029544"
@@ -8281,6 +8624,13 @@
     "rom": "0x08029D2C"
   },
   {
+    "end": "0x08029D48",
+    "instrs": 7,
+    "kind": "thumb-prologue",
+    "mode": "thumb",
+    "rom": "0x08029D38"
+  },
+  {
     "end": "0x08029DD2",
     "instrs": 66,
     "kind": "thumb-prologue",
@@ -8328,6 +8678,20 @@
     "kind": "thumb-prologue",
     "mode": "thumb",
     "rom": "0x0802A290"
+  },
+  {
+    "end": "0x0802A2BA",
+    "instrs": 1,
+    "kind": "thumb-leaf",
+    "mode": "thumb",
+    "rom": "0x0802A2B8"
+  },
+  {
+    "end": "0x0802A2BE",
+    "instrs": 1,
+    "kind": "thumb-leaf",
+    "mode": "thumb",
+    "rom": "0x0802A2BC"
   },
   {
     "end": "0x0802A370",
@@ -8540,11 +8904,25 @@
     "rom": "0x0802B554"
   },
   {
+    "end": "0x0802B56C",
+    "instrs": 4,
+    "kind": "thumb-leaf",
+    "mode": "thumb",
+    "rom": "0x0802B560"
+  },
+  {
     "end": "0x0802B576",
     "instrs": 5,
     "kind": "call",
     "mode": "thumb",
     "rom": "0x0802B56C"
+  },
+  {
+    "end": "0x0802B582",
+    "instrs": 5,
+    "kind": "thumb-leaf",
+    "mode": "thumb",
+    "rom": "0x0802B578"
   },
   {
     "end": "0x0802B590",
@@ -8902,6 +9280,13 @@
     "kind": "call",
     "mode": "thumb",
     "rom": "0x0802D72C"
+  },
+  {
+    "end": "0x0802D764",
+    "instrs": 7,
+    "kind": "thumb-leaf",
+    "mode": "thumb",
+    "rom": "0x0802D750"
   },
   {
     "end": "0x0802D7A0",
@@ -9373,6 +9758,13 @@
     "rom": "0x08031714"
   },
   {
+    "end": "0x0803172C",
+    "instrs": 4,
+    "kind": "thumb-leaf",
+    "mode": "thumb",
+    "rom": "0x08031720"
+  },
+  {
     "end": "0x080318D0",
     "instrs": 154,
     "kind": "thumb-prologue",
@@ -9434,6 +9826,20 @@
     "kind": "pointer",
     "mode": "thumb",
     "rom": "0x08034E88"
+  },
+  {
+    "end": "0x08034FF6",
+    "instrs": 1,
+    "kind": "thumb-leaf",
+    "mode": "thumb",
+    "rom": "0x08034FF4"
+  },
+  {
+    "end": "0x08034FFA",
+    "instrs": 1,
+    "kind": "thumb-leaf",
+    "mode": "thumb",
+    "rom": "0x08034FF8"
   },
   {
     "end": "0x08035174",
@@ -9968,6 +10374,13 @@
     "rom": "0x08038524"
   },
   {
+    "end": "0x08038564",
+    "instrs": 12,
+    "kind": "thumb-leaf",
+    "mode": "thumb",
+    "rom": "0x08038540"
+  },
+  {
     "end": "0x080385A6",
     "instrs": 27,
     "kind": "thumb-prologue",
@@ -10256,7 +10669,7 @@
   },
   {
     "end": "0x0803CA16",
-    "instrs": 1021,
+    "instrs": 756,
     "kind": "thumb-prologue",
     "mode": "thumb",
     "rom": "0x0803C21C"
@@ -10844,7 +11257,7 @@
   },
   {
     "end": "0x080450DC",
-    "instrs": 332,
+    "instrs": 281,
     "kind": "thumb-prologue",
     "mode": "thumb",
     "rom": "0x08044E44"
@@ -11165,6 +11578,20 @@
     "rom": "0x0804BEE8"
   },
   {
+    "end": "0x0804BF72",
+    "instrs": 1,
+    "kind": "thumb-leaf",
+    "mode": "thumb",
+    "rom": "0x0804BF70"
+  },
+  {
+    "end": "0x0804BF76",
+    "instrs": 1,
+    "kind": "thumb-leaf",
+    "mode": "thumb",
+    "rom": "0x0804BF74"
+  },
+  {
     "end": "0x0804C044",
     "instrs": 95,
     "kind": "thumb-prologue",
@@ -11247,6 +11674,13 @@
     "kind": "call",
     "mode": "thumb",
     "rom": "0x0804C7A0"
+  },
+  {
+    "end": "0x0804C7C8",
+    "instrs": 10,
+    "kind": "thumb-leaf",
+    "mode": "thumb",
+    "rom": "0x0804C7B4"
   },
   {
     "end": "0x0804C7EA",
@@ -11376,7 +11810,7 @@
   },
   {
     "end": "0x0804D5AC",
-    "instrs": 1276,
+    "instrs": 1005,
     "kind": "thumb-prologue",
     "mode": "thumb",
     "rom": "0x0804CBB4"
@@ -11499,6 +11933,13 @@
     "kind": "thumb-prologue",
     "mode": "thumb",
     "rom": "0x0804E014"
+  },
+  {
+    "end": "0x0804E05C",
+    "instrs": 19,
+    "kind": "thumb-leaf",
+    "mode": "thumb",
+    "rom": "0x0804E030"
   },
   {
     "end": "0x0804E128",
@@ -11824,7 +12265,7 @@
   },
   {
     "end": "0x0804FF48",
-    "instrs": 170,
+    "instrs": 135,
     "kind": "thumb-prologue",
     "mode": "thumb",
     "rom": "0x0804FDF4"
@@ -12405,7 +12846,7 @@
   },
   {
     "end": "0x08055C38",
-    "instrs": 1806,
+    "instrs": 910,
     "kind": "thumb-prologue",
     "mode": "thumb",
     "rom": "0x08054E14"
@@ -12516,6 +12957,13 @@
     "rom": "0x08057C88"
   },
   {
+    "end": "0x08057CDC",
+    "instrs": 11,
+    "kind": "thumb-leaf",
+    "mode": "thumb",
+    "rom": "0x08057CC0"
+  },
+  {
     "end": "0x08057E24",
     "instrs": 141,
     "kind": "thumb-prologue",
@@ -12591,6 +13039,13 @@
     "kind": "thumb-prologue",
     "mode": "thumb",
     "rom": "0x0805862C"
+  },
+  {
+    "end": "0x0805868A",
+    "instrs": 1,
+    "kind": "thumb-leaf",
+    "mode": "thumb",
+    "rom": "0x08058688"
   },
   {
     "end": "0x080586E0",
@@ -13028,7 +13483,7 @@
   },
   {
     "end": "0x0805EFEA",
-    "instrs": 673,
+    "instrs": 455,
     "kind": "thumb-prologue",
     "mode": "thumb",
     "rom": "0x0805EAA8"
@@ -13168,7 +13623,7 @@
   },
   {
     "end": "0x0805FD04",
-    "instrs": 180,
+    "instrs": 136,
     "kind": "thumb-prologue",
     "mode": "thumb",
     "rom": "0x0805FB9C"
@@ -13308,7 +13763,7 @@
   },
   {
     "end": "0x08060DB8",
-    "instrs": 564,
+    "instrs": 443,
     "kind": "thumb-prologue",
     "mode": "thumb",
     "rom": "0x0806094C"
@@ -13371,7 +13826,7 @@
   },
   {
     "end": "0x080610F6",
-    "instrs": 103,
+    "instrs": 45,
     "kind": "thumb-prologue",
     "mode": "thumb",
     "rom": "0x08061028"
@@ -13469,7 +13924,7 @@
   },
   {
     "end": "0x08061516",
-    "instrs": 41,
+    "instrs": 23,
     "kind": "thumb-prologue",
     "mode": "thumb",
     "rom": "0x080614C4"
@@ -13602,7 +14057,7 @@
   },
   {
     "end": "0x08062344",
-    "instrs": 126,
+    "instrs": 92,
     "kind": "thumb-prologue",
     "mode": "thumb",
     "rom": "0x08062248"
@@ -14274,7 +14729,7 @@
   },
   {
     "end": "0x08066692",
-    "instrs": 91,
+    "instrs": 84,
     "kind": "thumb-prologue",
     "mode": "thumb",
     "rom": "0x080665B0"
@@ -14302,7 +14757,7 @@
   },
   {
     "end": "0x08066A8C",
-    "instrs": 105,
+    "instrs": 88,
     "kind": "thumb-prologue",
     "mode": "thumb",
     "rom": "0x080669B4"
@@ -14729,7 +15184,7 @@
   },
   {
     "end": "0x0806B228",
-    "instrs": 3540,
+    "instrs": 2194,
     "kind": "thumb-prologue",
     "mode": "thumb",
     "rom": "0x08069658"
@@ -14973,6 +15428,27 @@
     "rom": "0x0806EFF0"
   },
   {
+    "end": "0x0806F01E",
+    "instrs": 1,
+    "kind": "thumb-leaf",
+    "mode": "thumb",
+    "rom": "0x0806F01C"
+  },
+  {
+    "end": "0x0806F022",
+    "instrs": 1,
+    "kind": "thumb-leaf",
+    "mode": "thumb",
+    "rom": "0x0806F020"
+  },
+  {
+    "end": "0x0806F026",
+    "instrs": 1,
+    "kind": "thumb-leaf",
+    "mode": "thumb",
+    "rom": "0x0806F024"
+  },
+  {
     "end": "0x0806F050",
     "instrs": 18,
     "kind": "thumb-prologue",
@@ -15212,7 +15688,7 @@
   },
   {
     "end": "0x08070A38",
-    "instrs": 538,
+    "instrs": 365,
     "kind": "thumb-prologue",
     "mode": "thumb",
     "rom": "0x08070604"
@@ -15296,14 +15772,14 @@
   },
   {
     "end": "0x080725B8",
-    "instrs": 580,
+    "instrs": 506,
     "kind": "thumb-prologue",
     "mode": "thumb",
     "rom": "0x08072130"
   },
   {
     "end": "0x08072B74",
-    "instrs": 721,
+    "instrs": 620,
     "kind": "thumb-prologue",
     "mode": "thumb",
     "rom": "0x080725B8"
@@ -15398,6 +15874,13 @@
     "kind": "call",
     "mode": "thumb",
     "rom": "0x080748AC"
+  },
+  {
+    "end": "0x08074908",
+    "instrs": 24,
+    "kind": "thumb-prologue",
+    "mode": "thumb",
+    "rom": "0x080748BC"
   },
   {
     "end": "0x08074A54",
@@ -15736,6 +16219,13 @@
     "rom": "0x08080D38"
   },
   {
+    "end": "0x08080DB4",
+    "instrs": 26,
+    "kind": "thumb-prologue",
+    "mode": "thumb",
+    "rom": "0x08080D74"
+  },
+  {
     "end": "0x08080E00",
     "instrs": 25,
     "kind": "call",
@@ -15905,7 +16395,7 @@
   },
   {
     "end": "0x080835A4",
-    "instrs": 1357,
+    "instrs": 1095,
     "kind": "thumb-prologue",
     "mode": "thumb",
     "rom": "0x08082AEC"
@@ -15947,7 +16437,7 @@
   },
   {
     "end": "0x080845B4",
-    "instrs": 756,
+    "instrs": 593,
     "kind": "thumb-prologue",
     "mode": "thumb",
     "rom": "0x08083FB0"
@@ -15995,6 +16485,13 @@
     "rom": "0x08084DA0"
   },
   {
+    "end": "0x08085372",
+    "instrs": 1,
+    "kind": "thumb-leaf",
+    "mode": "thumb",
+    "rom": "0x08085370"
+  },
+  {
     "end": "0x08085376",
     "instrs": 1,
     "kind": "call",
@@ -16035,6 +16532,13 @@
     "kind": "thumb-prologue",
     "mode": "thumb",
     "rom": "0x08085484"
+  },
+  {
+    "end": "0x08085516",
+    "instrs": 6,
+    "kind": "thumb-prologue",
+    "mode": "thumb",
+    "rom": "0x08085508"
   },
   {
     "end": "0x08085558",
@@ -16080,7 +16584,7 @@
   },
   {
     "end": "0x080868D4",
-    "instrs": 1808,
+    "instrs": 1379,
     "kind": "thumb-prologue",
     "mode": "thumb",
     "rom": "0x08085AA8"
@@ -16429,6 +16933,13 @@
     "rom": "0x08089D64"
   },
   {
+    "end": "0x08089D84",
+    "instrs": 4,
+    "kind": "thumb-leaf",
+    "mode": "thumb",
+    "rom": "0x08089D78"
+  },
+  {
     "end": "0x08089E1C",
     "instrs": 76,
     "kind": "thumb-prologue",
@@ -16476,6 +16987,13 @@
     "kind": "call",
     "mode": "thumb",
     "rom": "0x0808A084"
+  },
+  {
+    "end": "0x0808A0B4",
+    "instrs": 9,
+    "kind": "thumb-leaf",
+    "mode": "thumb",
+    "rom": "0x0808A098"
   },
   {
     "end": "0x0808A158",
@@ -16609,6 +17127,13 @@
     "kind": "thumb-prologue",
     "mode": "thumb",
     "rom": "0x0808B66C"
+  },
+  {
+    "end": "0x0808B768",
+    "instrs": 5,
+    "kind": "thumb-leaf",
+    "mode": "thumb",
+    "rom": "0x0808B758"
   },
   {
     "end": "0x0808B7C0",
@@ -16913,7 +17438,7 @@
   },
   {
     "end": "0x080901A8",
-    "instrs": 899,
+    "instrs": 832,
     "kind": "thumb-prologue",
     "mode": "thumb",
     "rom": "0x0808FA98"
@@ -16997,7 +17522,7 @@
   },
   {
     "end": "0x08091AC6",
-    "instrs": 203,
+    "instrs": 144,
     "kind": "thumb-prologue",
     "mode": "thumb",
     "rom": "0x08091930"
@@ -17186,7 +17711,7 @@
   },
   {
     "end": "0x08092784",
-    "instrs": 166,
+    "instrs": 125,
     "kind": "thumb-prologue",
     "mode": "thumb",
     "rom": "0x08092638"
@@ -17204,6 +17729,13 @@
     "kind": "thumb-prologue",
     "mode": "thumb",
     "rom": "0x08096B2C"
+  },
+  {
+    "end": "0x08096B9E",
+    "instrs": 8,
+    "kind": "thumb-prologue",
+    "mode": "thumb",
+    "rom": "0x08096B8C"
   },
   {
     "end": "0x08096CB8",
@@ -17234,11 +17766,25 @@
     "rom": "0x08096D88"
   },
   {
+    "end": "0x08096DB4",
+    "instrs": 11,
+    "kind": "thumb-leaf",
+    "mode": "thumb",
+    "rom": "0x08096D94"
+  },
+  {
     "end": "0x08096DCC",
     "instrs": 9,
     "kind": "call",
     "mode": "thumb",
     "rom": "0x08096DB4"
+  },
+  {
+    "end": "0x08096DE4",
+    "instrs": 8,
+    "kind": "thumb-leaf",
+    "mode": "thumb",
+    "rom": "0x08096DCC"
   },
   {
     "end": "0x08096E16",
@@ -17288,6 +17834,34 @@
     "kind": "thumb-prologue",
     "mode": "thumb",
     "rom": "0x08096F8C"
+  },
+  {
+    "end": "0x08096FB4",
+    "instrs": 2,
+    "kind": "thumb-leaf",
+    "mode": "thumb",
+    "rom": "0x08096FB0"
+  },
+  {
+    "end": "0x08096FC0",
+    "instrs": 3,
+    "kind": "thumb-leaf",
+    "mode": "thumb",
+    "rom": "0x08096FB4"
+  },
+  {
+    "end": "0x08096FCC",
+    "instrs": 3,
+    "kind": "thumb-leaf",
+    "mode": "thumb",
+    "rom": "0x08096FC0"
+  },
+  {
+    "end": "0x08096FD8",
+    "instrs": 4,
+    "kind": "thumb-leaf",
+    "mode": "thumb",
+    "rom": "0x08096FCC"
   },
   {
     "end": "0x08097000",
@@ -17486,11 +18060,25 @@
     "rom": "0x080993F4"
   },
   {
+    "end": "0x08099492",
+    "instrs": 15,
+    "kind": "thumb-prologue",
+    "mode": "thumb",
+    "rom": "0x08099470"
+  },
+  {
     "end": "0x0809951E",
     "instrs": 65,
     "kind": "thumb-prologue",
     "mode": "thumb",
     "rom": "0x08099494"
+  },
+  {
+    "end": "0x08099542",
+    "instrs": 15,
+    "kind": "thumb-prologue",
+    "mode": "thumb",
+    "rom": "0x08099520"
   },
   {
     "end": "0x08099560",
@@ -17906,6 +18494,13 @@
     "rom": "0x0809A09C"
   },
   {
+    "end": "0x0809A0D2",
+    "instrs": 5,
+    "kind": "thumb-leaf",
+    "mode": "thumb",
+    "rom": "0x0809A0C8"
+  },
+  {
     "end": "0x0809A0F2",
     "instrs": 15,
     "kind": "thumb-prologue",
@@ -18177,6 +18772,13 @@
     "kind": "call",
     "mode": "thumb",
     "rom": "0x0809A900"
+  },
+  {
+    "end": "0x0809A950",
+    "instrs": 28,
+    "kind": "thumb-prologue",
+    "mode": "thumb",
+    "rom": "0x0809A90C"
   },
   {
     "end": "0x0809A9A8",
@@ -18837,6 +19439,13 @@
     "rom": "0x0809F958"
   },
   {
+    "end": "0x0809F9A6",
+    "instrs": 29,
+    "kind": "thumb-prologue",
+    "mode": "thumb",
+    "rom": "0x0809F968"
+  },
+  {
     "end": "0x0809F9C0",
     "instrs": 9,
     "kind": "thumb-prologue",
@@ -19076,7 +19685,7 @@
   },
   {
     "end": "0x080A3778",
-    "instrs": 2528,
+    "instrs": 2309,
     "kind": "thumb-prologue",
     "mode": "thumb",
     "rom": "0x080A23B8"
@@ -19167,7 +19776,7 @@
   },
   {
     "end": "0x080A6F1E",
-    "instrs": 2499,
+    "instrs": 1994,
     "kind": "thumb-prologue",
     "mode": "thumb",
     "rom": "0x080A5B98"
@@ -19467,11 +20076,25 @@
     "rom": "0x080A88EC"
   },
   {
+    "end": "0x080A88FC",
+    "instrs": 2,
+    "kind": "thumb-leaf",
+    "mode": "thumb",
+    "rom": "0x080A88F8"
+  },
+  {
     "end": "0x080A892E",
     "instrs": 25,
     "kind": "thumb-prologue",
     "mode": "thumb",
     "rom": "0x080A88FC"
+  },
+  {
+    "end": "0x080A8934",
+    "instrs": 2,
+    "kind": "thumb-leaf",
+    "mode": "thumb",
+    "rom": "0x080A8930"
   },
   {
     "end": "0x080A8940",
@@ -19888,7 +20511,7 @@
   },
   {
     "end": "0x080AE7D8",
-    "instrs": 2230,
+    "instrs": 2093,
     "kind": "thumb-prologue",
     "mode": "thumb",
     "rom": "0x080AD66C"
@@ -19965,7 +20588,7 @@
   },
   {
     "end": "0x080B41CC",
-    "instrs": 1624,
+    "instrs": 1231,
     "kind": "thumb-prologue",
     "mode": "thumb",
     "rom": "0x080B351C"
@@ -19983,6 +20606,13 @@
     "kind": "call",
     "mode": "thumb",
     "rom": "0x080B4238"
+  },
+  {
+    "end": "0x080B4278",
+    "instrs": 4,
+    "kind": "thumb-leaf",
+    "mode": "thumb",
+    "rom": "0x080B426C"
   },
   {
     "end": "0x080B4294",
@@ -20300,6 +20930,20 @@
     "rom": "0x080BA818"
   },
   {
+    "end": "0x080BA886",
+    "instrs": 6,
+    "kind": "thumb-prologue",
+    "mode": "thumb",
+    "rom": "0x080BA878"
+  },
+  {
+    "end": "0x080BA8A2",
+    "instrs": 13,
+    "kind": "thumb-leaf",
+    "mode": "thumb",
+    "rom": "0x080BA888"
+  },
+  {
     "end": "0x080BA8E2",
     "instrs": 30,
     "kind": "thumb-prologue",
@@ -20559,6 +21203,13 @@
     "rom": "0x080BC9E4"
   },
   {
+    "end": "0x080BC9FC",
+    "instrs": 5,
+    "kind": "thumb-prologue",
+    "mode": "thumb",
+    "rom": "0x080BC9F0"
+  },
+  {
     "end": "0x080BCA06",
     "instrs": 4,
     "kind": "thumb-prologue",
@@ -20571,6 +21222,13 @@
     "kind": "thumb-prologue",
     "mode": "thumb",
     "rom": "0x080BCA08"
+  },
+  {
+    "end": "0x080BCA22",
+    "instrs": 6,
+    "kind": "thumb-prologue",
+    "mode": "thumb",
+    "rom": "0x080BCA14"
   },
   {
     "end": "0x080BCA3E",
@@ -20846,6 +21504,13 @@
     "rom": "0x080BDC98"
   },
   {
+    "end": "0x080BDCCE",
+    "instrs": 17,
+    "kind": "thumb-leaf",
+    "mode": "thumb",
+    "rom": "0x080BDCAC"
+  },
+  {
     "end": "0x080BDD08",
     "instrs": 28,
     "kind": "thumb-prologue",
@@ -21105,6 +21770,13 @@
     "rom": "0x080C153C"
   },
   {
+    "end": "0x080C156C",
+    "instrs": 10,
+    "kind": "thumb-leaf",
+    "mode": "thumb",
+    "rom": "0x080C1550"
+  },
+  {
     "end": "0x080C15C0",
     "instrs": 41,
     "kind": "thumb-prologue",
@@ -21260,7 +21932,7 @@
   },
   {
     "end": "0x080C1EB2",
-    "instrs": 317,
+    "instrs": 147,
     "kind": "thumb-prologue",
     "mode": "thumb",
     "rom": "0x080C1C38"
@@ -21274,7 +21946,7 @@
   },
   {
     "end": "0x080C2616",
-    "instrs": 385,
+    "instrs": 345,
     "kind": "thumb-prologue",
     "mode": "thumb",
     "rom": "0x080C2314"
@@ -21302,7 +21974,7 @@
   },
   {
     "end": "0x080C32BE",
-    "instrs": 1215,
+    "instrs": 1085,
     "kind": "thumb-prologue",
     "mode": "thumb",
     "rom": "0x080C2940"
@@ -21614,6 +22286,13 @@
     "kind": "thumb-prologue",
     "mode": "thumb",
     "rom": "0x080C738C"
+  },
+  {
+    "end": "0x080C73C4",
+    "instrs": 7,
+    "kind": "thumb-leaf",
+    "mode": "thumb",
+    "rom": "0x080C73B0"
   },
   {
     "end": "0x080C73D6",
@@ -22296,7 +22975,7 @@
   },
   {
     "end": "0x080C9B8C",
-    "instrs": 676,
+    "instrs": 573,
     "kind": "thumb-prologue",
     "mode": "thumb",
     "rom": "0x080C9644"
@@ -22562,7 +23241,7 @@
   },
   {
     "end": "0x080CAE2A",
-    "instrs": 321,
+    "instrs": 287,
     "kind": "thumb-prologue",
     "mode": "thumb",
     "rom": "0x080CABA8"
@@ -24508,7 +25187,7 @@
   },
   {
     "end": "0x080D29D2",
-    "instrs": 731,
+    "instrs": 620,
     "kind": "thumb-prologue",
     "mode": "thumb",
     "rom": "0x080D241C"
@@ -24522,7 +25201,7 @@
   },
   {
     "end": "0x080D2BF4",
-    "instrs": 139,
+    "instrs": 113,
     "kind": "thumb-prologue",
     "mode": "thumb",
     "rom": "0x080D2AD0"
@@ -24745,6 +25424,20 @@
     "rom": "0x080D3904"
   },
   {
+    "end": "0x080D392C",
+    "instrs": 7,
+    "kind": "thumb-prologue",
+    "mode": "thumb",
+    "rom": "0x080D3918"
+  },
+  {
+    "end": "0x080D3940",
+    "instrs": 7,
+    "kind": "thumb-prologue",
+    "mode": "thumb",
+    "rom": "0x080D392C"
+  },
+  {
     "end": "0x080D3958",
     "instrs": 9,
     "kind": "thumb-prologue",
@@ -24885,6 +25578,13 @@
     "rom": "0x080D3EC0"
   },
   {
+    "end": "0x080D3EFC",
+    "instrs": 9,
+    "kind": "thumb-prologue",
+    "mode": "thumb",
+    "rom": "0x080D3EE8"
+  },
+  {
     "end": "0x080D3F06",
     "instrs": 4,
     "kind": "call",
@@ -24899,11 +25599,32 @@
     "rom": "0x080D3F08"
   },
   {
+    "end": "0x080D3F5A",
+    "instrs": 18,
+    "kind": "thumb-prologue",
+    "mode": "thumb",
+    "rom": "0x080D3F34"
+  },
+  {
+    "end": "0x080D3F82",
+    "instrs": 18,
+    "kind": "thumb-prologue",
+    "mode": "thumb",
+    "rom": "0x080D3F5C"
+  },
+  {
     "end": "0x080D3FC8",
     "instrs": 31,
     "kind": "thumb-prologue",
     "mode": "thumb",
     "rom": "0x080D3F84"
+  },
+  {
+    "end": "0x080D3FF8",
+    "instrs": 20,
+    "kind": "thumb-prologue",
+    "mode": "thumb",
+    "rom": "0x080D3FC8"
   },
   {
     "end": "0x080D401E",
@@ -24983,6 +25704,13 @@
     "rom": "0x080D4724"
   },
   {
+    "end": "0x080D4768",
+    "instrs": 9,
+    "kind": "thumb-prologue",
+    "mode": "thumb",
+    "rom": "0x080D4754"
+  },
+  {
     "end": "0x080D4772",
     "instrs": 4,
     "kind": "call",
@@ -25018,11 +25746,25 @@
     "rom": "0x080D47DC"
   },
   {
+    "end": "0x080D481E",
+    "instrs": 8,
+    "kind": "thumb-prologue",
+    "mode": "thumb",
+    "rom": "0x080D480C"
+  },
+  {
     "end": "0x080D4832",
     "instrs": 8,
     "kind": "call",
     "mode": "thumb",
     "rom": "0x080D4820"
+  },
+  {
+    "end": "0x080D4870",
+    "instrs": 27,
+    "kind": "thumb-prologue",
+    "mode": "thumb",
+    "rom": "0x080D4834"
   },
   {
     "end": "0x080D48DC",
@@ -25221,6 +25963,13 @@
     "rom": "0x080D6098"
   },
   {
+    "end": "0x080D6128",
+    "instrs": 9,
+    "kind": "thumb-prologue",
+    "mode": "thumb",
+    "rom": "0x080D6114"
+  },
+  {
     "end": "0x080D6132",
     "instrs": 4,
     "kind": "call",
@@ -25256,6 +26005,13 @@
     "rom": "0x080D6194"
   },
   {
+    "end": "0x080D61E2",
+    "instrs": 18,
+    "kind": "thumb-prologue",
+    "mode": "thumb",
+    "rom": "0x080D61BC"
+  },
+  {
     "end": "0x080D620A",
     "instrs": 18,
     "kind": "call",
@@ -25268,6 +26024,13 @@
     "kind": "call",
     "mode": "thumb",
     "rom": "0x080D620C"
+  },
+  {
+    "end": "0x080D6236",
+    "instrs": 10,
+    "kind": "thumb-prologue",
+    "mode": "thumb",
+    "rom": "0x080D6220"
   },
   {
     "end": "0x080D6284",
@@ -25305,11 +26068,25 @@
     "rom": "0x080D63C8"
   },
   {
+    "end": "0x080D6478",
+    "instrs": 33,
+    "kind": "thumb-prologue",
+    "mode": "thumb",
+    "rom": "0x080D6420"
+  },
+  {
     "end": "0x080D64CC",
     "instrs": 31,
     "kind": "call",
     "mode": "thumb",
     "rom": "0x080D6478"
+  },
+  {
+    "end": "0x080D6524",
+    "instrs": 34,
+    "kind": "thumb-prologue",
+    "mode": "thumb",
+    "rom": "0x080D64CC"
   },
   {
     "end": "0x080D652E",
@@ -25550,6 +26327,20 @@
     "rom": "0x080D7ABC"
   },
   {
+    "end": "0x080D7AF8",
+    "instrs": 7,
+    "kind": "thumb-prologue",
+    "mode": "thumb",
+    "rom": "0x080D7AE8"
+  },
+  {
+    "end": "0x080D7B08",
+    "instrs": 7,
+    "kind": "thumb-prologue",
+    "mode": "thumb",
+    "rom": "0x080D7AF8"
+  },
+  {
     "end": "0x080D82E0",
     "instrs": 871,
     "kind": "thumb-prologue",
@@ -25632,6 +26423,13 @@
     "kind": "thumb-prologue",
     "mode": "thumb",
     "rom": "0x080D8A98"
+  },
+  {
+    "end": "0x080D8AE0",
+    "instrs": 9,
+    "kind": "thumb-prologue",
+    "mode": "thumb",
+    "rom": "0x080D8ACC"
   },
   {
     "end": "0x080D8AEA",
@@ -25879,6 +26677,13 @@
     "rom": "0x080D9A24"
   },
   {
+    "end": "0x080D9A86",
+    "instrs": 19,
+    "kind": "thumb-prologue",
+    "mode": "thumb",
+    "rom": "0x080D9A5C"
+  },
+  {
     "end": "0x080D9ADA",
     "instrs": 39,
     "kind": "thumb-prologue",
@@ -25912,6 +26717,13 @@
     "kind": "call",
     "mode": "thumb",
     "rom": "0x080D9B38"
+  },
+  {
+    "end": "0x080D9B58",
+    "instrs": 7,
+    "kind": "thumb-prologue",
+    "mode": "thumb",
+    "rom": "0x080D9B48"
   },
   {
     "end": "0x080D9B62",
@@ -26110,6 +26922,13 @@
     "rom": "0x080DAD94"
   },
   {
+    "end": "0x080DADE8",
+    "instrs": 17,
+    "kind": "thumb-prologue",
+    "mode": "thumb",
+    "rom": "0x080DADBC"
+  },
+  {
     "end": "0x080DADFA",
     "instrs": 8,
     "kind": "call",
@@ -26122,6 +26941,13 @@
     "kind": "call",
     "mode": "thumb",
     "rom": "0x080DADFC"
+  },
+  {
+    "end": "0x080DAE38",
+    "instrs": 9,
+    "kind": "thumb-prologue",
+    "mode": "thumb",
+    "rom": "0x080DAE24"
   },
   {
     "end": "0x080DAE42",
@@ -26411,6 +27237,13 @@
     "rom": "0x080DC058"
   },
   {
+    "end": "0x080DC0BA",
+    "instrs": 9,
+    "kind": "thumb-prologue",
+    "mode": "thumb",
+    "rom": "0x080DC0A4"
+  },
+  {
     "end": "0x080DC12C",
     "instrs": 52,
     "kind": "thumb-prologue",
@@ -26423,6 +27256,20 @@
     "kind": "thumb-prologue",
     "mode": "thumb",
     "rom": "0x080DC12C"
+  },
+  {
+    "end": "0x080DC1B6",
+    "instrs": 8,
+    "kind": "thumb-prologue",
+    "mode": "thumb",
+    "rom": "0x080DC1A4"
+  },
+  {
+    "end": "0x080DC1CE",
+    "instrs": 9,
+    "kind": "thumb-prologue",
+    "mode": "thumb",
+    "rom": "0x080DC1B8"
   },
   {
     "end": "0x080DC1E6",
@@ -26600,6 +27447,13 @@
     "rom": "0x080DD304"
   },
   {
+    "end": "0x080DD34A",
+    "instrs": 6,
+    "kind": "thumb-prologue",
+    "mode": "thumb",
+    "rom": "0x080DD33C"
+  },
+  {
     "end": "0x080DD34E",
     "instrs": 1,
     "kind": "call",
@@ -26612,6 +27466,41 @@
     "kind": "call",
     "mode": "thumb",
     "rom": "0x080DD350"
+  },
+  {
+    "end": "0x080DD358",
+    "instrs": 2,
+    "kind": "thumb-leaf",
+    "mode": "thumb",
+    "rom": "0x080DD354"
+  },
+  {
+    "end": "0x080DD35C",
+    "instrs": 2,
+    "kind": "thumb-leaf",
+    "mode": "thumb",
+    "rom": "0x080DD358"
+  },
+  {
+    "end": "0x080DD36C",
+    "instrs": 7,
+    "kind": "thumb-prologue",
+    "mode": "thumb",
+    "rom": "0x080DD35C"
+  },
+  {
+    "end": "0x080DD380",
+    "instrs": 8,
+    "kind": "thumb-prologue",
+    "mode": "thumb",
+    "rom": "0x080DD36C"
+  },
+  {
+    "end": "0x080DD3C2",
+    "instrs": 29,
+    "kind": "thumb-prologue",
+    "mode": "thumb",
+    "rom": "0x080DD380"
   },
   {
     "end": "0x080DD3EE",
@@ -26719,6 +27608,13 @@
     "rom": "0x080DD56C"
   },
   {
+    "end": "0x080DD57E",
+    "instrs": 5,
+    "kind": "thumb-leaf",
+    "mode": "thumb",
+    "rom": "0x080DD574"
+  },
+  {
     "end": "0x080DD598",
     "instrs": 12,
     "kind": "thumb-prologue",
@@ -26822,6 +27718,13 @@
     "kind": "call",
     "mode": "thumb",
     "rom": "0x080DD720"
+  },
+  {
+    "end": "0x080DD730",
+    "instrs": 4,
+    "kind": "thumb-leaf",
+    "mode": "thumb",
+    "rom": "0x080DD728"
   },
   {
     "end": "0x080DD73A",
@@ -26997,6 +27900,13 @@
     "kind": "thumb-prologue",
     "mode": "thumb",
     "rom": "0x080DE210"
+  },
+  {
+    "end": "0x080DE242",
+    "instrs": 6,
+    "kind": "thumb-prologue",
+    "mode": "thumb",
+    "rom": "0x080DE234"
   },
   {
     "end": "0x080DE266",
@@ -27461,6 +28371,13 @@
     "rom": "0x080E0570"
   },
   {
+    "end": "0x080E05D0",
+    "instrs": 9,
+    "kind": "thumb-prologue",
+    "mode": "thumb",
+    "rom": "0x080E05BC"
+  },
+  {
     "end": "0x080E05DA",
     "instrs": 4,
     "kind": "thumb-prologue",
@@ -27623,7 +28540,7 @@
   },
   {
     "end": "0x080E2750",
-    "instrs": 476,
+    "instrs": 344,
     "kind": "thumb-prologue",
     "mode": "thumb",
     "rom": "0x080E2398"
@@ -28301,6 +29218,13 @@
     "rom": "0x080EDB98"
   },
   {
+    "end": "0x080EDBD0",
+    "instrs": 9,
+    "kind": "thumb-prologue",
+    "mode": "thumb",
+    "rom": "0x080EDBBC"
+  },
+  {
     "end": "0x080EDBDA",
     "instrs": 4,
     "kind": "thumb-prologue",
@@ -28404,6 +29328,13 @@
     "kind": "call",
     "mode": "thumb",
     "rom": "0x080EEF30"
+  },
+  {
+    "end": "0x080EEF60",
+    "instrs": 9,
+    "kind": "thumb-prologue",
+    "mode": "thumb",
+    "rom": "0x080EEF4C"
   },
   {
     "end": "0x080EEF6A",
@@ -28572,6 +29503,13 @@
     "kind": "thumb-prologue",
     "mode": "thumb",
     "rom": "0x080F11CC"
+  },
+  {
+    "end": "0x080F1204",
+    "instrs": 9,
+    "kind": "thumb-prologue",
+    "mode": "thumb",
+    "rom": "0x080F11F0"
   },
   {
     "end": "0x080F120E",
@@ -29253,6 +30191,13 @@
     "rom": "0x080FDE58"
   },
   {
+    "end": "0x080FDEB0",
+    "instrs": 9,
+    "kind": "thumb-prologue",
+    "mode": "thumb",
+    "rom": "0x080FDE9C"
+  },
+  {
     "end": "0x080FDEBA",
     "instrs": 4,
     "kind": "thumb-prologue",
@@ -29503,6 +30448,13 @@
     "kind": "thumb-prologue",
     "mode": "thumb",
     "rom": "0x08102B48"
+  },
+  {
+    "end": "0x08102B9C",
+    "instrs": 9,
+    "kind": "thumb-prologue",
+    "mode": "thumb",
+    "rom": "0x08102B88"
   },
   {
     "end": "0x08102BA6",
@@ -30471,6 +31423,13 @@
     "rom": "0x08115AE4"
   },
   {
+    "end": "0x08115B34",
+    "instrs": 9,
+    "kind": "thumb-prologue",
+    "mode": "thumb",
+    "rom": "0x08115B20"
+  },
+  {
     "end": "0x08115B3E",
     "instrs": 4,
     "kind": "thumb-prologue",
@@ -30518,6 +31477,13 @@
     "kind": "thumb-prologue",
     "mode": "thumb",
     "rom": "0x08116480"
+  },
+  {
+    "end": "0x081164DC",
+    "instrs": 9,
+    "kind": "thumb-prologue",
+    "mode": "thumb",
+    "rom": "0x081164C8"
   },
   {
     "end": "0x081164E6",
@@ -31066,6 +32032,13 @@
     "rom": "0x0811ECD0"
   },
   {
+    "end": "0x0811ED08",
+    "instrs": 9,
+    "kind": "thumb-prologue",
+    "mode": "thumb",
+    "rom": "0x0811ECF4"
+  },
+  {
     "end": "0x0811ED12",
     "instrs": 4,
     "kind": "thumb-prologue",
@@ -31207,7 +32180,7 @@
   },
   {
     "end": "0x08121906",
-    "instrs": 765,
+    "instrs": 628,
     "kind": "thumb-prologue",
     "mode": "thumb",
     "rom": "0x0812130C"
@@ -31228,7 +32201,7 @@
   },
   {
     "end": "0x08121B64",
-    "instrs": 142,
+    "instrs": 77,
     "kind": "thumb-prologue",
     "mode": "thumb",
     "rom": "0x08121A48"
@@ -31260,6 +32233,13 @@
     "kind": "thumb-prologue",
     "mode": "thumb",
     "rom": "0x08121BB8"
+  },
+  {
+    "end": "0x08121BDC",
+    "instrs": 4,
+    "kind": "thumb-leaf",
+    "mode": "thumb",
+    "rom": "0x08121BD0"
   },
   {
     "end": "0x08121BE8",
@@ -32453,7 +33433,7 @@
   },
   {
     "end": "0x081253CC",
-    "instrs": 510,
+    "instrs": 422,
     "kind": "thumb-prologue",
     "mode": "thumb",
     "rom": "0x08124FD0"
@@ -33398,7 +34378,7 @@
   },
   {
     "end": "0x0812CB64",
-    "instrs": 244,
+    "instrs": 76,
     "kind": "thumb-prologue",
     "mode": "thumb",
     "rom": "0x0812C97C"
@@ -33545,7 +34525,7 @@
   },
   {
     "end": "0x0812E0BC",
-    "instrs": 650,
+    "instrs": 365,
     "kind": "thumb-prologue",
     "mode": "thumb",
     "rom": "0x0812DBA8"
@@ -33643,7 +34623,7 @@
   },
   {
     "end": "0x0812EA42",
-    "instrs": 433,
+    "instrs": 362,
     "kind": "thumb-prologue",
     "mode": "thumb",
     "rom": "0x0812E6E0"
@@ -33887,6 +34867,13 @@
     "rom": "0x0812F39C"
   },
   {
+    "end": "0x0812F3CC",
+    "instrs": 12,
+    "kind": "thumb-leaf",
+    "mode": "thumb",
+    "rom": "0x0812F3B0"
+  },
+  {
     "end": "0x0812F410",
     "instrs": 27,
     "kind": "call",
@@ -33993,7 +34980,7 @@
   },
   {
     "end": "0x0812FC72",
-    "instrs": 187,
+    "instrs": 101,
     "kind": "thumb-prologue",
     "mode": "thumb",
     "rom": "0x0812FAFC"
@@ -34091,7 +35078,7 @@
   },
   {
     "end": "0x0813054A",
-    "instrs": 53,
+    "instrs": 37,
     "kind": "thumb-prologue",
     "mode": "thumb",
     "rom": "0x081304E0"
@@ -34403,6 +35390,13 @@
     "kind": "call",
     "mode": "thumb",
     "rom": "0x08131030"
+  },
+  {
+    "end": "0x08131046",
+    "instrs": 3,
+    "kind": "thumb-leaf",
+    "mode": "thumb",
+    "rom": "0x08131040"
   },
   {
     "end": "0x0813107C",
@@ -34973,7 +35967,7 @@
   },
   {
     "end": "0x08131BB6",
-    "instrs": 75,
+    "instrs": 53,
     "kind": "thumb-prologue",
     "mode": "thumb",
     "rom": "0x08131B20"
@@ -36632,7 +37626,7 @@
   },
   {
     "end": "0x0813D4A0",
-    "instrs": 2516,
+    "instrs": 1976,
     "kind": "thumb-prologue",
     "mode": "thumb",
     "rom": "0x0813C0EC"
@@ -36771,6 +37765,13 @@
     "rom": "0x0813EB64"
   },
   {
+    "end": "0x0813EBC0",
+    "instrs": 5,
+    "kind": "thumb-prologue",
+    "mode": "thumb",
+    "rom": "0x0813EBB4"
+  },
+  {
     "end": "0x0813EC04",
     "instrs": 31,
     "kind": "thumb-prologue",
@@ -36797,6 +37798,13 @@
     "kind": "call",
     "mode": "thumb",
     "rom": "0x0813EC5C"
+  },
+  {
+    "end": "0x0813EC64",
+    "instrs": 2,
+    "kind": "thumb-leaf",
+    "mode": "thumb",
+    "rom": "0x0813EC60"
   },
   {
     "end": "0x0813EC72",
@@ -36867,6 +37875,13 @@
     "kind": "call",
     "mode": "thumb",
     "rom": "0x0813EF2C"
+  },
+  {
+    "end": "0x0813EF34",
+    "instrs": 2,
+    "kind": "thumb-leaf",
+    "mode": "thumb",
+    "rom": "0x0813EF30"
   },
   {
     "end": "0x0813EF38",
@@ -37143,7 +38158,7 @@
   },
   {
     "end": "0x08141316",
-    "instrs": 559,
+    "instrs": 438,
     "kind": "thumb-prologue",
     "mode": "thumb",
     "rom": "0x08140EB8"
@@ -37177,6 +38192,13 @@
     "rom": "0x08141474"
   },
   {
+    "end": "0x081414BC",
+    "instrs": 21,
+    "kind": "thumb-prologue",
+    "mode": "thumb",
+    "rom": "0x08141480"
+  },
+  {
     "end": "0x081414F0",
     "instrs": 14,
     "kind": "thumb-prologue",
@@ -37184,11 +38206,25 @@
     "rom": "0x081414BC"
   },
   {
+    "end": "0x08141500",
+    "instrs": 5,
+    "kind": "thumb-leaf",
+    "mode": "thumb",
+    "rom": "0x081414F0"
+  },
+  {
     "end": "0x08141514",
     "instrs": 7,
     "kind": "call",
     "mode": "thumb",
     "rom": "0x08141500"
+  },
+  {
+    "end": "0x08141520",
+    "instrs": 3,
+    "kind": "thumb-leaf",
+    "mode": "thumb",
+    "rom": "0x08141514"
   },
   {
     "end": "0x08141540",
@@ -37238,6 +38274,13 @@
     "kind": "thumb-prologue",
     "mode": "thumb",
     "rom": "0x0814168C"
+  },
+  {
+    "end": "0x081416DC",
+    "instrs": 2,
+    "kind": "thumb-leaf",
+    "mode": "thumb",
+    "rom": "0x081416D4"
   },
   {
     "end": "0x08141708",
@@ -38731,6 +39774,13 @@
     "rom": "0x081479DC"
   },
   {
+    "end": "0x08147A44",
+    "instrs": 9,
+    "kind": "thumb-prologue",
+    "mode": "thumb",
+    "rom": "0x08147A2C"
+  },
+  {
     "end": "0x08147A7C",
     "instrs": 21,
     "kind": "thumb-prologue",
@@ -38969,6 +40019,13 @@
     "rom": "0x081485AC"
   },
   {
+    "end": "0x081485D4",
+    "instrs": 2,
+    "kind": "thumb-leaf",
+    "mode": "thumb",
+    "rom": "0x081485D0"
+  },
+  {
     "end": "0x081485E6",
     "instrs": 9,
     "kind": "thumb-prologue",
@@ -39016,6 +40073,13 @@
     "kind": "thumb-prologue",
     "mode": "thumb",
     "rom": "0x08148684"
+  },
+  {
+    "end": "0x081486C8",
+    "instrs": 14,
+    "kind": "thumb-prologue",
+    "mode": "thumb",
+    "rom": "0x081486A8"
   },
   {
     "end": "0x08148704",
@@ -39079,6 +40143,13 @@
     "kind": "thumb-prologue",
     "mode": "thumb",
     "rom": "0x08148914"
+  },
+  {
+    "end": "0x08148A0A",
+    "instrs": 1,
+    "kind": "thumb-leaf",
+    "mode": "thumb",
+    "rom": "0x08148A08"
   },
   {
     "end": "0x08148A98",
