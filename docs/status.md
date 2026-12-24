@@ -4,8 +4,8 @@
 
 | Metric | Matched / indexed | Progress |
 | :--- | ---: | :---: |
-| Functions matched | 5,395 / 5,753 | **93.78%**<br><img src="/docs/badges/functions.svg" width="82" alt=""> |
-| Bytes matched | 1,099,504 / 1,345,149 | **81.74%**<br><img src="/docs/badges/bytes.svg" width="82" alt=""> |
+| Functions matched | 5,417 / 5,753 | **94.16%**<br><img src="/docs/badges/functions.svg" width="82" alt=""> |
+| Bytes matched | 1,099,994 / 1,345,149 | **81.77%**<br><img src="/docs/badges/bytes.svg" width="82" alt=""> |
 
 Each match reproduces the original ROM bytes. Byte coverage counts overlapping function spans once.
 
@@ -30,10 +30,10 @@ Matched bytes by 64 KiB ROM region
 0x08060000  ████████████████░░░░   81.5%    275/283 fns
 0x08070000  █████████████████░░░   83.3%      73/80 fns
 0x08080000  █████████████░░░░░░░   66.0%    164/178 fns
-0x08090000  ██████████████████░░   89.8%    274/296 fns
-0x080A0000  █████████████░░░░░░░   63.9%    131/146 fns
-0x080B0000  ████████████░░░░░░░░   57.6%    144/161 fns
-0x080C0000  ██████████████████░░   92.2%    477/488 fns
+0x08090000  ██████████████████░░   90.3%    286/296 fns
+0x080A0000  █████████████░░░░░░░   63.9%    133/146 fns
+0x080B0000  ████████████░░░░░░░░   57.8%    150/161 fns
+0x080C0000  ██████████████████░░   92.2%    479/488 fns
 0x080D0000  █████████████████░░░   84.3%    417/465 fns
 0x080E0000  ████████████████░░░░   81.9%    139/155 fns
 0x080F0000  ████████████████░░░░   81.0%    111/129 fns
@@ -56,7 +56,7 @@ Library functions below `0x08150000` are included in the totals above; those at 
 | libgcc fp-bit, _cmpdi2, _lshrdi3 | `0x081439C8`-`0x081443AE` | `old-agbcc-O2-v1` | 22 / 22 | 2,514 / 2,514 |
 | m4a.c (MusicPlayer2000) | `0x08145098`-`0x081465E6` | `old-agbcc-O2-v1` | 57 / 58 | 5,424 / 5,428 |
 | debug monitor -fprologue-bugfix | `0x08FE1638`-`0x08FE1FF8` | `agbcc-O2-prologue-bugfix-v1` | 4 / 8 | 1,080 / 2,492 |
-| Everything outside library units | | default | 5,260 / 5,617 | |
+| Everything outside library units | | default | 5,282 / 5,617 | |
 
 </details>
 
