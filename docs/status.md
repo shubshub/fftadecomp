@@ -4,8 +4,8 @@
 
 | Metric | Matched / indexed | Progress |
 | :--- | ---: | :---: |
-| Functions matched | 5,478 / 5,753 | **95.22%**<br><img src="/docs/badges/functions.svg" width="82" alt=""> |
-| Bytes matched | 1,102,928 / 1,345,149 | **81.99%**<br><img src="/docs/badges/bytes.svg" width="82" alt=""> |
+| Functions matched | 5,479 / 5,753 | **95.24%**<br><img src="/docs/badges/functions.svg" width="82" alt=""> |
+| Bytes matched | 1,103,336 / 1,345,149 | **82.02%**<br><img src="/docs/badges/bytes.svg" width="82" alt=""> |
 
 Each match reproduces the original ROM bytes. Byte coverage counts overlapping function spans once.
 
@@ -26,7 +26,7 @@ Matched bytes by 64 KiB ROM region
 0x08020000  ██████████████████░░   92.3%    396/410 fns
 0x08030000  ███████████████░░░░░   74.2%    171/177 fns
 0x08040000  █████████████░░░░░░░   66.0%    193/207 fns
-0x08050000  █████████████████░░░   87.3%    189/196 fns
+0x08050000  ██████████████████░░   87.9%    190/196 fns
 0x08060000  ████████████████░░░░   81.5%    275/283 fns
 0x08070000  █████████████████░░░   83.3%      73/80 fns
 0x08080000  █████████████░░░░░░░   66.0%    164/178 fns
@@ -56,7 +56,7 @@ Library functions below `0x08150000` are included in the totals above; those at 
 | libgcc fp-bit, _cmpdi2, _lshrdi3 | `0x081439C8`-`0x081443AE` | `old-agbcc-O2-v1` | 22 / 22 | 2,514 / 2,514 |
 | m4a.c (MusicPlayer2000) | `0x08145098`-`0x081465E6` | `old-agbcc-O2-v1` | 57 / 58 | 5,424 / 5,428 |
 | debug monitor -fprologue-bugfix | `0x08FE1638`-`0x08FE1FF8` | `agbcc-O2-prologue-bugfix-v1` | 4 / 8 | 1,080 / 2,492 |
-| Everything outside library units | | default | 5,343 / 5,617 | |
+| Everything outside library units | | default | 5,344 / 5,617 | |
 
 </details>
 
