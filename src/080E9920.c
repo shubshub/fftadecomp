@@ -70,7 +70,7 @@ extern void *func_080D4704(const void *, void *);
 extern void *func_080D4724(const void *, void *, int);
 extern void *func_080D3E9C(const void *, void *);
 extern void *func_080DFD8C(const void *, int, int, int, void *);
-extern u8 func_080E0570(void **, int);
+extern u8 func_080E0570(void **, u16);
 extern void *func_080DD4A4(void *, int);
 extern u8 func_080DD580(void *);
 extern void *func_080D3F08(void *);

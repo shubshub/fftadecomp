@@ -1,7 +1,7 @@
 #include "ffta.h"
 #include "control_flags.h"
 /* Target: 0x080F86EC..0x080F897C (656 bytes). */
-struct State { s16 x,y; u8 unknown_04,mode,ready,unknown_07; s8 count; u8 delay; u16 index; u32 unknown_0c[3]; u32 effect,transition,children[4],object,first,second,resource,loading,dialog,overlay; };
+struct State { s16 x,y; u8 unknown_04,mode,ready,unknown_07; s8 count; u8 delay; u16 index; u32 unknown_0c[3]; u32 effect,transition; void *children[4]; u32 object,first,second,resource,loading,dialog,overlay; };
 struct Event { u16 state,unknown_02; u32 resource; u8 unknown_08[14]; u16 mode; };
 struct Params { u32 unknown_00,resource,unknown_08[3]; u16 index; u16 unknown_16; u32 unknown_18; };
 extern u8 data_0839C030[],data_0839C104[],data_0839C078[],data_0839C108[],data_088F58BC[],data_0894A130[],data_0894ABF0[],data_0894D92C[];
@@ -21,10 +21,10 @@ extern int func_080D4704(void *,void *);
 extern int func_080D3E9C(void *,void *);
 extern int func_080DE1F0(u32);
 extern int func_080D8858(u32,int);
-extern int func_080E0570(void *,int);
+extern u8 func_080E0570(void **, u16);
 extern int func_080DD4A4(u32,int);
 typedef int Callback(void);
-extern int func_08005B6C(Callback *,int,void *,void *);
+extern void *func_08005B6C(Callback *,int,void *,void *);
 extern int func_080D6134(u32);
 extern int func_080D3F08(u32);
 extern int func_080035A8(int);
@@ -95,7 +95,7 @@ int func_080F86EC(void *owner,struct Event *event,struct State *s)
  if(s->first) break;
  s->second=func_080D4774(s->second);
  if(s->second) break;
- if((u8)func_080E0570(s->children,4)) event->state=2;
+ if(func_080E0570(s->children,4)) event->state=2;
  break;
  }
  return 0;

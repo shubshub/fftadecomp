@@ -50,7 +50,7 @@ extern void *func_080DD4A4(void *object, u32 index);
 extern void func_080DD4C4(void);
 extern void func_080DB838(void);
 extern u8 func_080D8B4C(void);
-extern u8 func_080E0570(void **children, u32 count);
+extern u8 func_080E0570(void **children, u16 count);
 extern void *func_080DBA5C(void *attachment);
 extern u32 func_0810E738(void *task, void *request, void *payload);
 extern void *func_08005B6C(TaskCallback callback, u16 payload_size,

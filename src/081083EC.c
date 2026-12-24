@@ -23,7 +23,7 @@ extern void *func_080D4704(const void *,void *);
 extern void *func_080D3F08(void *);
 extern void *func_080D4774(void *);
 extern u32 func_080035A8(u8);
-extern u8 func_080E0570(void **,u32);
+extern u8 func_080E0570(void **, u16);
 extern void *func_080DD4A4(void *,u8);
 extern void *func_08005B6C(u32 (*)(),u32,void *,void *);
 extern u8 func_080DE1F0(void *);

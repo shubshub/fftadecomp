@@ -90,7 +90,7 @@ extern void *func_080DFD8C(const void *data, u32 first, u32 second,
 extern u8 func_080D8858(void *object, u32 index);
 extern void *func_080DD4A4(void *object, u32 index);
 extern u8 func_080DE1F0(void *object);
-extern u8 func_080E0570(void *tasks, u32 count);
+extern u8 func_080E0570(void **tasks, u16 count);
 
 u32 func_080FC13C(void *context, Command080FC13C *command, State080FC13C *state)
 {

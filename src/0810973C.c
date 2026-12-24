@@ -22,7 +22,7 @@ extern u32 func_080D3F08(u32);
 extern u32 func_080035A8(u32);
 extern u32 func_080D9B64(u32);
 extern void func_080D4938(u32*,u32);
-extern u8 func_080E0570(void**,u32);
+extern u8 func_080E0570(void **, u16);
 extern u32 func_080DD4A4(u32,u32);
 extern void func_08109664(void);
 typedef void Callback(void);

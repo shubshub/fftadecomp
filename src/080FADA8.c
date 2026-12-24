@@ -64,7 +64,7 @@ extern void *func_08005B6C(u32 (*)(), u16, Params080FADA8 *, void *);
 extern void *func_080DFD8C(const void *, u8, u16, u16, void *);
 extern void *func_080D6134(void *);
 extern void *func_080D4774(void *);
-extern u8 func_080E0570(void **, u8);
+extern u8 func_080E0570(void **, u16);
 extern void func_080DBFFC(void *, u8);
 extern u8 func_080D8B4C(void);
 extern void *func_080DCFE4(void *, const void *, u8, u16, u16, void *, s16);

@@ -18,7 +18,7 @@ typedef struct {
     u8 count;
     u8 index;
     u8 delay;
-    u32 tasks[2];
+    void *tasks[2];
     void *display;
     void *sequence;
     void *effects[3];
@@ -50,9 +50,9 @@ extern void *func_080D3E9C(const void *data, void *parent);
 extern void *func_080D4704(const void *data, void *parent);
 extern void *func_080DFD8C(const void *data, u8 mode, u16 flags,
                            u16 value, void *parent);
-extern u8 func_080E0570(u32 *tasks, u32 count);
+extern u8 func_080E0570(void **tasks, u16 count);
 extern void *func_080DD4A4(void *wrapper, u8 index);
-extern u32 func_08005B6C(void *callback, u16 size, void *descriptor,
+extern void *func_08005B6C(void *callback, u16 size, void *descriptor,
                          void *parent);
 extern void *func_080D3F08(void *object);
 extern void *func_080D4D2C(void *display, u8 mode);

@@ -96,7 +96,7 @@ extern void *func_080DD4A4(void *object, u8 index);
 
 extern void *func_080DBA5C(void *operation);
 extern u8 func_080DE1F0(void *object);
-extern u8 func_080E0570(void *tasks, u32 count);
+extern u8 func_080E0570(void **tasks, u16 count);
 
 u32 func_080F6060(void *context, Command080F6060 *command, State080F6060 *state)
 {

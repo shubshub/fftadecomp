@@ -20,7 +20,7 @@ extern int func_080D3F08(int);
 extern int func_080035A8(int);
 extern int func_080D8858(int,int);
 extern int func_080D8B4C(void);
-extern int func_080E0570(void **,int);
+extern u8 func_080E0570(void **, u16);
 extern int func_080DD4A4(int,int);
 
 extern void *func_08005B6C(void *callback,int,Params *,int);
@@ -98,7 +98,7 @@ int func_0810C8D0(int owner, CallbackEntry *entry, State *s)
         if(s->index==s->count) entry->state++;
         break;
     case 0x105:
-        if((u8)func_080DE1F0(s->visual) && (u8)func_080E0570(s->handles,2)) entry->state=2;
+        if((u8)func_080DE1F0(s->visual) && func_080E0570(s->handles,2)) entry->state=2;
         break;
     }
     return 0;

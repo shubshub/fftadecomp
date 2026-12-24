@@ -89,7 +89,7 @@ extern void func_080E0608(Interpolation080FC504 *state, s16 from, s16 to,
                           u16 duration);
 extern u8 func_080E0690(Interpolation080FC504 *state);
 extern void func_080E064C(Interpolation080FC504 *state);
-extern u8 func_080E0570(void **tasks, int count);
+extern u8 func_080E0570(void **tasks, u16 count);
 extern void *func_080DD4A4(void *object, u8 index);
 extern s32 func_080FC444(void *task, void *descriptor, void *payload);
 extern void *func_08005B6C(s32 (*callback)(void *, void *, void *), int size,

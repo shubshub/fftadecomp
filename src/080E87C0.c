@@ -2,7 +2,7 @@
 #include "control_flags.h"
 /* Target: 0x080E87C0..0x080E8A30 (624 bytes). */
 typedef struct { u16 state, unknown_2; void *object; u32 unknown_8[3]; s16 kind; u16 variant; } Event;
-typedef struct { u8 kind, variant, count, index, delay, special, ready, unknown_7; void *child, *effect, *object; u32 tasks[2]; void *intro; } State;
+typedef struct { u8 kind, variant, count, index, delay, special, ready, unknown_7; void *child, *effect, *object; void *tasks[2]; void *intro; } State;
 typedef struct { u32 unknown_0; void *object; u32 unknown_8[3]; u16 kind, index; u32 unknown_18; } Descriptor;
 extern u8 data_08398108[], data_083981E4[], data_08398200[], data_088F46CC[];
 extern void *data_083980FC[];
@@ -16,18 +16,18 @@ extern unsigned func_080035A8(unsigned);
 extern u8 func_080D3B54(void *);
 extern u8 func_080D8B4C(void);
 extern u8 func_080D8858(void *, unsigned);
-extern u8 func_080E0570(u32 *, unsigned);
+extern u8 func_080E0570(void **, u16);
 extern u8 func_080DE1F0(void *);
 extern void *func_080DDF68(void *, void **, unsigned, unsigned, u8 *, void *, unsigned, unsigned, void *);
 extern void func_080D8CD4(void *);
 extern void *func_080DD4A4(void *, unsigned);
-extern u32 func_08005B6C(void *callback, unsigned, Descriptor *, void *);
+extern void *func_08005B6C(void *callback, unsigned, Descriptor *, void *);
 int func_080E87C0(void *owner, Event *event, State *state)
 {
     Descriptor descriptor;
     unsigned mode, speed;
     void *object;
-    u32 *tasks;
+    void **tasks;
     u8 slot;
     switch (event->state) {
     case 0:

@@ -18,7 +18,7 @@ extern void *func_080D6134(void *);
 extern void *func_080D3F08(void *);
 extern void *func_080D4774(void *);
 extern int func_080035A8(int);
-extern u8 func_080E0570(void **,int);
+extern u8 func_080E0570(void **, u16);
 extern void *func_080DD4A4(void *,int);
 extern int func_080E3AC8(void *,Descriptor *,void *);
 extern void *func_08005B6C(void *,int,void *,void *);
