@@ -35,8 +35,8 @@ extern s32 func_08007A4C(u8 index);
 extern void func_081378EC(void *component);
 extern void *func_08136028(void *animation);
 extern void func_0813785C(void *component);
-extern void func_08001F34(const void *source, s32 x, s32 y, u32 variant,
-                         u32 flip_x, u32 flip_y, u32 flag_28, u32 flag_29,
+extern void func_08001F34(const void *source, s32 x, s32 y, u32 obj_mode,
+                         u32 mosaic, u32 color_256, u32 flip_x, u32 flip_y,
                          u32 value, u32 mode, u32 transform);
 
 void func_081374DC(State081374DC *state, u8 enabled)

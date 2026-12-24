@@ -34,8 +34,8 @@ typedef struct {
 
 extern void func_0801C984(s16 first, s16 second, s16 third,
                          s16 *first_output, s16 *second_output);
-extern void func_08001F34(const void *source, s32 x, s32 y, u8 variant,
-                          u8 flip_x, u8 flip_y, u8 flag_28, u8 flag_29,
+extern void func_08001F34(const void *source, s32 x, s32 y, u8 obj_mode,
+                          u8 mosaic, u8 color_256, u8 flip_x, u8 flip_y,
                           u32 value, u8 mode, const void *transform);
 extern void func_080018A0(const void *, s32, s32, u32, u32, u32, u32,
                           u32, u32, s16, s16, u16, u32);

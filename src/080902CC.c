@@ -85,8 +85,8 @@ extern void *func_081484CC(void *handle);
  * 996 bytes. */
 extern u16 func_08002804(void);
 extern void func_08000B20(RequestNode *entry, u16 first, u32 second, u16 count);
-extern void func_08001F34(const void *source, s32 x, s32 y, u8 variant,
-                          u8 flip_x, u8 flip_y, u8 flag_28, u8 flag_29,
+extern void func_08001F34(const void *source, s32 x, s32 y, u8 obj_mode,
+                          u8 mosaic, u8 color_256, u8 flip_x, u8 flip_y,
                           u32 value, u8 mode, u32 transform);
 
 /* An inlined copy of func_08092210 (src/08092210.c), as src/08091BB0.c

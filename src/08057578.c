@@ -72,8 +72,8 @@ extern void func_08057B90(u8 channel, u16 *buffer, u8 split, u16 first,
 extern void func_0805862C(void *context, u8 *tiles, u8 value);
 extern void func_080586E0(u16 *entries);
 extern void func_0805868C(s16 *tiles, u16 firstTile);
-extern void func_08001F34(const void *source, s32 x, s32 y, u8 variant,
-                          u8 flip_x, u8 flip_y, u8 flag_28, u8 flag_29,
+extern void func_08001F34(const void *source, s32 x, s32 y, u8 obj_mode,
+                          u8 mosaic, u8 color_256, u8 flip_x, u8 flip_y,
                           u32 value, u8 mode, const void *transform);
 extern void func_080D2E60(void);
 extern void func_08057C88(void);

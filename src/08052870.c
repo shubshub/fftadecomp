@@ -138,8 +138,8 @@ extern void func_08051084(TransitionRequest *request);
 extern void func_0802B3A8(void *animation, const void *frames,
                           const u8 *script, u16 index, u8 value);
 extern void *func_0802B3D4(void *animation);
-extern void func_08001F34(const void *source, s32 x, s32 y, u8 variant,
-                          u8 flip_x, u8 flip_y, u8 flag_28, u8 flag_29,
+extern void func_08001F34(const void *source, s32 x, s32 y, u8 obj_mode,
+                          u8 mosaic, u8 color_256, u8 flip_x, u8 flip_y,
                           u32 value, u8 mode, const void *transform);
 extern void func_080530A0(u8 *state);
 extern void func_08013390(void *window);

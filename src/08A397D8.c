@@ -10,21 +10,21 @@ extern u8 data_03000028;
 extern u8 data_03000030[][1024];
 extern s32 data_03000020[];
 
-extern s32 func_08A39458(const void *source, s32 x, s32 y, u8 variant,
-                         u8 flip_x, u8 flip_y, u8 flag_28, u8 flag_29,
+extern s32 func_08A39458(const void *source, s32 x, s32 y, u8 obj_mode,
+                         u8 mosaic, u8 color_256, u8 flip_x, u8 flip_y,
                          const u16 *tiles, u8 priority, s32 palette,
                          s32 tile_count, u8 *entries, s32 capacity,
                          s32 count);
 
-void func_08A397D8(const void *source, s32 x, s32 y, u8 variant,
-                   u8 flip_x, u8 flip_y, u8 flag_28, u8 flag_29,
+void func_08A397D8(const void *source, s32 x, s32 y, u8 obj_mode,
+                   u8 mosaic, u8 color_256, u8 flip_x, u8 flip_y,
                    const u16 *tiles, u8 priority, s32 palette,
                    s32 tile_count)
 {
     u8 *entries = data_03000030[data_03000028];
     s32 count = data_03000020[data_03000028];
 
-    data_03000020[data_03000028] = func_08A39458(source, x, y, variant,
-        flip_x, flip_y, flag_28, flag_29, tiles, priority, palette,
+    data_03000020[data_03000028] = func_08A39458(source, x, y, obj_mode,
+        mosaic, color_256, flip_x, flip_y, tiles, priority, palette,
         tile_count, entries, 128, count);
 }

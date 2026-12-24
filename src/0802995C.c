@@ -41,8 +41,8 @@ extern void func_08021DF8(Object0802995C *, u16, u16);
 extern void func_08021E7C(Owner0802995C *);
 extern u16 func_08021054(u32 index);
 extern void func_08021F18(Object0802995C *, s32, s32, u8, u8, u8, u8, u8, u8, u8);
-extern void func_08001F34(const u8 *source, s32 x, s32 y, u8 variant,
-                          u8 flip_x, u8 flip_y, u8 flag_28, u8 flag_29,
+extern void func_08001F34(const u8 *source, s32 x, s32 y, u8 obj_mode,
+                          u8 mosaic, u8 color_256, u8 flip_x, u8 flip_y,
                           u32 value, u8 mode, const void *transform);
 extern void func_08029D48(u8 x, u8 y, u8 value, u8 mode);
 

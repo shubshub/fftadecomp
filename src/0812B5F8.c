@@ -73,8 +73,8 @@ extern void *func_0802B3D4(AnimationState *state);
 extern void func_0801C918(s16 first, s16 height, s16 second,
                           s16 *x, s16 *y, s16 *depth);
 extern void func_0801C960(s16 x, s16 y, s16 *first, s16 *second);
-extern void func_08002050(const void *source, s32 x, s32 y, u8 palette,
-                          u8 flip_x, u8 flip_y, u8 option_a, u8 option_b,
+extern void func_08002050(const void *source, s32 x, s32 y, u8 obj_mode,
+                          u8 mosaic, u8 color_256, u8 flip_x, u8 flip_y,
                           u32 attributes, u8 priority, u32 layer);
 
 u32 func_0812B5F8(void *task, Descriptor0812B5F8 *descriptor,

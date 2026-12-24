@@ -75,8 +75,8 @@ extern void func_08021E7C(ListOwner *owner);
 extern void func_08021E64(void *instance, u8 value);
 extern void func_08021F18(ListObject *resource, s32 x, s32 y, u8, u8, u8, u8,
                           u8, u8, u8);
-extern void func_08001F34(const void *source, s32 x, s32 y, u8 variant,
-                          u8 flip_x, u8 flip_y, u8 flag_28, u8 flag_29,
+extern void func_08001F34(const void *source, s32 x, s32 y, u8 obj_mode,
+                          u8 mosaic, u8 color_256, u8 flip_x, u8 flip_y,
                           u32 value, u8 mode, const void *transform);
 extern void func_08001CF0(const void *source, s32 x, s32 y, u8 mode,
                           u8 first_flag, u8 second_flag, u8 third_flag,
