@@ -164,27 +164,27 @@
     "rows": [
       {
         "site": "0x0810333A",
-        "expression": "u8[(entry_R2 + 3)]@0x08103336",
+        "expression": "(u32)u8[(entry_R2 + 3)]@0x08103336",
         "bound": 3
       },
       {
         "site": "0x08103344",
-        "expression": "u8[(entry_R2 + 3)]@0x08103336",
+        "expression": "(u32)u8[(entry_R2 + 3)]@0x08103336",
         "bound": 3
       },
       {
         "site": "0x0810335A",
-        "expression": "u8[(entry_R2 + 3)]@0x08103336",
+        "expression": "(u32)u8[(entry_R2 + 3)]@0x08103336",
         "bound": 3
       },
       {
         "site": "0x0810336E",
-        "expression": "u8[(entry_R2 + 3)]@0x08103368",
+        "expression": "(u32)u8[(entry_R2 + 3)]@0x08103368",
         "bound": 3
       },
       {
         "site": "0x081033A0",
-        "expression": "u8[(entry_R2 + 3)]@0x08103368",
+        "expression": "(u32)u8[(entry_R2 + 3)]@0x08103368",
         "bound": 3
       }
     ]
