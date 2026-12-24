@@ -28,12 +28,12 @@
 * callee-saved premise: code not walked from 0x08005984 in 0x08005954 can reach the uninitialised, partly overwritten or unknown-provenance frame words at sp+0,sp+4,sp+8,sp+12,sp+16,sp+20,sp+24,sp+80,sp+84,sp+88,sp+100; unproved premise: those words hold no frame address that earlier code left there, and code that is not walked neither copies nor builds an address from part of a frame address or from an address of unknown provenance
 * callee-saved premise: code not walked from 0x08005A08 in 0x08005954 can reach the uninitialised, partly overwritten or unknown-provenance frame words at sp+0,sp+80,sp+84,sp+88,sp+92,sp+96,sp+100,sp+104,sp+108,sp+112,sp+116,sp+120,sp+124,sp+128,sp+132,sp+136,sp+140,sp+144,sp+148,sp+152,sp+156; unproved premise: those words hold no frame address that earlier code left there, and code that is not walked neither copies nor builds an address from part of a frame address or from an address of unknown provenance
 * callee-saved premise: code not walked from 0x08006F22 in 0x08006EC0 can reach the uninitialised, partly overwritten or unknown-provenance frame words at sp+36,sp+40,sp+44,sp+48,sp+52,sp+56,sp+60,sp+116,sp+120,sp+124,sp+136; unproved premise: those words hold no frame address that earlier code left there, and code that is not walked neither copies nor builds an address from part of a frame address or from an address of unknown provenance
-* mapping SHA-256: `7e5aa56edc2c33c30c105d9d0542c17fc43dc484d0974ef322b916fd44a12534`
+* mapping SHA-256: `898ebf60772b45732d89cc648958097fd14e40406ec37651b7e9e19cc9a1fb99`
 * control flow: direct Thumb BL with ordinary ARM ABI call summaries
-* data symbols SHA-256: `f12fcabb5ea81d0f8e7f41803f107675fe440c71b70d09595ac7d6d217fd8646`
+* data symbols SHA-256: `ce60f77108f5abc87c5911d2474e700510ee86c542545c572652f4b6768c1183`
 * data buffer calls: typed ABS32 object literals beside the ROM-checked version-2 buffer proof; every reached RAM/ROM address word typed; premise, not checked: named objects do not overlap any live stack
 * data buffer manifest: `{"calls":[[104,"func_080DBDA0"],[126,"func_080DBDA0"],[166,"func_080D62CC"],[224,"func_080D5DD4"],[238,"func_0801121C"],[246,"func_080D4704"],[264,"func_080D5C20"],[296,"func_081443FC"],[356,"func_080D5DD4"],[392,"func_080D6530"],[414,"func_08011428"],[436,"func_080DBDC8"],[472,"func_080D6098"],[514,"func_080DCFE4"],[560,"func_080D4774"],[578,"func_080D5F24"],[596,"func_080D6134"],[614,"func_080DBA5C"]],"data":[[276,"data_084FBA40",0],[284,"data_08949ADC",0],[532,"data_08149DCC",0],[540,"data_084FBA40",0],[544,"data_0839E0FC",0],[548,"data_0839E194",0]],"functions":[]}`
-* data buffer proof SHA-256: `57959a6da9aec11193fd0cbfe9497139e9547466bcdb745ff48921974b82a036`
+* data buffer proof SHA-256: `cf42d2d09a00226cd38ad2db537be0e2a66e9f9f7f385b31ce6151642932c601`
 * compiler: `$HOME/agbcc/gcc/agbcc -mthumb-interwork -O2`
 * verified extent: complete ELF function symbol, including literal pools
 * relocations: none

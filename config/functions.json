@@ -39138,7 +39138,7 @@
   },
   {
     "end": "0x081449EA",
-    "instrs": 23,
+    "instrs": 22,
     "kind": "thumb-prologue",
     "mode": "thumb",
     "rom": "0x081449BC"
@@ -45241,13 +45241,6 @@
     "rom": "0x083A4CDC"
   },
   {
-    "end": "0x083A73C4",
-    "instrs": 1924,
-    "kind": "thumb-prologue",
-    "mode": "thumb",
-    "rom": "0x083A64BC"
-  },
-  {
     "end": "0x083AA1FC",
     "instrs": 27,
     "kind": "thumb-prologue",
@@ -49504,6 +49497,13 @@
     "rom": "0x08A39720"
   },
   {
+    "end": "0x08A39770",
+    "instrs": 25,
+    "kind": "pointer",
+    "mode": "thumb",
+    "rom": "0x08A39734"
+  },
+  {
     "end": "0x08A39774",
     "instrs": 2,
     "kind": "pointer",
@@ -49537,6 +49537,13 @@
     "kind": "pointer",
     "mode": "thumb",
     "rom": "0x08A398A8"
+  },
+  {
+    "end": "0x08A398B6",
+    "instrs": 3,
+    "kind": "pointer",
+    "mode": "thumb",
+    "rom": "0x08A398B0"
   },
   {
     "end": "0x08A398DC",

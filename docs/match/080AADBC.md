@@ -12,12 +12,12 @@
 * buffer signed remainder: call 0x080AAEEC (0x080AADBC+0x130): divisor 17 (positive-signed32-constant-divisor); dead scratch discarded: none
 * buffer signed remainder: call 0x080AAF0A (0x080AADBC+0x14E): divisor 17 (positive-signed32-constant-divisor); dead scratch discarded: none
 * buffer signed remainder: call 0x080AB1C8 (0x080AADBC+0x40C): divisor 7 (positive-signed32-constant-divisor); dead scratch discarded: none
-* mapping SHA-256: `7e5aa56edc2c33c30c105d9d0542c17fc43dc484d0974ef322b916fd44a12534`
+* mapping SHA-256: `898ebf60772b45732d89cc648958097fd14e40406ec37651b7e9e19cc9a1fb99`
 * control flow: direct Thumb BL with ordinary ARM ABI call summaries
-* data symbols SHA-256: `f12fcabb5ea81d0f8e7f41803f107675fe440c71b70d09595ac7d6d217fd8646`
+* data symbols SHA-256: `ce60f77108f5abc87c5911d2474e700510ee86c542545c572652f4b6768c1183`
 * data buffer calls: typed ABS32 object literals beside the ROM-checked version-2 buffer proof; every reached RAM/ROM address word typed; premise, not checked: named objects do not overlap any live stack
 * data buffer manifest: `{"calls":[[66,"func_080A9B00"],[150,"func_080A92E4"],[158,"func_08141570"],[166,"func_080A7EC4"],[182,"func_0809836C"],[194,"func_0809A570"],[220,"func_080A8390"],[244,"func_0809A570"],[264,"func_0809A570"],[268,"func_08002804"],[278,"__modsi3"],[294,"func_08002804"],[304,"__modsi3"],[324,"func_08002804"],[334,"__modsi3"],[398,"func_080E2C00"],[642,"func_0809D66C"],[798,"func_0809836C"],[818,"_call_via_r3"],[932,"func_08099C34"],[942,"func_08141520"],[1022,"func_08002804"],[1036,"__modsi3"],[1194,"func_080A9E6C"],[1200,"func_08099C64"],[1222,"func_0809836C"]],"data":[[912,"data_0836D4BC",0],[916,"data_08394568",0]],"functions":[]}`
-* data buffer proof SHA-256: `53c4a1027aaf127da800ef53b2a5ea70a4a7ffc8d0f3b2e0659e6335df271109`
+* data buffer proof SHA-256: `1c1492fbc3459e61bc9bc9b9821dc6386e5567db90423ed8a98a94f7d0f16550`
 * compiler: `$HOME/agbcc/gcc/agbcc -mthumb-interwork -O2`
 * verified extent: complete ELF function symbol, including literal pools
 * relocations: none
