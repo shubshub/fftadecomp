@@ -10,8 +10,8 @@ A matching C decompilation of **Final Fantasy Tactics Advance** for the Game Boy
 
 | Metric | Matched / indexed | Progress |
 | :--- | ---: | :---: |
-| Functions matched | 5,480 / 5,753 | **95.25%**<br><img src="/docs/badges/functions.svg" width="82" alt=""> |
-| Bytes matched | 1,103,528 / 1,345,149 | **82.04%**<br><img src="/docs/badges/bytes.svg" width="82" alt=""> |
+| Functions matched | 5,481 / 5,753 | **95.27%**<br><img src="/docs/badges/functions.svg" width="82" alt=""> |
+| Bytes matched | 1,103,976 / 1,345,149 | **82.07%**<br><img src="/docs/badges/bytes.svg" width="82" alt=""> |
 
 Each match reproduces the original ROM bytes. Byte coverage counts overlapping function spans once.
 
@@ -45,7 +45,7 @@ Matched bytes by 64 KiB ROM region
 0x080F0000  ████████████████░░░░   81.1%    113/129 fns
 0x08100000  ██████████████████░░   90.0%    110/115 fns
 0x08110000  ██████████████████░░   90.8%    133/140 fns
-0x08120000  ██████████████████░░   91.5%    406/416 fns
+0x08120000  ██████████████████░░   92.2%    407/416 fns
 0x08130000  ██████████████████░░   88.3%    429/439 fns
 0x08140000  █████████████████░░░   85.7%    261/311 fns
 0x08150000+ assets and data; 1,400 index entries
@@ -62,7 +62,7 @@ Library functions below `0x08150000` are included in the totals above; those at 
 | libgcc fp-bit, _cmpdi2, _lshrdi3 | `0x081439C8`-`0x081443AE` | `old-agbcc-O2-v1` | 22 / 22 | 2,514 / 2,514 |
 | m4a.c (MusicPlayer2000) | `0x08145098`-`0x081465E6` | `old-agbcc-O2-v1` | 57 / 58 | 5,424 / 5,428 |
 | debug monitor -fprologue-bugfix | `0x08FE1638`-`0x08FE1FF8` | `agbcc-O2-prologue-bugfix-v1` | 4 / 8 | 1,080 / 2,492 |
-| Everything outside library units | | default | 5,345 / 5,617 | |
+| Everything outside library units | | default | 5,346 / 5,617 | |
 
 </details>
 
