@@ -773,5 +773,57 @@
         "bound": 5
       }
     ]
+  },
+  "0x080D9528": {
+    "review": "LOAD premise. The first two loads take index background * 2 | coordinate, from the low bytes of the descriptor halfwords +0x14 and +0x16, into the 8-word stack copies of data_08149AD4 and data_08149AF4. The third takes that index plus R4 plus 1, where R4 is the counter of the loop at 0x080D95BE; its count is 1, or 3 in mode 2, so the analysis proves R4 is 0..2. The callback's only reference is the literal at 0x080D9968 in func_080D993C, which stores its three u8 arguments at descriptor +0x14, +0x16 and +0x18; func_08005954 runs phase 0, the only phase with these loads, once, synchronously, on its copy of that descriptor. func_080D993C has one caller, the BL at 0x0811E2E4 in func_0811E1F8, and no pointer reference. It passes coordinate 0, mode 2, and as the background the smaller of g_state_02007F40 bytes 0 and 1 (func_0801E610 at 0x0811E2CE, the compare at 0x0811E2D8). Byte 1 is only ever 0 or 2: func_0801E204 stores 0, func_0801D2B8 saves it to +0x22D and stores 2, func_0801D494 restores the saved byte, func_0801A060 clears both, and the setter at 0x0801E54C has no reference. So the background is at most 2, the first index at most 4, and the largest third index is 4 + 2 + 1 = 7. A background of 3 would read up to two words past the table. This rules out static writers only, with the residue of the 0x0801E2A4 entry: a store through a computed pointer or a bulk copy over 0x02007F40 is not excluded beyond its literal and store scans.",
+    "rows": [
+      {
+        "site": "0x080D9590",
+        "expression": "(u32)(((u16[(entry_R1 + 22)]@0x080D957C << 24) | (u16[(entry_R1 + 20)]@0x080D9578 << 25)) >> 24)",
+        "bound": 8
+      },
+      {
+        "site": "0x080D959A",
+        "expression": "(u32)(((u16[(entry_R1 + 22)]@0x080D957C << 24) | (u16[(entry_R1 + 20)]@0x080D9578 << 25)) >> 24)",
+        "bound": 8
+      },
+      {
+        "site": "0x080D95E4",
+        "expression": "(u32)(((((u16[(entry_R1 + 22)]@0x080D957C << 24) | (u16[(entry_R1 + 20)]@0x080D9578 << 25)) >> 24) + R4@0x080D95DC) + 1)",
+        "bound": 8
+      }
+    ],
+    "rests_on": [
+      {
+        "function": "0x0801D2B8",
+        "sha256": "0459ce0941f4a4701870a5cad1c203a49e83b797dd2e95cdaef633733533f9b1",
+        "what": "saves and replaces bytes 0 and 1"
+      },
+      {
+        "function": "0x0801D494",
+        "sha256": "fd349de9906cbe401240e509c27f225f7ec8afbb595f0da7129482af900b2392",
+        "what": "restores bytes 0 and 1"
+      },
+      {
+        "function": "0x0801E204",
+        "sha256": "f9f705e96043f4714c481a477f0b528c7c001676d126eaba1c713367f5669bd6",
+        "what": "stores bytes 0 to 3"
+      },
+      {
+        "function": "0x0801E610",
+        "sha256": "95ff1e73d2cab382c16a831dc7882e40089e5022a27f8946080e28f7f9209a9b",
+        "what": "copies bytes 0 and 1 for the caller"
+      },
+      {
+        "function": "0x080D993C",
+        "sha256": "b22b807598bfff21bc909ddf3c7f60ac60cc37d8ce245a3a799dd2ac73d91c06",
+        "what": "the only creator of this task"
+      },
+      {
+        "function": "0x0811E1F8",
+        "sha256": "26ced65e6724e4ce63bc8f734dd7c5259c0032f97c3b508589c33e5b459f1a46",
+        "what": "its only caller"
+      }
+    ]
   }
 }

@@ -1,7 +1,10 @@
 #include "ffta.h"
 
 // Complete target: [0x080D9528, 0x080D963A), 274 bytes, including the
-// literal pool.
+// literal pool.  Starts a scroll effect on one background coordinate, as
+// src/080D9488.c does, with the effect mode the command names: mode 1 fills a
+// second line table of the effect, mode 2 three more, from the scroll shadows
+// that follow the coordinate's own.
 
 typedef struct {
     u16 *registers[8];
@@ -14,18 +17,18 @@ typedef struct {
 typedef struct {
     u16 state;
     u8 unknown_02[0x12];
-    u16 layer;
-    u16 axis;
+    u16 background;
+    u16 coordinate;
     u16 mode;
 } ScrollCommand;
 
 typedef struct {
-    u8 active;
+    u8 stop_requested;
     u8 unknown_01[3];
     void *object;
     u8 mode;
-    u8 layer;
-    u8 axis;
+    u8 background;
+    u8 coordinate;
 } ScrollCommandState;
 
 extern const ScrollRegisters data_08149AD4;
@@ -48,11 +51,11 @@ u32 func_080D9528(void *task, ScrollCommand *command, ScrollCommandState *state)
         u8 i;
         u16 fill;
 
-        state->layer = command->layer;
-        state->axis = command->axis;
+        state->background = command->background;
+        state->coordinate = command->coordinate;
         state->mode = command->mode;
-        index = state->layer << 1;
-        index |= state->axis;
+        index = state->background << 1;
+        index |= state->coordinate;
         shadow = shadows.shadows[index];
         state->object = func_0800CE08(state->mode, *shadow,
                                       registers.registers[index]);
@@ -65,6 +68,8 @@ u32 func_080D9528(void *task, ScrollCommand *command, ScrollCommandState *state)
             u8 part;
             void *destination;
 
+            /* The ROM tests the mode (0x080D95C2) and the first part
+             * (0x080D95C6) one after the other. */
             if (state->mode == 1)
                 part = 1;
             else if (i == 0)
@@ -83,7 +88,7 @@ u32 func_080D9528(void *task, ScrollCommand *command, ScrollCommandState *state)
         func_0800C668(state->object);
         break;
     case 0x100:
-        if (state->active) {
+        if (state->stop_requested) {
             func_0800C6C0(state->object);
             command->state++;
         }
