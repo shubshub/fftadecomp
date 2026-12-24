@@ -7,7 +7,7 @@ typedef struct {
     void *context;
     void *send_destination;
     void *buffer;
-    void *receive;
+    void *receive_source;
     u16 width;
     u16 mode;
     s8 delay;
@@ -55,7 +55,7 @@ extern void func_08005028(void);
 extern s32 func_08003B1C(const char *first, const char *second);
 extern u32 func_08003D20(const void *source, void *destination, u16 length);
 extern u32 func_08003D9C(const void *send, void *send_destination,
-                         u16 send_count, void *receive, void *receive_source,
+                         u16 send_count, void *receive_source, void *receive,
                          u16 receive_count);
 extern void func_08022854(void *allocation);
 
@@ -98,10 +98,10 @@ u8 func_080C5F94(CommandQueue080C5F94 *queue)
     case 15:
         if (data_030028A0.flags & 8) {
             queue->send_destination = (void *)data_02015830[16];
-            queue->receive = (void *)data_02015830[17];
+            queue->receive_source = (void *)data_02015830[17];
         } else {
             queue->send_destination = (void *)data_02015830[0];
-            queue->receive = (void *)data_02015830[1];
+            queue->receive_source = (void *)data_02015830[1];
         }
         queue->command = queue->commands[--queue->count];
         break;
@@ -127,7 +127,7 @@ u8 func_080C5F94(CommandQueue080C5F94 *queue)
         }
         if (!func_08003D9C((u8 *)queue->context + offset,
                            (u8 *)queue->send_destination + offset, n >> 1,
-                           (u8 *)queue->receive + offset,
+                           (u8 *)queue->receive_source + offset,
                            (u8 *)queue->buffer + offset, n >> 1))
             break;
         queue->index++;

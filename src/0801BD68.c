@@ -4,8 +4,8 @@
 extern void func_0801E5E0(s16 x, s16 y);
 extern u16 func_0801BB0C(s16 x, s16 y, u16 duration);
 
-u16 func_0801BD68(s16 x, s16 y, u16 target_x, u16 target_y, u16 duration)
+u16 func_0801BD68(s16 x, s16 y, s16 target_x, s16 target_y, u16 duration)
 {
     func_0801E5E0(x, y);
-    return func_0801BB0C((s16)target_x, (s16)target_y, duration);
+    return func_0801BB0C(target_x, target_y, duration);
 }

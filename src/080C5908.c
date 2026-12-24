@@ -48,7 +48,7 @@ extern void func_08005028(void);
 extern u32 func_08002804(void);
 extern s32 func_08003B1C(const char *first, const char *second);
 extern u32 func_08003D9C(const void *send, void *send_destination,
-                         u16 send_count, void *receive, void *receive_source,
+                         u16 send_count, void *receive_source, void *receive,
                          u16 receive_count);
 
 /* Command-stack operations on a queue: push the current command and switch to

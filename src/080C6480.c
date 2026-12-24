@@ -60,7 +60,7 @@ extern void func_08005028(void);
 extern s32 func_08003B1C(const char *first, const char *second);
 extern u32 func_08003D20(const void *source, void *destination, u16 length);
 extern u32 func_08003D9C(const void *send, void *send_destination,
-                         u16 send_count, void *receive, void *receive_source,
+                         u16 send_count, void *receive_source, void *receive,
                          u16 receive_count);
 extern u8 func_080C95A8(u16 index);
 

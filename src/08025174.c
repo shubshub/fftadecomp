@@ -13,7 +13,7 @@ typedef struct {
 extern u16 data_0200F3A4;
 extern void func_0801E6F0(u16 *x, u16 *y);
 /* The matched two-argument caller contract uses the observed first two words. */
-extern void func_0801E5E0(u32 x, s16 y);
+extern void func_0801E5E0(s16 x, s16 y);
 
 /* Complete target [0x08025174, 0x08025236): 194 bytes including literal pool. */
 void func_08025174(MoveState08025174 *state)
