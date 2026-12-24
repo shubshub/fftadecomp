@@ -1,0 +1,42 @@
+{
+  "0x0809CAF4": {
+    "review": "The divisor at 0x0809CBE8 is the word at 0x0200F764. The only function that writes it, func_0809D7E4, stores its second argument there, and both callers pass 16. In func_080BAEE8 the step follows that call. In func_08092784 it is assumed, not proved, that between phase 41 and the end of phase 43 the moving unit stays the same and its byte +0xFC does not change from 3 to another value, and that no store through an untracked pointer reaches 0x0200F764. The dividend is positive.",
+    "rows": [
+      {
+        "site": "0x0809CBE8",
+        "expression": "R1@0x0809CBE8",
+        "claim": [
+          "not 0",
+          "not INT_MIN / -1"
+        ]
+      }
+    ],
+    "rests_on": [
+      {
+        "function": "0x08092784",
+        "sha256": "3e2544aa7de09a394849160293c47718c87d27cea7119214415628033b267218",
+        "what": "caller of func_0809D7E4, passes 16"
+      },
+      {
+        "function": "0x0809D7E4",
+        "sha256": "3f9312d822e6a46e51524542175b6fc4c6186eb8edd426e80b07366de48ca7e2",
+        "what": "the only function that writes 0x0200F764"
+      },
+      {
+        "function": "0x0809D8F0",
+        "sha256": "468e58705bc98e82c4928e2d35a9b7a4fe21180470769b5407f31c1451af4b1c",
+        "what": "returns 1 when the unit's byte +0xFC is 3; phases 41 and 43 of func_08092784 test it"
+      },
+      {
+        "function": "0x080BACF0",
+        "sha256": "cfc74a5259a02485488d029d19bb6efb963a5d69644e09f80640bf7f558e4e6d",
+        "what": "pushes states for func_080BAEE8, never 13, the state of the step"
+      },
+      {
+        "function": "0x080BAEE8",
+        "sha256": "024b646e08af68e7971f141213021b107a871343d93251c2aeed4679cf031837",
+        "what": "caller of func_0809D7E4, passes 16"
+      }
+    ]
+  }
+}
