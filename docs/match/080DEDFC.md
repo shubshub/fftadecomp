@@ -3,8 +3,8 @@
 * source: `src/080DEDFC.c`
 * verification: `elf-symbol-thumb-switches-v1`
 * frame premise: `untracked-pointer-frame-v1`; unproved premise: no pointer the walk does not derive from SP (an incoming argument, a word read from memory, a result of code the walk does not inspect, or an absolute address) addresses stack that this function or a callee the walk inspects has allocated, except an escaped address used only as an escape premise of this report states; and no code the walk does not inspect (a callee, the BIOS, DMA or an interrupt handler) writes that stack other than the stack arguments it is passed, except as a summary or premise line of this report states
-* source SHA-256: `d03264ba7c027a811b8a944e6310658e67a275f97923f5afb75f8862b6ef8aa7`
-* mapping SHA-256: `b6b262ce762d0526df0d2b965de4b5b1972e53404e36413fd01d43f619029eec`
+* source SHA-256: `da28cb909c03ba96ce476757c5e1c2802a8f350171e846ffae4de744611c3a15`
+* mapping SHA-256: `7e5aa56edc2c33c30c105d9d0542c17fc43dc484d0974ef322b916fd44a12534`
 * control flow: direct Thumb BL with ordinary ARM ABI call summaries
 * switches: one unsigned-guarded local Thumb word table with verified predecessor edges
 * switch manifest: `{"calls":[[96,"func_080DBC88"],[216,"func_080E0608"],[236,"func_080E064C"],[242,"func_080E0690"],[274,"func_080E0608"],[316,"func_08007A4C"]],"switch":{"bound":5,"comparison":106,"default":204,"dispatch":110,"guard":108,"literal":120,"relocations":[[120,124],[124,148],[128,164],[132,180],[136,186],[140,190],[144,198]],"table":124}}`

@@ -3,7 +3,7 @@
 * source: `src/080CDBFC.c`
 * verification: `elf-symbol-cfg-leaf-v2`
 * frame premise: `untracked-pointer-frame-v1`; unproved premise: no pointer the walk does not derive from SP (an incoming argument, a word read from memory, a result of code the walk does not inspect, or an absolute address) addresses stack that this function or a callee the walk inspects has allocated, except an escaped address used only as an escape premise of this report states; and no code the walk does not inspect (a callee, the BIOS, DMA or an interrupt handler) writes that stack other than the stack arguments it is passed, except as a summary or premise line of this report states
-* source SHA-256: `179d2a067dd7dbe656064d5172ffab9248a25b4c5448a532776a5264cfd2c67f`
+* source SHA-256: `7e52c74b5c793a11a855de6f899dbee7f4f7134d5dff0f30d571253e8c51258e`
 * compiler: `$HOME/agbcc/gcc/agbcc -mthumb-interwork -O2`
 * verified extent: complete ELF function symbol, including literal pools
 * relocations: none

@@ -2,7 +2,7 @@
 
 * source: `src/080BDCAC.c`
 * verification: `elf-symbol-cfg-leaf-v2`
-* source SHA-256: `c20fceb0e34c614ee085e14c45c44b9cd26ec41fcc34638dab420652f19808da`
+* source SHA-256: `5c077c78adc6267752c8c3cdd30ee06404ac5c036c18ff1161d00a004b84ed90`
 * compiler: `$HOME/agbcc/gcc/agbcc -mthumb-interwork -O2`
 * verified extent: complete ELF function symbol, including literal pools
 * relocations: none
