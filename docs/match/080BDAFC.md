@@ -3,8 +3,8 @@
 * source: `src/080BDAFC.c`
 * verification: `elf-symbol-thumb-calls-v1`
 * frame premise: `untracked-pointer-frame-v1`; unproved premise: no pointer the walk does not derive from SP (an incoming argument, a word read from memory, a result of code the walk does not inspect, or an absolute address) addresses stack that this function or a callee the walk inspects has allocated, except an escaped address used only as an escape premise of this report states; and no code the walk does not inspect (a callee, the BIOS, DMA or an interrupt handler) writes that stack other than the stack arguments it is passed, except as a summary or premise line of this report states
-* source SHA-256: `c01ff74b2f087ad139c69d9080c51dc44796c11d958c511c3e207d036652832b`
-* mapping SHA-256: `b6b262ce762d0526df0d2b965de4b5b1972e53404e36413fd01d43f619029eec`
+* source SHA-256: `61bd7a27b5b6c1632362ad670965c4b2d4fd3ee6ad9a10ecd60fc6cd48850ec9`
+* mapping SHA-256: `7e5aa56edc2c33c30c105d9d0542c17fc43dc484d0974ef322b916fd44a12534`
 * control flow: direct Thumb BL with ordinary ARM ABI call summaries
 * compiler: `$HOME/agbcc/gcc/agbcc -mthumb-interwork -O2`
 * verified extent: complete ELF function symbol, including literal pools

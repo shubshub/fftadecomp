@@ -48,7 +48,7 @@ Matched bytes by 64 KiB ROM region
 0x08120000  ███████████████████░   93.8%    409/416 fns
 0x08130000  ██████████████████░░   88.3%    429/439 fns
 0x08140000  █████████████████░░░   85.8%    262/311 fns
-0x08150000+ assets and data; 1,400 index entries
+0x08150000+ assets and data; 1,339 index entries
 ```
 
 Library functions below `0x08150000` are included in the totals above; those at or above it are among the additional late-ROM spans.
