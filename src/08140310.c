@@ -92,7 +92,7 @@ extern void *func_081484CC(PaletteTransition *transition);
 extern void func_080A946C(Screen08140310 *screen);
 extern void func_08001F34(const void *source, s32 x, s32 y, u8 obj_mode,
                           u8 mosaic, u8 color_256, u8 flip_x, u8 flip_y,
-                          u32 value, u8 mode, const void *transform);
+                          u32 value, u8 mode, u32 palette);
 
 static inline void LoadFadePalette08140310(Screen08140310 *screen)
 {

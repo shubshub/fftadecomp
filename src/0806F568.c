@@ -4,7 +4,7 @@ extern const u8 data_08393B4C[];
 extern u32 func_08142B28(u32, u32);
 extern u32 func_08142AB0(u32, u32);
 extern void func_08001F34(const void *, s32, s32, u8,
-                         u8, u8, u8, u8, u32, u8, const void *);
+                         u8, u8, u8, u8, u32, u8, u32);
 
 /* Complete [0x0806F568, 0x0806F5FC): 148 bytes, 68 instructions.
  * Addressed unsigned calls use the conditional structural native ABI only. */

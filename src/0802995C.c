@@ -43,7 +43,7 @@ extern u16 func_08021054(u32 index);
 extern void func_08021F18(Object0802995C *, s32, s32, u8, u8, u8, u8, u8, u8, u8);
 extern void func_08001F34(const u8 *source, s32 x, s32 y, u8 obj_mode,
                           u8 mosaic, u8 color_256, u8 flip_x, u8 flip_y,
-                          u32 value, u8 mode, const void *transform);
+                          u32 value, u8 mode, u32 palette);
 extern void func_08029D48(u8 x, u8 y, u8 value, u8 mode);
 
 /* Complete [0x0802995C, 0x08029C34): 728 bytes, 281 instructions. */

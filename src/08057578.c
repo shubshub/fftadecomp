@@ -74,7 +74,7 @@ extern void func_080586E0(u16 *entries);
 extern void func_0805868C(s16 *tiles, u16 firstTile);
 extern void func_08001F34(const void *source, s32 x, s32 y, u8 obj_mode,
                           u8 mosaic, u8 color_256, u8 flip_x, u8 flip_y,
-                          u32 value, u8 mode, const void *transform);
+                          u32 value, u8 mode, u32 palette);
 extern void func_080D2E60(void);
 extern void func_08057C88(void);
 extern void func_08141540(u16 sound);

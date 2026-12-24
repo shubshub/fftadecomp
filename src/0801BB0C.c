@@ -23,18 +23,18 @@ extern struct CameraState g_state_02007F40;
 extern void func_080075CC(struct Interpolation *interpolation,
                           s32 start, s32 offset, s32 end, s32 duration);
 
-u16 func_0801BB0C(u16 x, u16 y, u16 duration)
+u16 func_0801BB0C(s16 x, s16 y, u16 duration)
 {
     struct CameraState *state;
 
-    if ((s16)x == g_state_02007F40.x && (s16)y == g_state_02007F40.y)
+    if (x == g_state_02007F40.x && y == g_state_02007F40.y)
         return 0;
 
     state = &g_state_02007F40;
     state->target_x = x;
     state->target_y = y;
-    func_080075CC(&state->horizontal, state->x, 0, (s16)x, duration - 1);
-    func_080075CC(&state->vertical, state->y, 0, (s16)y, duration - 1);
+    func_080075CC(&state->horizontal, state->x, 0, x, duration - 1);
+    func_080075CC(&state->vertical, state->y, 0, y, duration - 1);
     state->moving = 1;
     state->frame = 0;
     return duration;

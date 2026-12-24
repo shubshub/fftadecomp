@@ -140,7 +140,7 @@ extern void func_0802B3A8(void *animation, const void *frames,
 extern void *func_0802B3D4(void *animation);
 extern void func_08001F34(const void *source, s32 x, s32 y, u8 obj_mode,
                           u8 mosaic, u8 color_256, u8 flip_x, u8 flip_y,
-                          u32 value, u8 mode, const void *transform);
+                          u32 value, u8 mode, u32 palette);
 extern void func_080530A0(u8 *state);
 extern void func_08013390(void *window);
 extern void func_08019A8C(void *window, u16 value, GraphicsState *graphics,

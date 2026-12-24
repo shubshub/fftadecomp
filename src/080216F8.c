@@ -25,7 +25,7 @@ typedef struct {
 extern void func_080018A0(const void *, s32, s32, u8, u8, u8,
                           u32, u8, u32, s16, s16, u16, u8);
 extern void func_08001F34(const void *, s32, s32, u8, u8, u8,
-                          u8, u8, u32, u8, const void *);
+                          u8, u8, u32, u8, u32);
 
 /* Position and scale are also exposed by 08021D48 and 08021D14. */
 static inline void sprite_position(const SpriteNode *node, s16 *x, s16 *y)
@@ -76,7 +76,7 @@ void func_080216F8(SpriteNode *node, void *argument)
                               args->flip_x,
                           args->flip_y ^ ((node->flags & 0x10) != 0),
                           node->tile, args->mode,
-                          (const void *)(node->offset + args->offset + node->parameter));
+                          node->offset + args->offset + node->parameter);
         }
     }
 }

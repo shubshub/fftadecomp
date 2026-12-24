@@ -11,7 +11,7 @@ extern const u8 data_083A8298[];
 extern const u8 data_083A82EC[];
 extern const u8 data_083A8295[];
 extern void func_08001F34(const void *, s32, s32, u8, u8, u8, u8,
-                          u8, u32, u8, const void *);
+                          u8, u32, u8, u32);
 extern void func_08001CF0(const void *, s32, s32, u8, u8, u8, u8,
                           u8, u32, u8, u32);
 extern void func_0812ADDC(void *, s16, s16);

@@ -43,7 +43,7 @@ extern s32 func_081426B8(s32 dividend, s32 divisor);
 extern void func_08007AD0(MotionState *state);
 extern void func_08001F34(const void *source, s32 x, s32 y, u8 obj_mode,
                           u8 mosaic, u8 color_256, u8 flip_x, u8 flip_y,
-                          u32 value, u8 mode, const void *transform);
+                          u32 value, u8 mode, u32 palette);
 
 /* Places a record at pixel (x, y) heading along angle, with its target on
  * itself.  The record argument is formed after both calls (0x08140236 ..
