@@ -166,10 +166,22 @@ u8 func_080902CC(DisplayState *state)
         int moving;
 
         j = state->left;
+#ifdef BUGFIX
+        if (j < 0)
+            j = 0;
+#endif
         moving = 0;
         distance = data_0200F4A0 * 8 + state->definitions[j].x - state->entries[j].x;
         step = distance / (data_0200F498 - j + 4);
+        /* BUG: distance is 0 each time the letter stands at its place, so the
+         * line below, meant as the sign of distance, computes 0 / 0 (bl at
+         * 0x080904A4, and 0x08090530 for the right side).  __divsi3 returns 0
+         * for a divisor of 0, which is the sign it needs: docs/bugs/080902CC. */
+#ifdef BUGFIX
+        if (step == 0 && distance != 0)
+#else
         if (step == 0)
+#endif
             step = distance / (distance < 0 ? -distance : distance);
         state->entries[j].x += step;
         if (distance == 0 && state->left >= 0)
@@ -178,9 +190,21 @@ u8 func_080902CC(DisplayState *state)
             moving = 1;
 
         j = state->right;
+        /* BUG: when the right side is finished and the left is not, j is the
+         * number of letters.  With 14 letters that is one entry behind the
+         * array: the store changes motion[0].velocity, which phase 7 sets
+         * again before it is used (docs/bugs/080902CC). */
+#ifdef BUGFIX
+        if (j >= data_0200F49C)
+            j = data_0200F49C - 1;
+#endif
         distance = data_0200F4A0 * 8 + state->definitions[j].x - state->entries[j].x;
         step = distance / (j - data_0200F498 + 4);
+#ifdef BUGFIX
+        if (step == 0 && distance != 0)
+#else
         if (step == 0)
+#endif
             step = distance / (distance < 0 ? -distance : distance);
         state->entries[j].x += step;
         if (distance == 0 && state->right < data_0200F49C)

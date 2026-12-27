@@ -36,6 +36,10 @@ extern void *func_08121B8C(TaskCallback08127B80, u16, void *, void *);
 
 void func_08127B80(Owner08127B80 *owner, Args08127B80 args)
 {
+    /* The ROM never writes unknown_00, unknown_10 and unknown_1A.
+     * func_08005954 copies them with the rest, then sets the low half of
+     * unknown_00, the phase, to 0.  func_08127228 reads the phase and none of
+     * the other unwritten bytes. */
     Request08127B80 request;
 
     owner->complete = 0;
