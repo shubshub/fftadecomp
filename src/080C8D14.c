@@ -55,6 +55,18 @@ u8 func_080C8D14(u16 item, GrantedAbilities *out)
     if (table->count == 0)
         return 0;
     if (table->count == 1) {
+        /* BUG: items 343, 345 and 346 name job 255 here, which stands for no
+         * job.  The ROM looks it up all the same and reads the ability through
+         * a meaningless pointer (ldrh at 0x080C8D76).  No caller uses the
+         * value: docs/bugs/080C8D14. */
+#ifdef BUGFIX
+        if (table->entries[0][0] == 0xFF) {
+            out->count = 1;
+            out->entries[0].kind = 1;
+            out->entries[0].sources[0] = 0xFF;
+            return 1;
+        }
+#endif
         record = &g_table_08521A14[table->entries[0][0]];
         info = func_080CD480(record->category, table->entries[0][1]);
         out->count = 1;

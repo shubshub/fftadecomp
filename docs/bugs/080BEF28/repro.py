@@ -301,6 +301,7 @@ CHOICES, OWNERS, SEARCH = EWRAM + 0x26000, EWRAM + 0x26100, EWRAM + 0x26800
 BATTLE, HEIGHTS, ABILITIES = EWRAM + 0x27000, EWRAM + 0x28000, EWRAM + 0x29000
 TILES, POSITIONS, REACHABLE = EWRAM + 0x2A000, EWRAM + 0x2B000, EWRAM + 0x2C000
 SEARCH_SIZE, STATUS = 0x21C, 0x1B8
+VALUE, RECORD_FLAGS = 0xC, 0x11                 # in a record
 CASTER, TARGET = 0, 1
 CASTER_TILE, TARGET_TILE = (7, 8), (8, 8)
 SKIPS_CASTER, HURTS_CASTER = 0x6D, 0x0A        # two actions that cover the caster's tile
@@ -335,7 +336,7 @@ def make_lists(m, group, units, actions):
              for n in range(m.u16(group + ENTRY_SIZE * k + RESULT_COUNT))] for k in range(len(units))]
 
 
-def scene(m, action, has_list=True, moves=False):
+def scene(m, action, has_list=True, moves=False, own_flag=None):
     """An enemy unit of the game looks for a place to use action on a party member beside it."""
     for k, (record, unit) in enumerate(((ENEMY_RECORD, ENEMY_UNIT), (PARTY_RECORD, 0))):
         m.call(0x080C9644, UNITS + UNIT_SIZE * k, m.u32(UNIT_RECORDS + 40 * record + 4) + 0x30 * unit, 0)
@@ -360,6 +361,10 @@ def scene(m, action, has_list=True, moves=False):
     other = make_lists(m, OTHER_SIDE, (TARGET,), actions)
     if not has_list:
         m.w16(OWN_SIDE + GROUP_COUNT, 0)
+    if own_flag is not None:                       # the user's own record: value 0, bit 0 as given, all other bits set
+        record = OWN_SIDE + 4 + RESULT_SIZE * own[0].index(action)
+        m.w16(record + VALUE, 0)
+        m.w8(record + RECORD_FLAGS, 0xFE | own_flag)
     m.w32(SEARCH, OWNERS + 0x100 * CASTER)
     m.w32(SEARCH + 4, OWNERS + 0x100 * TARGET)
     m.w16(SEARCH + 8, action)
@@ -395,11 +400,11 @@ def main():
     table = data_symbols()
     names = {name for _, _, name, local in fixed_obj[1] if not local and name.startswith("func_")}
 
-    def both(word, action, has_list, moves):
+    def both(word, action, has_list, moves, own_flag=None):
         results = []
         for fixed in (False, True):
             m = machine(rom, word)
-            lists = scene(m, action, has_list, moves)
+            lists = scene(m, action, has_list, moves, own_flag)
             entry = install_fixed(m, fixed_obj, {n: address_of(n, table) for n in names}) if fixed else ADDRESS
             results.append(search(m, entry))
         return lists, results
@@ -423,6 +428,16 @@ def main():
             c.check("both find a place, and the same one (user x, y, target x, y)",
                     (state[0x1B1], tuple(state[0x1AC:0x1B0])), (1, tuple(fixed_state[0x1AC:0x1B0])))
             c.check("the whole search state is equal", state == fixed_state, True)
+    print("\nThe flag of a record that exists: action 0x0A, the user's own record set by hand: value 0, flags 0xFE or 0xFF")
+    places = []
+    for own_flag in (0, 1):
+        for word, _ in OPEN_BUS_WORDS:
+            _, ((state, reads), (fixed_state, fixed_reads)) = both(word, HURTS_CASTER, True, False, own_flag)
+            c.check(f"flag bit 0 = {own_flag}, BIOS word {word:#010x}: no read through NULL, the whole search state is equal",
+                    (reads, fixed_reads, state == fixed_state), ([], [], True))
+        places.append((state[0x1B1], tuple(state[0x1AC:0x1B0])))
+    c.check("the flag decides: the two places differ", places[0] != places[1], True)
+
     print("\nControl: a made-up BIOS word with that bit set, scene 5")
     _, ((state, reads), (fixed_state, _)) = both(0x00000100, HURTS_CASTER, False, False)
     c.check("ROM reads the flags through NULL, and now chooses differently", (bool(reads), state == fixed_state), (True, False))
