@@ -221,6 +221,11 @@ u32 func_08119D74(void *task, Event08119D74 *event, State08119D74 *s)
             break;
         request.flags = s->index;
         request.resource = func_080DD4A4(s->actor, s->index);
+        /* Nothing here keeps index below the five places of objects (str at
+         * 0x0811A0D6).  The function is effect 0x14C, and only ability 0x151
+         * names that effect.  The ability's area is one tile and its four
+         * neighbours, and each tile gives at most one unit, so count should
+         * be at most 5. */
         s->objects[s->index] = func_08005B6C(func_08119C88, 0x20, &request,
                                              task);
         s->timer = 0x28;
