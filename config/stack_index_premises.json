@@ -938,5 +938,15 @@
         "what": "the animations"
       }
     ]
+  },
+  "0x080F9B14": {
+    "review": "The index is the direction from the acting unit to the tile it aims at. func_0809D6BC returns 0 to 3 for every difference except (0, 0) (its ROM bytes run over all 65,536 inputs). So the bound fails only if the unit aims at its own tile, or stands more than 16 units into its tile (the centre is 16). Not its own tile: only abilities 0x7C and 0x142 have this effect. The range checks (func_080A0014, func_0809FEF0) and the AI's target checks (func_080C48A4, func_080C2314, func_080BDF9C) refuse the unit's own tile for both. A Cover unit swaps onto the aimed tile, but the acting unit can't be that unit: only ability 0x58 sets the Cover bit (formula 14, func_08131F44, through effect 0x2A), and 0x58, 0x7C and 0x142 are in the ability lists of three different races (1, 2 and 19). On the centre: battle state 0x39 puts the unit there (bl at 0x08095AD8) and runs on into the only two calls that build an action (0x08095B60, 0x08095BB8). After that, three things were found to write unit positions: the Cover swap (func_080A1E2C), a knockback (func_0809CCD4, whose target func_0809CC3C sets to a tile's centre) and the attack animation (func_080B351C). Each ends on a centre, and the playback func_080A5B98 doesn't start the next step before a knockback or an attack animation has ended. Not covered by the scan: block copies, and stores through a pointer to a single coordinate. Assumed: the player can confirm only tiles from the range list; the AI acts from the tile it planned with; event scripts never aim a unit at its own tile; a unit uses only its race's abilities; the stored effect ids are those their writers put there (as reviewed for 0x08101A8C).",
+    "rows": [
+      {
+        "site": "0x080F9F0A",
+        "expression": "(u32)((ret(0x080F9EF4) & 255) + 0)",
+        "bound": 4
+      }
+    ]
   }
 }
