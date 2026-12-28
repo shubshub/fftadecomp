@@ -29,6 +29,16 @@
       }
     ]
   },
+  "0x08130454": {
+    "review": "Conditional STORE premise inherited from the reviewed equipment-loadout invariant. Via 0812F0D8 at 0x08130472, 0812E4F4 stores at 0x0812E540 each equipped weapon (slots record+0x2A..+0x32; field 6 in {1,2}, type != 0x14) into the caller's u16[2]. The bound applies at this collector invocation under P1-P4 below, rather than to every intermediate equipment state. Validator 080CABA8 accepts at most two (1,409,110 emulated calls). Slot writes: item 0 (job change 080C8C24 empties), validated menu commits (0x0807AF06), gated Draw Weapon (080269D8/080287C4, AI 080C13C8), templates (2,850 + 5, each <= 2), swaps or copies of earlier loadouts; the gated model of completed equipment transitions never reaches three, and the model without those gates does. Premises: P1 saved or linked records hold game-written loadouts (load checks magic and checksum only: 0813B57C); P2 scene indices 1..442; P3 no writer beyond the scans (other computed-pointer or block stores not excluded). The only direct ROM callers found for 08130454 are 080B3150 at 0x080B3322 and 080B4294 at 0x080B42C0, passing their source unit record from an entry field. The bound is not checked locally: the collector loops over five slots and has no output-capacity guard. It applies to ordinary game-written unit records under P1-P4, not arbitrary memory or manually altered loadouts. Static direct-call scans find no collector or either new caller in the transient equipment setter/cleanup closures or the unvalidated equipment-preview display closure; unresolved or RAM-established call targets are not excluded by that scan. P4: this collector invocation observes a completed equipment state, not a transient update before cleanup or an unvalidated equipment-menu preview. The direct-call closure evidence supports this for the observed callers, but does not exclude an unresolved or RAM-established target, reentrant call, or interrupt reaching this collector during such a window; absence of that observation is an explicit assumption. An AI Draw Weapon transition can briefly hold a third weapon before cleanup, so the stable-state model alone does not establish P4.",
+    "rows": [
+      {
+        "bound": 2,
+        "callee": "0x0812E4F4",
+        "site": "0x0812E540"
+      }
+    ]
+  },
   "0x08133E18": {
     "review": "STORE premise, proved from the ROM. Via 0812F0D8 at 0x08133E2E, 0812E4F4 stores at 0x0812E540 each equipped weapon (slots record+0x2A..+0x32; field 6 in {1,2}, type != 0x14) into the caller's u16[2]; no record holds more than two. Validator 080CABA8 accepts at most two (1,409,110 emulated calls). Slot writes: item 0 (job change 080C8C24 empties), validated menu commits (0x0807AF06), gated Draw Weapon (080269D8/080287C4, AI 080C13C8), templates (2,850 + 5, each <= 2), swaps or copies of earlier loadouts; a model of these writes never reaches three, and does without the gates. Premises: P1 saved or linked records hold game-written loadouts (load checks magic and checksum only: 0813B57C); P2 scene indices 1..442; P3 no writer beyond the scans (other computed-pointer or block stores not excluded).",
     "rows": [
