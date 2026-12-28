@@ -1,0 +1,69 @@
+{
+  "0x0812FE38": {
+    "review": "R7 is func_0812F8A4's result (call at 0x0812FF84): byte 2 of an action row, or byte 9 of an item row where the action id is 0 or that byte is 0. No row of either table holds more than 8, and R7 indexes the 9-byte array at sp+0xC. Assumed, not proved: every action id is below 347 and every item id is below 376, the lengths of the two tables. Checked in the ROM: the 24 ability tables give action ids up to 346; the 2,850 unit templates hold item ids up to 361; the four functions that hand out rewards keep ids above 375 apart from items; the equip menu offers only inventory items; a stolen item comes from another unit's slot. Not checked: (1) saves, (2) link play, (3) where the shop's item list comes from, (4) action ids that do not come from an ability table, (5) the item a battle action carries, which func_08131FD4 can put into an empty slot and func_080A23B8 into the inventory. If the assumption fails, func_0812FE38 can write a byte beyond its array, possibly over a saved register or a return address, and the callee-saved check of this report does not hold; the match of the bytes does not depend on it.",
+    "rows": [
+      {
+        "site": "0x0812FFC2",
+        "expression": "R7@0x0812FFC2",
+        "bound": 9
+      }
+    ],
+    "rests_on": [
+      {
+        "function": "0x080CA7A4",
+        "sha256": "ff46b43099ea0296e3f9646af8166d45efb5375d73b657984d4b2370b01221f1",
+        "what": "reads a field of an item row"
+      },
+      {
+        "function": "0x080CCD50",
+        "sha256": "39e1d10703ef3fcb25361d3ef7d555157f6a0af5358b4fdf3f1e609df98c3c77",
+        "what": "reads a field of an action row"
+      },
+      {
+        "function": "0x0812F8A4",
+        "sha256": "efa7070730bcdc09ecb7c744f004f53ac741953f49a2168f6d774f76dc6e3782",
+        "what": "reads the element of the action or the item"
+      },
+      {
+        "data": [
+          "0x0851BA84",
+          "0x0851D0F4"
+        ],
+        "sha256": "c97b577d13bd607cbc87fdbf25d7f285394b428a13b425317b9c8fc727abfdc9",
+        "what": "the pointers to the 24 ability tables, and those tables (action ids)"
+      },
+      {
+        "data": [
+          "0x0851D180",
+          "0x08520080"
+        ],
+        "sha256": "cb65038229f41d5df2c1bf50cb5e01eed8f805af4be224ff75bae522eed42f54",
+        "what": "the 376 item rows"
+      },
+      {
+        "data": [
+          "0x0852A4D0",
+          "0x0854BB30"
+        ],
+        "sha256": "54a886f255817682403432991672c0508151cc33ea6c90136cac3ba1bc9abef2",
+        "what": "the unit templates (item ids)"
+      },
+      {
+        "data": [
+          "0x0854CD7C",
+          "0x0855128C"
+        ],
+        "sha256": "28bc53848a4a9a8f873975027631b17121b0e94e409641ab068b8403c283aa64",
+        "what": "the scene rows that point to them"
+      },
+      {
+        "data": [
+          "0x0855187C",
+          "0x08553E70"
+        ],
+        "sha256": "f422cf5d61b16e04f4959634c33b4d621015f8d35b067d7343387b162ca908ea",
+        "what": "the 347 action rows"
+      }
+    ]
+  }
+}
