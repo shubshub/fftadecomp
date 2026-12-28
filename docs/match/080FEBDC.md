@@ -30,10 +30,10 @@
 * callee-saved premise: code not walked from 0x08006F22 in 0x08006EC0 can reach the uninitialised, partly overwritten or unknown-provenance frame words at sp+36,sp+40,sp+44,sp+48,sp+52,sp+56,sp+60,sp+116,sp+120,sp+124,sp+136; unproved premise: those words hold no frame address that earlier code left there, and code that is not walked neither copies nor builds an address from part of a frame address or from an address of unknown provenance
 * mapping SHA-256: `c79be8c3625f46cdcae387cec0ff7893c69949dab79ba0f0c7895f81fd23cc3c`
 * control flow: direct Thumb BL with ordinary ARM ABI call summaries
-* data symbols SHA-256: `46d018418a8e277271676fb26f29941d6ae8c557746cbdecf8f50d1d103cc78d`
+* data symbols SHA-256: `e0edb8f74f5741ea1a7d822168ceefa3af602e5fb39a038b3eeb5978987ec3a5`
 * data buffer calls: typed ABS32 object literals beside the ROM-checked version-2 buffer proof; every reached RAM/ROM address word typed; premise, not checked: named objects do not overlap any live stack
 * data buffer manifest: `{"calls":[[104,"func_080DBDA0"],[126,"func_080DBDA0"],[166,"func_080D62CC"],[224,"func_080D5DD4"],[238,"func_0801121C"],[246,"func_080D4704"],[264,"func_080D5C20"],[296,"func_081443FC"],[356,"func_080D5DD4"],[392,"func_080D6530"],[414,"func_08011428"],[436,"func_080DBDC8"],[472,"func_080D6098"],[514,"func_080DCFE4"],[560,"func_080D4774"],[578,"func_080D5F24"],[596,"func_080D6134"],[614,"func_080DBA5C"]],"data":[[276,"data_084FBA40",0],[284,"data_08949ADC",0],[532,"data_08149DCC",0],[540,"data_084FBA40",0],[544,"data_0839E0FC",0],[548,"data_0839E194",0]],"functions":[]}`
-* data buffer proof SHA-256: `08432a41610ba7d4b0b95ada59d246be614174ae6000b589292ef0432a64f56a`
+* data buffer proof SHA-256: `67a47253fc3e7c0dde822777362e5ed866eafbb52e7520a289db027670ccbf71`
 * compiler: `$HOME/agbcc/gcc/agbcc -mthumb-interwork -O2`
 * verified extent: complete ELF function symbol, including literal pools
 * relocations: none
