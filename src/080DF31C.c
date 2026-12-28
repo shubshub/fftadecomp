@@ -1,7 +1,7 @@
 #include "ffta.h"
 #include "control_flags.h"
 
-// 0x080DF31C .. 0x080DF640: 804 bytes.
+// Complete [0x080DF31C, 0x080DF640): 804 bytes, 349 instructions.
 
 typedef struct {
     u8 layer;
@@ -58,10 +58,8 @@ extern BufferCopier const data_0836D4BC[];
 extern const DF31CEntry data_0839562C[2];
 extern const u8 data_0839565C[];
 extern const u8 data_08395668[];
-extern const u16 data_08149B80[4];
 extern u16 data_03003860[];
 
-extern void *func_081443FC(void *destination, const void *source, u32 bytes);
 extern void *func_080DC1E8(void *object, u8 first, u8 second, u8 mode,
                            void *source, void *destination, void *parent);
 extern void *func_080DBA5C(void *task);
@@ -129,27 +127,26 @@ u32 func_080DF31C(void *task, DF31CDescriptor *descriptor, DF31CState *state)
         descriptor->state++;
         break;
     case 0x101: {
-        u16 controls[4];
+        /* Background priorities.  The ROM copies the table (0x08149B80) ahead
+         * of the countdown (0x080DF43A-0x080DF444). */
+        u16 priorities[4] = {0, 1, 2, 3};
         s16 offset_x;
         s16 offset_y;
-        u16 control;
 
-        func_081443FC(controls, data_08149B80, sizeof(controls));
         if (state->delay != 0) {
             state->delay--;
             if (state->delay != 0)
                 break;
         }
         {
-            u16 mirrored = state->flags & 8;
-            u32 index = mirrored != 0;
+            u32 priority = 0;
 
-            u32 attributes = func_08003A74((u32)state->destination);
-
-            attributes |= func_08003A80(0x06008000);
-            control = attributes | controls[index];
+            if (state->flags & 8)
+                priority = 1;
+            func_080034B8(func_08003A74((u32)state->destination)
+                          | func_08003A80(0x06008000) | priorities[priority],
+                          state->layer);
         }
-        func_080034B8(control, state->layer);
         func_080DBDC8(state->object, &state->x, &state->y);
         func_080DC224(state->object, state->x, state->y, &offset_x, &offset_y);
         func_08003508(offset_x, state->layer);
